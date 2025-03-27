@@ -52,7 +52,7 @@ const Hero = () => {
                     <p className="mt-5 text-[0.9em] md:text-[1.1em]">
                         Our courses are designed to equip you with the skills and knowledge needed to create innovative solutions for tomorrow's challenges. Join us to stay ahead in your field and drive progress in an ever-evolving world.
                     </p>
-                    <button className="mt-10 bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-12 py-4 rounded-lg shadow-md hover:bg-(--primary-color) cursor-pointer hover:bg">
+                    <button className="mt-10 bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-12 py-4 rounded-lg shadow-md hover:bg-(--primary-color) cursor-pointer hover:opacity-80 duration-200">
                         Get Started
                     </button>
                 </div>

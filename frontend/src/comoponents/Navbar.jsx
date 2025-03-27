@@ -1,16 +1,29 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { assets } from "../assets/assets";
+import { useState } from "react";
 
 const Navbar = () => {
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
+
     return (
         <div className="px-[20px] lg:px-[70px] py-5 sticky top-0 w-full z-15">
             <nav className="navbar shadow-sm flex items-center justify-between z-10 p-5 py-3 bg-(--background-color) rounded-lg">
-                <img src={assets.logo} alt="Logo" className="w-25"/>
-                <ul className="flex h-fit text-(--secondary-color) text-base font-medium">
-                    <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">HOME</li>
-                    <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">SERVICES</li>
-                    <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">COLLEGES</li>
-                    <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">CONTACT</li>
-                </ul>
+                {/* <div className="flex items-center"> */}
+                    <img src={assets.logo} alt="Logo" className="w-25"/>
+                    <div className="flex items-center justify-end gap-5 w-full">
+                        <ul className={`flex h-fit text-(--secondary-color) text-base font-medium ${isSearchOpen ? "flex-grow delay-0" : "w-fit delay-300"} transition-all linear duration-500`}>
+                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">HOME</li>
+                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">SERVICES</li>
+                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">COLLEGES</li>
+                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">CONTACT</li>
+                        </ul>
+                        <div className={`flex items-center justify-center gap-3 max-w-[500px] ${isSearchOpen ? "w-full ml-10 delay-300" : "w-0 delay-0"} overflow-hidden ease-linear duration-600`}>
+                            <input type="text" placeholder="Search" className="px-3 py-2 border-b-2 border-(--primary-color) focus:outline-none focus:border-(--primary-color) w-full"/>
+                            {/* <input type="text" placeholder="Location" className="px-3 py-2 border-b-2 border-(--primary-color) focus:outline-none focus:border-(--primary-color) w-full" /> */}
+                            {/* <button className="bg-(--secondary-color) text-white px-5 py-2.5 rounded-lg cursor-pointer hover:opacity-80 duration-200">Search</button> */}
+                        </div>
+                        <FontAwesomeIcon icon="fa-solid fa-magnifying-glass" className="cursor-pointer text-(--secondary-color) hover:text-(--primary-color)" onClick={() => setIsSearchOpen(!isSearchOpen)}/>
+                    </div>
             </nav>
         </div>
     )
