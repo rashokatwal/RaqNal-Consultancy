@@ -2,6 +2,26 @@ import { assets } from "../assets/assets";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+
+const PrevArrow = (props) => {
+    const { className, style, onClick } = props;
+    return (
+        <div className="absolute top-1/2 transform-[translateY(-50%)] left-[-25px] z-1 h-[50px] w-[50px] bg-(--primary-color) text-white rounded-full flex items-center justify-center cursor-pointer" onClick={onClick}>
+            <FontAwesomeIcon icon="fa-solid fa-chevron-left" />
+        </div>
+    )
+}
+
+const NextArrow = (props) => {
+    const { className, style, onClick } = props;
+    return (
+        <div className="absolute top-1/2 transform-[translateY(-50%)] right-[-25px] z-1 h-[50px] w-[50px] bg-(--primary-color) text-white rounded-full flex items-center justify-center cursor-pointer" onClick={onClick}>
+            <FontAwesomeIcon icon="fa-solid fa-chevron-right" />
+        </div>
+    )
+}
+
 
 const Hero = () => {
     const settings = {
@@ -16,11 +36,13 @@ const Hero = () => {
         speed: 1500,
         slidesToShow: 1,
         slidesToScroll: 1,
-        waitForAnimate: false
+        waitForAnimate: false,
+        nextArrow: <NextArrow />,
+        prevArrow: <PrevArrow />
     };
     return (
         <div className="w-full h-screen">
-            <div class="absolute inset-0 bg-[url('../src/assets/image1.png')] bg-cover bg-bottom opacity-50"></div>
+            <div className="absolute inset-0 bg-[url('../src/assets/image1.png')] bg-cover bg-bottom opacity-60"></div>
             <div className="absolute top-1/4 flex flex-col items-center justify-start w-full z-10">
                 <div className="relative md:max-w-2xl sm:w-full text-center px-[20px]">
                     <h1 className="text-[2em]/10 md:text-[3em]/16 font-extrabold text-center text-(--primary-color)">
@@ -34,7 +56,7 @@ const Hero = () => {
                         Get Started
                     </button>
                 </div>
-                <div className="w-full lg:max-w-6xl px-[20px] lg:px-[70px] mt-20 h-fit">
+                <div className="w-full lg:max-w-7xl px-[20px] lg:px-[70px] mt-20 h-fit">
                     <Slider {...settings} className="border-20 border-(--background-color) rounded-lg">
                         <div>
                             <img src={assets.carousel1} />
