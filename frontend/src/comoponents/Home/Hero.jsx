@@ -1,11 +1,11 @@
-import { assets } from "../assets/assets";
+import { assets } from "../../assets/assets";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 const PrevArrow = (props) => {
-    const { className, style, onClick } = props;
+    const { onClick } = props;
     return (
         <div className="absolute top-1/2 transform-[translateY(-50%)] left-[-25px] z-1 h-[50px] w-[50px] bg-(--primary-color) text-white rounded-full flex items-center justify-center cursor-pointer" onClick={onClick}>
             <FontAwesomeIcon icon="fa-solid fa-chevron-left" />
@@ -14,7 +14,7 @@ const PrevArrow = (props) => {
 }
 
 const NextArrow = (props) => {
-    const { className, style, onClick } = props;
+    const { onClick } = props;
     return (
         <div className="absolute top-1/2 transform-[translateY(-50%)] right-[-25px] z-1 h-[50px] w-[50px] bg-(--primary-color) text-white rounded-full flex items-center justify-center cursor-pointer" onClick={onClick}>
             <FontAwesomeIcon icon="fa-solid fa-chevron-right" />
@@ -41,10 +41,10 @@ const Hero = () => {
         prevArrow: <PrevArrow />
     };
     return (
-        <div className="w-full h-screen">
-            <div className="absolute inset-0 bg-[url('../src/assets/image1.png')] bg-cover bg-bottom opacity-60"></div>
-            <div className="absolute top-1/4 flex flex-col items-center justify-start w-full z-10">
-                <div className="relative md:max-w-2xl sm:w-full text-center px-[20px]">
+        <div className="w-full h-full">
+            <div className="absolute h-screen inset-0 bg-[url('../src/assets/image1.png')] bg-cover bg-bottom opacity-60"></div>
+            <div className="flex flex-col items-center justify-start w-full z-10">
+                <div className="relative md:max-w-2xl sm:w-full text-center px-[20px] mt-20">
                     <h1 className="text-[2em]/10 md:text-[3em]/16 font-extrabold text-center text-(--primary-color)">
                         Developing Solutions<br />
                         <span className="text-(--secondary-color)">For The Future</span>
