@@ -17,8 +17,8 @@ const Navbar = () => {
                             <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">COLLEGES</li>
                             <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">CONTACT</li>
                         </ul>
-                        <div className={`flex items-center justify-center gap-3 max-w-[500px] ${isSearchOpen ? "w-full ml-10 delay-300" : "w-0 delay-0"} overflow-hidden ease-linear duration-600`}>
-                            <input type="text" placeholder="Search" className="px-3 py-2 border-b-2 border-(--primary-color) focus:outline-none focus:border-(--primary-color) w-full"/>
+                        <div className={`flex items-center justify-center gap-3 max-w-[500px] ${isSearchOpen ? "w-full ml-10 delay-100 ease-in duration-500" : "w-0 delay-0 ease-out duration-1000"} overflow-hidden `}>
+                            <input type="text" placeholder="Search for Colleges" className="px-3 py-2 border-b-2 border-(--primary-color) focus:outline-none focus:border-(--primary-color) w-full"/>
                             {/* <input type="text" placeholder="Location" className="px-3 py-2 border-b-2 border-(--primary-color) focus:outline-none focus:border-(--primary-color) w-full" /> */}
                             {/* <button className="bg-(--secondary-color) text-white px-5 py-2.5 rounded-lg cursor-pointer hover:opacity-80 duration-200">Search</button> */}
                         </div>
