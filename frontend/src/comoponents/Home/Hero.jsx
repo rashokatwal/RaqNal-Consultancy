@@ -1,4 +1,4 @@
-import { assets } from "../../assets/assets";
+import { homeAssets } from "../../assets/assets";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -42,7 +42,7 @@ const Hero = () => {
     };
     return (
         <div className="w-full h-full">
-            <div className="absolute h-screen inset-0 bg-[url('../src/assets/image1.png')] bg-cover bg-bottom opacity-60"></div>
+            <div className="absolute h-screen inset-0 bg-[url('../src/assets/Home/image1.png')] bg-cover bg-bottom opacity-60"></div>
             <div className="flex flex-col items-center justify-start w-full z-10">
                 <div className="relative md:max-w-2xl sm:w-full text-center px-[20px] mt-20">
                     <h1 className="text-[2em]/10 md:text-[3em]/16 font-extrabold text-center text-(--primary-color)">
@@ -57,18 +57,18 @@ const Hero = () => {
                     </button>
                 </div>
                 <div className="w-full lg:max-w-7xl px-[20px] lg:px-[70px] mt-20 h-fit">
-                    <Slider {...settings} className="border-20 border-(--background-color) rounded-lg">
+                    <Slider {...settings} className="border-20 border-(--background-color)">
                         <div>
-                            <img src={assets.carousel1} />
+                            <img src={homeAssets.carousel1} />
                         </div>
                         <div>
-                            <img src={assets.carousel2} />
+                            <img src={homeAssets.carousel2} />
                         </div>
                         <div>
-                            <img src={assets.carousel3} />
+                            <img src={homeAssets.carousel3} />
                         </div>
                         <div>
-                            <img src={assets.carousel4} />
+                            <img src={homeAssets.carousel4} />
                         </div>
                     </Slider>
                 </div>

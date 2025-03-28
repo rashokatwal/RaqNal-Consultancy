@@ -10,7 +10,7 @@ const Courses = () => {
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:w-[1200px] mx-[20px] xl:mx-auto my-15 gap-5">
                 {courseDetails.map((course, index) => (
-                    <div key={index} className="text-center shadow-md bg-[#F8F8F9] hover:bg-(--accent-color) border-1 border-[#9c9c9c3c] p-10 mt-8 cursor-pointer duration-200">
+                    <div key={index} className="text-center shadow-sm rounded-lg bg-(--accent-color) hover:bg-(--background-color) border-1 border-[#9c9c9c3c] p-10 sm:mt-8 cursor-pointer duration-200">
                         <FontAwesomeIcon icon={course.icon} size="3x" className="text-(--primary-color)" />
                         <h3 className="text-(--secondary-color) font-bold my-5">
                             {course.title}

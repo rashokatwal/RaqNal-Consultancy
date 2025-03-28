@@ -1,15 +1,15 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { assets } from "../assets/assets";
 import { useState } from "react";
+import { homeAssets } from "../assets/assets";
 
 const Navbar = () => {
     const [isSearchOpen, setIsSearchOpen] = useState(false);
 
     return (
         <div className="px-[20px] lg:px-[70px] py-5 sticky top-0 w-full z-15">
-            <nav className="navbar shadow-sm flex items-center justify-between z-10 p-5 py-3 bg-(--background-color) rounded-lg">
+            <nav className="navbar shadow-md flex items-center justify-between z-10 p-5 py-3 bg-(--background-color) rounded-lg">
                 {/* <div className="flex items-center"> */}
-                    <img src={assets.logo} alt="Logo" className="w-25"/>
+                    <img src={homeAssets.logo} alt="Logo" className="w-25"/>
                     <div className="flex items-center justify-end gap-5 w-full">
                         <ul className={`flex h-fit text-(--secondary-color) text-base font-medium ${isSearchOpen ? "flex-grow delay-0" : "w-fit delay-300"} transition-all linear duration-500`}>
                             <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">HOME</li>
