@@ -45,7 +45,7 @@ const Hero = () => {
             <div className="absolute h-screen inset-0 bg-[url('../src/assets/Home/image1.png')] bg-cover bg-bottom opacity-60"></div>
             <div className="flex flex-col items-center justify-start w-full z-10">
                 <div className="relative md:max-w-2xl sm:w-full text-center px-[20px] mt-20">
-                    <h1 className="text-[2em]/10 md:text-[3em]/16 font-extrabold text-center text-(--primary-color)">
+                    <h1 className="text-[2em]/10 md:text-[3em]/16 font-bold text-center text-(--primary-color)">
                         Developing Solutions<br />
                         <span className="text-(--secondary-color)">For The Future</span>
                     </h1>
