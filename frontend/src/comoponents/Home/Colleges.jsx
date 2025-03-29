@@ -2,6 +2,24 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Slider from "react-slick";
 import { collegeDetails } from "./collegeDetails";
 
+const PrevArrow = (props) => {
+    const { onClick } = props;
+    return (
+        <div className="absolute top-1/2 transform-[translateY(-50%)] left-[-20px] z-1 h-[50px] w-[50px] ml-[10px] bg-(--primary-color) text-white rounded-full flex items-center justify-center cursor-pointer" onClick={onClick}>
+            <FontAwesomeIcon icon="fa-solid fa-chevron-left" />
+        </div>
+    )
+}
+
+const NextArrow = (props) => {
+    const { onClick } = props;
+    return (
+        <div className="absolute top-1/2 transform-[translateY(-50%)] right-[-20px] z-1 h-[50px] w-[50px] mr-[10px] bg-(--primary-color) text-white rounded-full flex items-center justify-center cursor-pointer" onClick={onClick}>
+            <FontAwesomeIcon icon="fa-solid fa-chevron-right" />
+        </div>
+    )
+}
+
 const Colleges = () => {
     const settings = {
         dots: true,
@@ -12,6 +30,23 @@ const Colleges = () => {
         cssEase: "ease",
         speed: 2000,
         autoplaySpeed: 4000,
+        nextArrow: <NextArrow />,
+        prevArrow: <PrevArrow />,
+        responsive: [
+            {
+              breakpoint: 1150,
+              settings: {
+                slidesToShow: 2
+              }
+            },
+            {
+              breakpoint: 750,
+              settings: {
+                slidesToShow: 1,
+                slidesToScroll: 1
+              }
+            }
+          ]
     };
     return (
         <div className="text-center my-25">
@@ -24,7 +59,7 @@ const Colleges = () => {
                     {
                         collegeDetails.map((college, index) => (
                             <div className="px-[10px]" key={index}>
-                                <div className="max-w-[500px] shadow-sm hover:shadow-lg border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer">
+                                <div className="max-w-[500px] mx-auto shadow-sm hover:shadow-lg border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer">
                                     <div className="h-[230px]">
                                         <img src={college.coverImage} className="w-full h-full object-cover" />
                                     </div>
