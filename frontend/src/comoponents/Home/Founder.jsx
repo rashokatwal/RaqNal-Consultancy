@@ -1,3 +1,4 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { homeAssets } from "../../assets/assets";
 
 const Founder = () => {
@@ -16,10 +17,27 @@ const Founder = () => {
                             Varney S. Butler
                         </h2>
                         <p>President & Chief Executive Officer</p>
-                        <div>
-                            <span>
-                                
+                        <div className="flex items-center gap-x-2 mt-5">
+                            <span className="flex items-center justify-center text-(--primary-color) text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--primary-color) hover:text-white duration-200">
+                                <FontAwesomeIcon icon="fa-brands fa-facebook-f" />
                             </span>
+                            <span className="flex items-center justify-center text-(--primary-color) text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--primary-color) hover:text-white duration-200">
+                                <FontAwesomeIcon icon="fa-brands fa-instagram" />
+                            </span>
+                            <span className="flex items-center justify-center text-(--primary-color) text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--primary-color) hover:text-white duration-200">
+                                <FontAwesomeIcon icon="fa-brands fa-linkedin-in" />
+                            </span>
+                            <span className="flex items-center justify-center text-(--primary-color) text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--primary-color) hover:text-white duration-200">
+                                <FontAwesomeIcon icon="fa-brands fa-twitter" />
+                            </span>
+                        </div>
+                        <div className="flex items-center justify-center gap-x-5">
+                            <button className="mt-8 bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-8 py-4 rounded-lg shadow-md cursor-pointer hover:opacity-80 duration-200">
+                                Make A Call
+                            </button>
+                            <button className="mt-8 bg-(--secondary-color) text-white text-[0.9em] md:text-[1.1em] px-8 py-4 rounded-lg shadow-md   cursor-pointer hover:opacity-80 duration-200">
+                                Get Appointment
+                            </button>
                         </div>
                     </div>
                 </div>
