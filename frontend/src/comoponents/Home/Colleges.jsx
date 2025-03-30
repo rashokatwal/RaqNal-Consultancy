@@ -58,10 +58,10 @@ const Colleges = () => {
                 <p>Our partner colleges provide a diverse and enriching academic environment, fostering innovation and excellence. They offer top-notch facilities and expert faculty to ensure you receive the best education and career opportunities.</p>
             </div>
             <div className="xl:w-[1250px] mx-[20px] xl:mx-auto my-15">
-                <Slider {...settings} className="gap-x-10">
+                <Slider {...settings} >
                     {
                         collegeDetails.map((college, index) => (
-                            <div className="px-[10px]" key={index}>
+                            <div className="px-[10px] py-[20px]" key={index}>
                                 <div className="max-w-[500px] mx-auto shadow-sm hover:shadow-lg border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer">
                                     <div className="h-[230px]">
                                         <img src={college.coverImage} className="w-full h-full object-cover" />
