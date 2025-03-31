@@ -6,6 +6,8 @@ import carousel2 from './Home/carousel2.jpeg';
 import carousel3 from './Home/carousel3.jpeg';
 import carousel4 from './Home/carousel4.jpeg';
 import founder from './Home/founder.jpg';
+import agent_1 from './Home/agent_1.jpeg';
+import agent_2 from './Home/agent_2.jpeg';
 
 import acharya_cover from './Colleges/acharya_cover.jpg';
 import acharya_logo from './Colleges/acharya_logo.jpg';
@@ -42,7 +44,9 @@ const homeAssets = {
     carousel2,
     carousel3,
     carousel4,
-    founder
+    founder,
+    agent_1,
+    agent_2
 }
 
 const collegeAssets = {

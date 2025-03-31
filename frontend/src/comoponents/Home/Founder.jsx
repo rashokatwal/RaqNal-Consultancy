@@ -4,14 +4,14 @@ import { homeAssets } from "../../assets/assets";
 const Founder = () => {
     return (
         <div className="text-center my-25">
-            <div className="relative w-full text-center m-auto mt-20">
+            <div className="relative w-full text-center m-auto mt-20 lg:mt-40">
                 <h1 className="text-[1em] md:text-[1.2em] font-medium text-(--secondary-color)">FOUNDER</h1>
                 <h2 className="text-[1.5em]/10 md:text-[2em] font-medium text-(--secondary-color) my-3">
                     Meet the Visionary Behind Our Success
                 </h2>
             </div>
             <div className="lg:flex items-center w-fit m-auto mt-15 gap-x-15">
-                <img src={homeAssets.founder} className="w-full px-[10px] md:w-[600px] lg:w-[500px] rounded-md" />
+                <img src={homeAssets.founder} className="w-full px-[10px] md:w-[700px] lg:w-[600px] rounded-md" />
                 <div className="lg:text-left">
                     <h2 className="text-[2em]/10 md:text-[2.5em] font-bold text-(--secondary-color) my-10 mb-3">
                         Varney S. Butler
