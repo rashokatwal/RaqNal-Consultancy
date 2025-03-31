@@ -22,7 +22,7 @@ const Navbar = () => {
                             {/* <input type="text" placeholder="Location" className="px-3 py-2 border-b-2 border-(--primary-color) focus:outline-none focus:border-(--primary-color) w-full" /> */}
                             {/* <button className="bg-(--secondary-color) text-white px-5 py-2.5 rounded-lg cursor-pointer hover:opacity-80 duration-200">Search</button> */}
                         </div>
-                        <FontAwesomeIcon icon="fa-solid fa-magnifying-glass" className="cursor-pointer text-(--secondary-color) hover:text-(--primary-color)" onClick={() => setIsSearchOpen(!isSearchOpen)}/>
+                        <FontAwesomeIcon icon="fa-solid fa-magnifying-glass" className="cursor-pointer text-(--secondary-color) hover:text-(--primary-color) duration-200" onClick={() => setIsSearchOpen(!isSearchOpen)}/>
                     </div>
             </nav>
         </div>
