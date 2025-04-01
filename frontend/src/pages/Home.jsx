@@ -4,6 +4,7 @@ import Courses from "../comoponents/Home/Courses";
 import Colleges from "../comoponents/Home/Colleges";
 import Founder from "../comoponents/Home/Founder";
 import Agents from "../comoponents/Home/Agents";
+import Footer from "../comoponents/Footer";
 
 const Home = () => {
     return (
@@ -14,6 +15,7 @@ const Home = () => {
             <Colleges />
             <Founder />
             <Agents />
+            <Footer />
         </>
     )
 }

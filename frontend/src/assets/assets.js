@@ -8,6 +8,9 @@ import carousel4 from './Home/carousel4.jpeg';
 import founder from './Home/founder.jpg';
 import agent_1 from './Home/agent_1.jpeg';
 import agent_2 from './Home/agent_2.jpeg';
+import logo_2 from './Home/logo_2.png';
+import logo_3 from './Home/logo_3.png';
+import logo_white from './Home/logo_white.png';
 
 import acharya_cover from './Colleges/acharya_cover.jpg';
 import acharya_logo from './Colleges/acharya_logo.jpg';
@@ -38,6 +41,9 @@ import sharda_logo from './Colleges/sharda_logo.jpg';
 
 const homeAssets = {
     logo,
+    logo_2,
+    logo_3,
+    logo_white,
     hero_background,
     hero_background1,
     carousel1,
