@@ -3,11 +3,11 @@ import { homeAssets } from "../assets/assets";
 
 const Footer = () => {
     return (
-        <footer className="bg-(--secondary-color) text-white py-4">
-            <div className="my-10 flex items-start gap-30 mx-auto w-fit">
+        <footer className="bg-(--secondary-color) text-white py-4 px-[10px]">
+            <div className="my-10 grid sm:grid-cols-2 gap-10 lg:flex items-start lg:gap-30 mx-auto w-fit">
                 <div>
-                    <img src={homeAssets.logo_white} className="w-[300px] mb-6"/>
-                    <p>Developing Solution For The Future</p>
+                    <img src={homeAssets.logo_white} className="min-w-[250px] max-w-[250px] mb-6"/>
+                    <p className="tracking-wider">Developing Solution For The Future</p>
                 </div>
                 <div>
                     <h3 className="text-[1.2em] font-medium mb-5">QUICK LINKS</h3>
@@ -34,7 +34,7 @@ const Footer = () => {
                         <div className="flex gap-5 items-center mt-3 text-[0.9em] font-light"><FontAwesomeIcon icon="fa-solid fa-envelope" /> raqnalconsultancy@gmail.com</div>
                 </div>
             </div>
-            <div className="text-center mt-10">
+            <div className="text-center mt-20">
                 <div className="w-fit mx-auto flex items-center gap-x-2 my-5">
                     <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-white hover:text-(--secondary-color) duration-200">
                         <FontAwesomeIcon icon="fa-brands fa-facebook-f" />
