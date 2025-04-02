@@ -3,6 +3,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useAnimation } from "../../contexts/AnimationContext";
 
 const PrevArrow = (props) => {
     const { onClick } = props;
@@ -24,6 +25,7 @@ const NextArrow = (props) => {
 
 
 const Hero = () => {
+    const { Animated } = useAnimation()
     const settings = {
         dots: true,
         // fade: true,
@@ -45,10 +47,12 @@ const Hero = () => {
             <div className="absolute h-screen inset-0 bg-[url('../src/assets/Home/image1.png')] bg-cover bg-bottom opacity-60"></div>
             <div className="flex flex-col items-center justify-start w-full z-10">
                 <div className="relative md:max-w-2xl sm:w-full text-center px-[20px] mt-20">
-                    <h1 className="text-[2em]/10 md:text-[3em]/16 font-bold text-center text-(--primary-color)">
-                        Developing Solutions<br />
-                        <span className="text-(--secondary-color)">For The Future</span>
-                    </h1>
+                    <Animated delay={0.2}>
+                        <h1 className="text-[2em]/10 md:text-[3em]/16 font-bold text-center text-(--primary-color)">
+                            Developing Solutions<br />
+                            <span className="text-(--secondary-color)">For The Future</span>
+                        </h1>
+                    </Animated>
                     <p className="mt-5 text-[0.9em] md:text-[1.1em]">
                         Our courses are designed to equip you with the skills and knowledge needed to create innovative solutions for tomorrow's challenges. Join us to stay ahead in your field and drive progress in an ever-evolving world.
                     </p>
