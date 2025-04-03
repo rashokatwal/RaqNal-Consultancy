@@ -1,10 +1,12 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect, useState } from "react";
 import { homeAssets } from "../assets/assets";
+import { useNavigation } from "../contexts/NavigationContext";
 
 const Navbar = () => {
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [navbarWidth, setNavbarWidth] = useState("w-0");
+    const { navigate } = useNavigation();
 
     useEffect(() => {
         setNavbarWidth("w-full");
@@ -17,10 +19,10 @@ const Navbar = () => {
                     <img src={homeAssets.logo_3} alt="Logo" className="w-40"/>
                     <div className="flex items-center justify-end gap-5 w-full">
                         <ul className={`flex h-fit text-(--secondary-color) text-base font-medium ${isSearchOpen ? "flex-grow delay-0" : "w-fit delay-300"} transition-all linear duration-500`}>
-                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">HOME</li>
-                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">SERVICES</li>
-                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">COLLEGES</li>
-                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200">CONTACT</li>
+                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200" onClick={() => navigate("/")}>HOME</li>
+                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200" onClick={() => navigate("/services")}>SERVICES</li>
+                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200" onClick={() => navigate("/colleges")}>COLLEGES</li>
+                            <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200" onClick={() => navigate("/contact")}>CONTACT</li>
                         </ul>
                         <div className={`flex items-center justify-center gap-3 max-w-[500px] ${isSearchOpen ? "w-full ml-10 delay-100 ease-in duration-500" : "w-0 delay-0 ease-out duration-1000"} overflow-hidden `}>
                             <input type="text" placeholder="Search for Colleges" className="px-3 py-2 border-b-2 border-(--primary-color) focus:outline-none focus:border-(--primary-color) w-full"/>
