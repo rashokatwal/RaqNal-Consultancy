@@ -1,9 +1,11 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { homeAssets } from "../assets/assets";
+import { useAnimation } from "../contexts/AnimationContext";
 
 const Footer = () => {
+    const { Animated } = useAnimation();
     return (
-        <footer className="bg-(--secondary-color) text-white py-4 px-[10px]">
+        <Animated delay={0.2} className="bg-(--secondary-color) text-white py-4 px-[10px]">
             <div className="my-10 grid sm:grid-cols-2 gap-10 lg:flex items-start lg:gap-30 mx-auto w-fit">
                 <div>
                     <img src={homeAssets.logo_white} className="min-w-[250px] max-w-[250px] mb-6"/>
@@ -51,7 +53,7 @@ const Footer = () => {
                 </div>
                 <p className="text-[0.8em] text-center">© 2025 Raqnal Consultancy Inc. All rights reserved.</p>
             </div>
-        </footer>
+        </Animated>
     );
 }
 

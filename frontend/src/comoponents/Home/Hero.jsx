@@ -47,20 +47,24 @@ const Hero = () => {
             <div className="absolute h-screen inset-0 bg-[url('../src/assets/Home/image1.png')] bg-cover bg-bottom opacity-60"></div>
             <div className="flex flex-col items-center justify-start w-full z-10">
                 <div className="relative md:max-w-2xl sm:w-full text-center px-[20px] mt-20">
-                    <Animated delay={0.2}>
+                    <Animated type="slide-from-bottom" delay={0.2}>
                         <h1 className="text-[2em]/10 md:text-[3em]/16 font-bold text-center text-(--primary-color)">
                             Developing Solutions<br />
                             <span className="text-(--secondary-color)">For The Future</span>
                         </h1>
                     </Animated>
-                    <p className="mt-5 text-[0.9em] md:text-[1.1em]">
-                        Our courses are designed to equip you with the skills and knowledge needed to create innovative solutions for tomorrow's challenges. Join us to stay ahead in your field and drive progress in an ever-evolving world.
-                    </p>
-                    <button className="mt-10 bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-12 py-4 rounded-lg shadow-md hover:bg-(--primary-color) cursor-pointer hover:opacity-80 duration-200">
-                        Get Started
-                    </button>
+                    <Animated type="slide-from-bottom" delay={0.4}>
+                        <p className="mt-5 text-[0.9em] md:text-[1.1em]">
+                            Our courses are designed to equip you with the skills and knowledge needed to create innovative solutions for tomorrow's challenges. Join us to stay ahead in your field and drive progress in an ever-evolving world.
+                        </p>
+                    </Animated>
+                    <Animated type="slide-from-bottom" delay={0.6}>
+                        <button className="mt-10 bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-12 py-4 rounded-lg shadow-md hover:bg-(--primary-color) cursor-pointer hover:opacity-80 duration-200">
+                            Get Started
+                        </button>
+                    </Animated>
                 </div>
-                <div className="w-full lg:max-w-7xl px-[20px] lg:px-[70px] mt-20 h-fit">
+                <Animated type="fade-in" delay={0.2} duration={1} className="w-full lg:max-w-7xl px-[20px] lg:px-[70px] mt-20 h-fit">
                     <Slider {...settings} className="border-20 border-(--background-color)">
                         <div>
                             <img src={homeAssets.carousel1} />
@@ -75,7 +79,7 @@ const Hero = () => {
                             <img src={homeAssets.carousel4} />
                         </div>
                     </Slider>
-                </div>
+                </Animated>
             </div>
         </div>
     )

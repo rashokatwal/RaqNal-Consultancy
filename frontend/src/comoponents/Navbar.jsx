@@ -1,13 +1,18 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { homeAssets } from "../assets/assets";
 
 const Navbar = () => {
     const [isSearchOpen, setIsSearchOpen] = useState(false);
+    const [navbarWidth, setNavbarWidth] = useState("w-0");
+
+    useEffect(() => {
+        setNavbarWidth("w-full");
+    }, [])
 
     return (
         <div className="px-[20px] lg:px-[70px] py-5 sticky top-0 w-full z-15">
-            <nav className="navbar shadow-md flex items-center justify-between z-10 p-5 py-3 bg-(--background-color) rounded-lg">
+            <nav className={`${navbarWidth} m-auto shadow-md flex items-center justify-between z-10 p-5 py-3 bg-(--background-color) rounded-lg overflow-hidden transition-all duration-600 ease-in-out`}>
                 {/* <div className="flex items-center"> */}
                     <img src={homeAssets.logo_3} alt="Logo" className="w-40"/>
                     <div className="flex items-center justify-end gap-5 w-full">
