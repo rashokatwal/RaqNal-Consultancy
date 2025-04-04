@@ -5,10 +5,10 @@ import { useAnimation } from "../contexts/AnimationContext";
 const Footer = () => {
     const { Animated } = useAnimation();
     return (
-        <Animated delay={0.2} className="bg-(--secondary-color) text-white py-4 px-[10px]">
+        <Animated className="bg-(--secondary-color) text-white py-4 px-[10px]">
             <div className="my-10 grid sm:grid-cols-2 gap-10 lg:flex items-start lg:gap-30 mx-auto w-fit">
                 <div>
-                    <img src={homeAssets.logo_white} className="min-w-[250px] max-w-[250px] mb-6"/>
+                    <img src={homeAssets.logo} className="min-w-[150px] max-w-[150px] mb-6"/>
                     <p className="tracking-wider">Developing Solution For The Future</p>
                 </div>
                 <div>

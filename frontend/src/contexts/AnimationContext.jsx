@@ -8,7 +8,7 @@ export const useAnimation = () => useContext(AnimationContext);
 export const Animated = ({
   children,
   type = "fade-in", // Default animation type
-  delay = 0,
+  delay = 0.2,
   duration = 0.6,
   className,
 }) => {

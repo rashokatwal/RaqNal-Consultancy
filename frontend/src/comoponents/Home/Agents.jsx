@@ -6,7 +6,7 @@ const Agents = () => {
     const { Animated } = useAnimation();
     return(
         <div className="text-center my-25">
-            <Animated type="slide-from-bottom" delay={0.2} className="relative md:max-w-2xl sm:w-full text-center px-[20px] m-auto mt-20 lg:mt-40">
+            <Animated type="slide-from-bottom" className="relative md:max-w-2xl sm:w-full text-center px-[20px] m-auto mt-20 lg:mt-40">
                 <h1 className="text-[1em] md:text-[1.2em] font-medium text-(--secondary-color)">AGENTS</h1>
                 <h2 className="text-[1.5em]/10 md:text-[2em] font-medium text-(--secondary-color) my-3">
                     Expert Guidance from Our Skilled Agents
@@ -14,7 +14,7 @@ const Agents = () => {
                 <p>Our experienced agents are here to provide expert advice and tailored solutions, ensuring you find the perfect educational and career opportunities. Trust their knowledge and dedication to guide you every step of the way.</p>
             </Animated>
             <div className="flex flex-col md:flex-row items-center justify-center gap-10 mt-15">
-                <Animated type="slide-from-bottom" delay={0.2} className="shadow-sm border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer mx-[50px] sm:mx-0">
+                <Animated type="slide-from-bottom" className="shadow-sm border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer mx-[50px] sm:mx-0">
                     <div className="sm:h-[500px] md:h-[330px]">
                         <img src={homeAssets.agent_1} className="w-full h-full object-cover" />
                     </div>

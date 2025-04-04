@@ -6,14 +6,14 @@ const Founder = () => {
     const { Animated } = useAnimation();
     return (
         <div className="text-center my-25">
-            <Animated type="slide-from-bottom" delay={0.2} className="relative w-full text-center m-auto mt-20 lg:mt-40">
+            <Animated type="slide-from-bottom" className="relative w-full text-center m-auto mt-20 lg:mt-40">
                 <h1 className="text-[1em] md:text-[1.2em] font-medium text-(--secondary-color)">FOUNDER</h1>
                 <h2 className="text-[1.5em]/10 md:text-[2em] font-medium text-(--secondary-color) my-3">
                     Meet the Visionary Behind Our Success
                 </h2>
             </Animated>
             <div className="lg:flex items-center w-fit m-auto mt-15 gap-x-15">
-                <Animated type="slide-from-bottom" delay={0.2}>
+                <Animated type="slide-from-bottom">
                     <img src={homeAssets.founder} className="w-full px-[10px] md:w-[700px] lg:w-[600px] rounded-md" />
                 </Animated>
                 <div className="lg:text-left">
@@ -24,7 +24,7 @@ const Founder = () => {
                         <p>President & Chief Executive Officer</p>
                     </Animated>
                     <div className="w-fit mx-auto lg:mx-0 flex items-center gap-x-2 mt-5">
-                        <Animated type="slide-from-bottom" delay={0.2} duration={0.3} className="flex items-center justify-center text-(--primary-color) text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--primary-color) hover:text-white duration-200">
+                        <Animated type="slide-from-bottom" duration={0.3} className="flex items-center justify-center text-(--primary-color) text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--primary-color) hover:text-white duration-200">
                             <FontAwesomeIcon icon="fa-brands fa-facebook-f" />
                         </Animated>
                         <Animated type="slide-from-bottom" delay={0.3} duration={0.3} className="flex items-center justify-center text-(--primary-color) text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--primary-color) hover:text-white duration-200">
@@ -38,7 +38,7 @@ const Founder = () => {
                         </Animated>
                     </div>
                     <div className="flex items-center justify-center gap-x-5">
-                        <Animated type="slide-from-bottom" delay={0.2}>
+                        <Animated type="slide-from-bottom">
                             <button className="mt-8 bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-8 py-4 rounded-lg shadow-md cursor-pointer hover:opacity-80 duration-200">
                                 <FontAwesomeIcon icon="fa-solid fa-phone" className="mr-1" size="sm" /> Make A Call
                             </button>

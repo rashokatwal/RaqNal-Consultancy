@@ -6,7 +6,7 @@ const Courses = () => {
     const { Animated } = useAnimation()
     return (
         <div className="text-center my-25">
-            <Animated type="slide-from-bottom" delay={0.2} className="relative md:max-w-2xl sm:w-full text-center px-[20px] m-auto mt-20 sm:mt-40">
+            <Animated type="slide-from-bottom" className="relative md:max-w-2xl sm:w-full text-center px-[20px] m-auto mt-20 sm:mt-40">
                 <h1 className="text-[1em] md:text-[1.2em] font-medium text-(--secondary-color)">COURSES</h1>
                 <h2 className="text-[1.5em]/10 md:text-[2em] font-medium text-(--secondary-color) my-3">
                     Discover Courses Designed to Elevate Your Career and Knowledge
