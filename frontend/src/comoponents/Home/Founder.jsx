@@ -12,9 +12,9 @@ const Founder = () => {
                     Meet the Visionary Behind Our Success
                 </h2>
             </Animated>
-            <div className="lg:flex items-center w-fit m-auto mt-15 gap-x-15">
+            <div className="lg:flex items-center w-fit m-auto mt-15 gap-x-15 px-[20px] md:mx-auto">
                 <Animated type="slide-from-bottom">
-                    <img src={homeAssets.founder} className="w-full px-[10px] md:w-[700px] lg:w-[600px] rounded-md" />
+                    <img src={homeAssets.founder} className="w-full md:pr-[10px] md:w-[700px] lg:w-[600px] rounded-md" />
                 </Animated>
                 <div className="lg:text-left">
                     <Animated type="slide-from-bottom" delay={0.4}>
@@ -39,12 +39,12 @@ const Founder = () => {
                     </div>
                     <div className="flex items-center justify-center gap-x-5">
                         <Animated type="slide-from-bottom">
-                            <button className="mt-8 bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-8 py-4 rounded-lg shadow-md cursor-pointer hover:opacity-80 duration-200">
+                            <button className="mt-8 bg-(--primary-color) whitespace-nowrap text-white text-[0.9em] md:text-[1.1em] px-8 py-4 rounded-lg shadow-md cursor-pointer hover:opacity-80 duration-200">
                                 <FontAwesomeIcon icon="fa-solid fa-phone" className="mr-1" size="sm" /> Make A Call
                             </button>
                         </Animated>
                         <Animated type="slide-from-bottom" delay={0.3}>
-                            <button className="mt-8 bg-(--secondary-color) text-white text-[0.9em] md:text-[1.1em] px-8 py-4 rounded-lg shadow-md   cursor-pointer hover:opacity-80 duration-200">
+                            <button className="mt-8 bg-(--secondary-color) whitespace-nowrap text-white text-[0.9em] md:text-[1.1em] px-8 py-4 rounded-lg shadow-md   cursor-pointer hover:opacity-80 duration-200">
                                 Get Appointment
                             </button>
                         </Animated>

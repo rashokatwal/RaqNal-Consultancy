@@ -6,7 +6,7 @@ const Footer = () => {
     const { Animated } = useAnimation();
     return (
         <Animated className="bg-(--secondary-color) text-white py-4 px-[10px]">
-            <div className="my-10 grid sm:grid-cols-2 gap-10 lg:flex items-start lg:gap-30 mx-auto w-fit">
+            <div className="my-10 grid sm:grid-cols-2 gap-10 lg:flex items-start md:mx-[70px] lg:gap-30 lg:mx-auto w-fit">
                 <div>
                     <img src={homeAssets.logo} className="min-w-[150px] max-w-[150px] mb-6"/>
                     <p className="tracking-wider">Developing Solution For The Future</p>

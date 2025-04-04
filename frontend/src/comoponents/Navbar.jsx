@@ -5,7 +5,7 @@ import { useNavigation } from "../contexts/NavigationContext";
 
 const Navbar = () => {
     const [isSearchOpen, setIsSearchOpen] = useState(false);
-    const [navbarWidth, setNavbarWidth] = useState("w-0");
+    const [navbarWidth, setNavbarWidth] = useState("w-1/4");
     const { navigate } = useNavigation();
 
     useEffect(() => {
@@ -13,7 +13,7 @@ const Navbar = () => {
     }, [])
 
     return (
-        <div className="px-[20px] lg:px-[70px] py-5 sticky top-0 w-full z-15">
+        <div className="px-[20px] xl:px-[70px] py-5 sticky top-0 w-full z-15">
             <nav className={`${navbarWidth} m-auto shadow-md flex items-center justify-between z-10 p-5 py-3 bg-(--background-color) rounded-lg overflow-hidden transition-all duration-600 ease-in-out`}>
                 {/* <div className="flex items-center"> */}
                     <img src={homeAssets.logo} alt="Logo" className="w-25"/>

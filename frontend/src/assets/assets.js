@@ -12,6 +12,8 @@ import logo_2 from './Home/logo_2.png';
 import logo_3 from './Home/logo_3.png';
 import logo_white from './Home/logo_white.png';
 
+import about from './Services/about.png';
+
 import acharya_cover from './Colleges/acharya_cover.jpg';
 import acharya_logo from './Colleges/acharya_logo.jpg';
 import amrita_cover from './Colleges/amrita_cover.jpg';
@@ -55,6 +57,10 @@ const homeAssets = {
     agent_2
 }
 
+const servicesAssets = {
+    about
+}
+
 const collegeAssets = {
     acharya_cover,
     acharya_logo,
@@ -84,4 +90,4 @@ const collegeAssets = {
     sharda_logo
 }
 
-export { homeAssets, collegeAssets };
+export { homeAssets, servicesAssets, collegeAssets };
