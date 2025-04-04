@@ -7,7 +7,7 @@ const About = () => {
     return (
         <div className="mt-5 mb-20">
             <div>
-                <Animated type="slide-from-bottom" className="flex justify-center">
+                <Animated type="slide-from-bottom" delay={0.2} className="flex justify-center">
                     <img src={servicesAssets.about} className="md:w-[760px] xl:w-[1200px] px-[20px] md:px-0 mb-10 sm:mb-15" />
                 </Animated>
                 <Animated type="slide-from-bottom" delay={0.4} className="mx-[20px] sm:text-center text-[1.8em]/9 md:text-[3em]/16 text-(--secondary-color) font-semibold mb-[30px]">Brief History of Foundation</Animated>

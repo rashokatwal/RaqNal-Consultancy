@@ -11,22 +11,24 @@ import Home from './pages/Home';
 import Colleges from './pages/Colleges';
 import Services from "./pages/Services";
 import Contact from "./pages/Contact";
+import ScrollToTop from "./comoponents/ScrollToTop";
 function App() {
 
   return (
     <Router>
-      <AnimationProvider>
-        <NavigationProvider>
-          <Navbar />
-            <Routes>
-              <Route exact path="/" element={<Home />} />
-              <Route exact path="/colleges" element={<Colleges />} />
-              <Route exact path="/services" element={<Services />} />
-              <Route exact path="/contact" element={<Contact />} />
-            </Routes>
-          <Footer />
-        </NavigationProvider>
-      </AnimationProvider>
+        <ScrollToTop />
+        <AnimationProvider>
+          <NavigationProvider>
+            <Navbar />
+              <Routes>
+                <Route exact path="/" element={<Home />} />
+                <Route exact path="/colleges" element={<Colleges />} />
+                <Route exact path="/services" element={<Services />} />
+                <Route exact path="/contact" element={<Contact />} />
+              </Routes>
+            <Footer />
+          </NavigationProvider>
+        </AnimationProvider>
     </Router>
   )
 }
