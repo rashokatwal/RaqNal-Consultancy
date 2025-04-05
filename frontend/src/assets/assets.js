@@ -13,6 +13,12 @@ import logo_3 from './Home/logo_3.png';
 import logo_white from './Home/logo_white.png';
 
 import about from './Services/about.png';
+import service_1 from './Services/service_1.jpg';
+import service_2 from './Services/service_2.jpg';
+import service_3 from './Services/service_3.jpg';
+import service_4 from './Services/service_4.jpg';
+import service_5 from './Services/service_5.jpg';
+import service_6 from './Services/service_6.jpg';
 
 import acharya_cover from './Colleges/acharya_cover.jpg';
 import acharya_logo from './Colleges/acharya_logo.jpg';
@@ -58,7 +64,13 @@ const homeAssets = {
 }
 
 const servicesAssets = {
-    about
+    about,
+    service_1,
+    service_2,
+    service_3,
+    service_4,
+    service_5,
+    service_6
 }
 
 const collegeAssets = {
