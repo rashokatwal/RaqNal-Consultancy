@@ -7,10 +7,10 @@ const About = () => {
     return (
         <div className="mt-5 mb-20">
             <Animated type="slide-from-bottom" delay={0.2} className="flex justify-center">
-                <img src={servicesAssets.about} className="md:w-[760px] xl:w-[1200px] px-[20px] md:px-0 mb-10 sm:mb-15" />
+                <img src={servicesAssets.about} className="xl:w-[1200px] px-[20px] xl:px-0 mb-10 sm:mb-15" />
             </Animated>
             <Animated type="slide-from-bottom" delay={0.4} className="mx-[20px] sm:text-center text-[1.8em]/9 md:text-[3em]/16 text-(--secondary-color) font-semibold mb-[30px]">Brief History of Foundation</Animated>
-            <Animated type="slide-from-bottom" delay={0.6} className="md:w-[730px] xl:w-[1200px] mx-[20px] md:mx-auto">
+            <Animated type="slide-from-bottom" delay={0.6} className="xl:w-[1200px] mx-[20px] xl:mx-auto">
                 <p>
                     <b>Raqnal Consultancy</b>, established by the forward-thinking Varney S. Butler and active since August 2022, is a testament to transcending limitations and the unwavering commitment to operational excellence.
                     <br />
