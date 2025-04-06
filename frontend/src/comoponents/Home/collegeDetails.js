@@ -36,5 +36,47 @@ export const collegeDetails = [
         location: "Vadodara, Gujarat, India",
         coverImage: collegeAssets.parul_cover,
         logo: collegeAssets.parul_logo
+    },
+    {
+        name: "Chandigarh University",
+        location: "Ludhiana, Punjab, India",
+        coverImage: collegeAssets.chandigarh_cover,
+        logo: collegeAssets.chandigarh_logo
+    },
+    {
+        name: "Gokul Global University",
+        location: "Siddhpur, Gujarat, India",
+        coverImage: collegeAssets.gokul_cover,
+        logo: collegeAssets.gokul_logo
+    },
+    {
+        name: "Lovely Professional University",
+        location: "Indore, Madhya Pradesh, India",
+        coverImage: collegeAssets.lovely_cover,
+        logo: collegeAssets.lovely_logo
+    },
+    {
+        name: "Amrita Vishwa Vidyapeetham",
+        location: "Amritanagar, Tamil nadu, India",
+        coverImage: collegeAssets.amrita_cover,
+        logo: collegeAssets.amrita_logo
+    },
+    {
+        name: "BMS University",
+        location: "Bengaluru, Karnataka, India",
+        coverImage: collegeAssets.bms_cover,
+        logo: collegeAssets.bms_logo
+    },
+    {
+        name: "Acharya Institutes",
+        location: "Bengaluru, Karnataka, India",
+        coverImage: collegeAssets.acharya_cover,
+        logo: collegeAssets.acharya_logo
+    },
+    {
+        name: "Datta Meghe Institute",
+        location: "Wardha, Maharashtra, India",
+        coverImage: collegeAssets.dutta_cover,
+        logo: collegeAssets.dutta_logo
     }
 ]
