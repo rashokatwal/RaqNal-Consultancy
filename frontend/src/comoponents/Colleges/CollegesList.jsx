@@ -5,7 +5,7 @@ import { useAnimation } from "../../contexts/AnimationContext";
 const CollegesList = () => {
     const { Animated } = useAnimation();
     return (
-        <div className="grid grid-cols-3 mx-[100px]">
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 lg:mx-[100px]">
             {
                 collegeDetails.map((college, index) => (
                     <Animated type="slide-from-bottom" delay={index*0.2} className="px-[10px] py-[20px]" key={index}>
