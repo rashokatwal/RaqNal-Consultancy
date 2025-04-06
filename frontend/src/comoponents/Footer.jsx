@@ -12,8 +12,7 @@ const Footer = () => {
                     <p className="tracking-wider text-[0.8em] sm:text-[0.9em] md:mx-[200px]">
                         RaqNal Consultancy Liberia is a trusted educational consultancy dedicated to guiding students and professionals towards global opportunities. We offer services in international admissions, career counselling, IT education, medical care referrals, and IT solutions — helping individuals and organizations achieve their goals with expert support and reliable service.
                     </p>
-                </div>  
-
+                </div>
                 <div>
                     <h3 className="text-[1.2em] font-medium mb-5 text-center">GET IN TOUCH</h3>
                     <div className="flex gap-5 items-center mt-3 text-[0.9em] font-light justify-center"><FontAwesomeIcon icon="fa-solid fa-location-dot" /> 9th Street Sinkor,1000 Monrovia 10 Liberia</div>

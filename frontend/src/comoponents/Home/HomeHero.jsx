@@ -24,7 +24,7 @@ const NextArrow = (props) => {
 }
 
 
-const Hero = () => {
+const HomeHero = () => {
     const { Animated } = useAnimation()
     const settings = {
         dots: true,
@@ -44,7 +44,7 @@ const Hero = () => {
     };
     return (
         <div className="w-full h-full">
-            <div className="absolute h-screen inset-0 bg-[url('../src/assets/Home/image1.png')] bg-cover bg-bottom opacity-60"></div>
+            <div className="absolute h-screen inset-0 bg-[url('../src/assets/Home/hero_image_1.png')] bg-cover bg-bottom opacity-50"></div>
             <div className="flex flex-col items-center justify-start w-full z-10">
                 <div className="relative md:max-w-2xl sm:w-full text-center px-[20px] mt-20">
                     <Animated type="slide-from-bottom">
@@ -85,4 +85,4 @@ const Hero = () => {
     )
 }
 
-export default Hero;
+export default HomeHero;

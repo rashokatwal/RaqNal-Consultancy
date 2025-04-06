@@ -20,6 +20,10 @@ import service_4 from './Services/service_4.jpg';
 import service_5 from './Services/service_5.jpg';
 import service_6 from './Services/service_6.jpg';
 
+import colleges_hero from './Colleges/colleges_hero.jpeg';
+import colleges_hero_1 from './Colleges/colleges_hero_1.jpeg';
+import colleges_hero_2 from './Colleges/colleges_hero_2.jpeg';
+import colleges_hero_3 from './Colleges/colleges_hero_3.jpeg';
 import acharya_cover from './Colleges/acharya_cover.jpg';
 import acharya_logo from './Colleges/acharya_logo.jpg';
 import amrita_cover from './Colleges/amrita_cover.jpg';
@@ -74,6 +78,10 @@ const servicesAssets = {
 }
 
 const collegeAssets = {
+    colleges_hero,
+    colleges_hero_1,
+    colleges_hero_2,
+    colleges_hero_3,
     acharya_cover,
     acharya_logo,
     amrita_cover,
