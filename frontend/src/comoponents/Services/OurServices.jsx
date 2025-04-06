@@ -1,4 +1,3 @@
-import { servicesAssets } from "../../assets/assets";
 import { useAnimation } from "../../contexts/AnimationContext";
 import { servicesDetails } from "./servicesDetails";
 

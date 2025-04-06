@@ -6,37 +6,22 @@ const Footer = () => {
     const { Animated } = useAnimation();
     return (
         <Animated className="bg-(--secondary-color) text-white py-4 px-[10px]">
-            <div className="my-10 grid sm:grid-cols-2 gap-10 lg:flex items-start md:mx-[70px] lg:gap-30 lg:mx-auto w-fit">
-                <div>
-                    <img src={homeAssets.logo} className="min-w-[150px] max-w-[150px] mb-6"/>
-                    <p className="tracking-wider">Developing Solution For The Future</p>
-                </div>
-                <div>
-                    <h3 className="text-[1.2em] font-medium mb-5">QUICK LINKS</h3>
-                    <ul className="text-sm  ">
-                        <li className="mb-2 tracking-wider font-light cursor-pointer">Home</li>
-                        <li className="mb-2 tracking-wider font-light cursor-pointer">Services</li>
-                        <li className="mb-2 tracking-wider font-light cursor-pointer">Colleges</li>
-                        <li className="mb-2 tracking-wider font-light cursor-pointer">Contact</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 className="text-[1.2em] font-medium mb-5">SERVICES</h3>
-                    <ul className="text-sm  ">
-                        <li className="mb-2 tracking-wider font-light">Educational Consulting</li>
-                        <li className="mb-2 tracking-wider font-light">International Admission</li>
-                        <li className="mb-2 tracking-wider font-light">Career Counselling</li>
-                    </ul>
-                </div>
+            <div className="w-fit mx-auto mt-10">
+                <div className="text-center mb-10">
+                    <img src={homeAssets.logo} className="min-w-[150px] max-w-[150px] mb-6 mx-auto"/>
+                    <p className="tracking-wider text-[0.8em] sm:text-[0.9em] md:mx-[200px]">
+                        RaqNal Consultancy Liberia is a trusted educational consultancy dedicated to guiding students and professionals towards global opportunities. We offer services in international admissions, career counselling, IT education, medical care referrals, and IT solutions — helping individuals and organizations achieve their goals with expert support and reliable service.
+                    </p>
+                </div>  
 
                 <div>
-                    <h3 className="text-[1.2em] font-medium mb-5">GET IN TOUCH</h3>
-                    <div className="flex gap-5 items-center mt-3 text-[0.9em] font-light"><FontAwesomeIcon icon="fa-solid fa-location-dot" /> 9th Street Sinkor,1000 Monrovia 10 Liberia</div>
-                        <div className="flex gap-5 items-center mt-3 text-[0.9em] font-light"><FontAwesomeIcon icon="fa-solid fa-phone" /> +917600300778 +231776530971</div>
-                        <div className="flex gap-5 items-center mt-3 text-[0.9em] font-light"><FontAwesomeIcon icon="fa-solid fa-envelope" /> raqnalconsultancy@gmail.com</div>
+                    <h3 className="text-[1.2em] font-medium mb-5 text-center">GET IN TOUCH</h3>
+                    <div className="flex gap-5 items-center mt-3 text-[0.9em] font-light justify-center"><FontAwesomeIcon icon="fa-solid fa-location-dot" /> 9th Street Sinkor,1000 Monrovia 10 Liberia</div>
+                    <div className="flex gap-5 items-center mt-3 text-[0.9em] font-light justify-center"><FontAwesomeIcon icon="fa-solid fa-phone" /> +917600300778 +231776530971</div>
+                    <div className="flex gap-5 items-center mt-3 text-[0.9em] font-light justify-center"><FontAwesomeIcon icon="fa-solid fa-envelope" /> raqnalconsultancy@gmail.com</div>
                 </div>
             </div>
-            <div className="text-center mt-20">
+            <div className="text-center mt-10">
                 <div className="w-fit mx-auto flex items-center gap-x-2 my-5">
                     <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-white hover:text-(--secondary-color) duration-200">
                         <FontAwesomeIcon icon="fa-brands fa-facebook-f" />
