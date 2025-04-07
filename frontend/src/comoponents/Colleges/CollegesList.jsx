@@ -4,11 +4,12 @@ import { useAnimation } from "../../contexts/AnimationContext";
 
 const CollegesList = () => {
     const { Animated } = useAnimation();
+    let duration = 0.2;
     return (
         <div className="grid md:grid-cols-2 xl:grid-cols-3 lg:mx-[100px]">
             {
                 collegeDetails.map((college, index) => (
-                    <Animated type="slide-from-bottom" delay={index*0.2} className="px-[10px] py-[20px]" key={index}>
+                    <Animated type="slide-from-bottom" delay={0.2} className="px-[10px] py-[20px]" key={index}>
                         <div className="max-w-[500px] mx-auto shadow-sm hover:shadow-lg border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer">
                             <div className="h-[230px]">
                                 <img src={college.coverImage} className="w-full h-full object-cover" />

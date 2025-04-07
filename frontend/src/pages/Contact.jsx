@@ -1,6 +1,10 @@
+import ContactHero from "../comoponents/Contact/ContactHero";
+
 const Contact = () => {
     return (
-        <div></div>
+        <>
+            <ContactHero />
+        </>
     )
 }
 
