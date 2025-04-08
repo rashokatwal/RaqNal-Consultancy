@@ -16,7 +16,7 @@ const Footer = () => {
                 <div>
                     <h3 className="text-[1.2em] font-bold mb-5 text-center">GET IN TOUCH</h3>
                     <div className="flex gap-5 items-center mt-3 text-[0.9em] font-normal justify-center"><FontAwesomeIcon icon="fa-solid fa-location-dot" /> 9th Street Sinkor,1000 Monrovia 10 Liberia</div>
-                    <div className="flex gap-5 items-center mt-3 text-[0.9em] font-normal justify-center"><FontAwesomeIcon icon="fa-solid fa-phone" /> +917600300778 +231776530971</div>
+                    <div className="flex gap-5 items-center mt-3 text-[0.9em] font-normal justify-center"><FontAwesomeIcon icon="fa-solid fa-phone" /> +91-7600300778, +231-776530971</div>
                     <div className="flex gap-5 items-center mt-3 text-[0.9em] font-normal justify-center"><FontAwesomeIcon icon="fa-solid fa-envelope" /> raqnalconsultancy@gmail.com</div>
                 </div>
             </div>

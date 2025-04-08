@@ -5,7 +5,7 @@ const OurServices = () => {
     const { Animated } = useAnimation();
     return (
         <div className="mt-5 mb-30">
-            <Animated type="slide-from-bottom" className="mx-[20px] text-center text-[1.8em]/9 md:text-[3em]/16 text-(--secondary-color) font-semibold md:mb-[100px]">Our Services</Animated>
+            <Animated type="slide-from-bottom" className="mx-[20px] text-center text-[1.4em]/9 md:text-[2.5em]/16 text-(--secondary-color) font-semibold md:mb-[100px]">Our Services</Animated>
             <div className="grid md:grid-cols-2 xl:grid-cols-3 xl:w-[1200px] mx-[20px] xl:mx-auto my-15 gap-x-10 gap-y-10 md:gap-y-30">
                 {
                     servicesDetails.map((service, index) => {

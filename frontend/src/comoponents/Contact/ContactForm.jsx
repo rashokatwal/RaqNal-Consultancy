@@ -55,8 +55,8 @@ const ContactForm = () => {
                     </div>
                     <h2 className="text-[1.2em] text-(--secondary-color) font-semibold">PHONE</h2>
                     <p className="text-center whitespace-nowrap">
-                        +91 7600300778<br />
-                        +231 776530971
+                        +91-7600300778<br />
+                        +231-776530971
                     </p>
                 </Animated>
             </Animated>
