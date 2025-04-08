@@ -5,7 +5,7 @@ const About = () => {
     const { Animated } = useAnimation()
 
     return (
-        <div className="mt-5 mb-20">
+        <div className="mt-15 mb-20">
             <Animated type="slide-from-bottom" delay={0.2} className="flex justify-center">
                 <img src={servicesAssets.about} className="xl:w-[1200px] px-[20px] xl:px-0 mb-10 sm:mb-15" />
             </Animated>
