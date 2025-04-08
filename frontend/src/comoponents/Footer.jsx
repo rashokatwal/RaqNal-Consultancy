@@ -5,7 +5,7 @@ import { useAnimation } from "../contexts/AnimationContext";
 const Footer = () => {
     const { Animated } = useAnimation();
     return (
-        <Animated className="bg-(--background-color) text-(--secondary-color) py-4 px-[10px] border-t-1 border-[#9c9c9c]">
+        <Animated className="bg-(--background-color) text-(--secondary-color) py-4 px-[10px] border-t-0 border-[#9c9c9c]">
             <div className="w-fit mx-auto mt-10">
                 <div className="text-center mb-10">
                     <img src={homeAssets.logo} className="min-w-[150px] max-w-[150px] mb-6 mx-auto"/>
@@ -22,16 +22,16 @@ const Footer = () => {
             </div>
             <div className="text-center mt-10">
                 <div className="w-fit mx-auto flex items-center gap-x-2 my-5">
-                    <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--secondary-color) hover:text-white duration-200">
+                    <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--primary-color) hover:text-white duration-200">
                         <FontAwesomeIcon icon="fa-brands fa-facebook-f" />
                     </span>
-                    <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--secondary-color) hover:text-white duration-200">
+                    <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--primary-color) hover:text-white duration-200">
                         <FontAwesomeIcon icon="fa-brands fa-instagram" />
                     </span>
-                    <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--secondary-color) hover:text-white duration-200">
+                    <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--primary-color) hover:text-white duration-200">
                         <FontAwesomeIcon icon="fa-brands fa-linkedin-in" />
                     </span>
-                    <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--secondary-color) hover:text-white duration-200">
+                    <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-(--primary-color) hover:text-white duration-200">
                         <FontAwesomeIcon icon="fa-brands fa-twitter" />
                     </span>
                 </div>
