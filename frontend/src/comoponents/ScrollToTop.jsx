@@ -5,7 +5,6 @@ function ScrollToTop() {
   const { pathname } = useLocation();
 
   useLayoutEffect(() => {
-    // wait for DOM updates before scrolling
     setTimeout(() => {
       requestAnimationFrame(() => {
         window.scrollTo(0, 0);

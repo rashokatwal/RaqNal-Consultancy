@@ -3,8 +3,8 @@ import { useAnimation } from "../../contexts/AnimationContext";
 const ContactHero = () => {
     const { Animated } = useAnimation();
     return (
-        <div className="w-full h-[55vh]">
-            <div className="absolute h-[70vh] inset-0 bg-[url('../src/assets/Contact/contact_hero_1.png')] bg-cover bg-center opacity-60"></div>
+        <div className="w-full h-[50vh]">
+            <div className="absolute h-[65vh] inset-0 bg-[url('../src/assets/Contact/contact_hero_1.png')] bg-cover bg-center opacity-60"></div>
             <div className="flex flex-col items-center justify-start w-full z-10">
                 <div className="relative md:max-w-6xl sm:w-full text-center px-[20px] mt-20">
                     <div className="md:max-w-2xl mx-auto">
