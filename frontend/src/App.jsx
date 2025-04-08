@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Route, Routes, useLocation, Navigate, Outlet } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes, useLocation, Navigate, Outlet, BrowserRouter } from "react-router-dom";
 import { AnimationProvider } from './contexts/AnimationContext';
 import { NavigationProvider } from './contexts/NavigationContext';
 import { library } from '@fortawesome/fontawesome-svg-core';
@@ -12,25 +12,38 @@ import Colleges from './pages/Colleges';
 import Services from "./pages/Services";
 import Contact from "./pages/Contact";
 import ScrollToTop from "./comoponents/ScrollToTop";
+import { AnimatePresence } from "framer-motion";
+
+const MainLayout = () => {
+  const location = useLocation();
+  return (
+    <>
+      <ScrollToTop />
+      <AnimationProvider>
+        <NavigationProvider>
+          <Navbar />
+          <AnimatePresence mode="wait">
+            <Routes location={location} key={location.pathname}>
+              <Route path="/" element={<Home />} />
+              <Route path="/colleges" element={<Colleges />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/contact" element={<Contact />} />
+            </Routes>
+          </AnimatePresence>
+          <Footer />
+        </NavigationProvider>
+      </AnimationProvider>
+    </>
+  );
+}
+
 function App() {
 
   return (
-    <Router>
-        <ScrollToTop />
-        <AnimationProvider>
-          <NavigationProvider>
-            <Navbar />
-              <Routes>
-                <Route exact path="/" element={<Home />} />
-                <Route exact path="/colleges" element={<Colleges />} />
-                <Route exact path="/services" element={<Services />} />
-                <Route exact path="/contact" element={<Contact />} />
-              </Routes>
-            <Footer />
-          </NavigationProvider>
-        </AnimationProvider>
-    </Router>
-  )
+    <BrowserRouter>
+      <MainLayout />
+    </BrowserRouter>
+  );
 }
 
 export default App

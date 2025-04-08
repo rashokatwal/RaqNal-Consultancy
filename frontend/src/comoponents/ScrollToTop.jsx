@@ -6,9 +6,11 @@ function ScrollToTop() {
 
   useLayoutEffect(() => {
     // wait for DOM updates before scrolling
-    requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
-    });
+    setTimeout(() => {
+      requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+      });
+    }, 300);
   }, [pathname]);
 
   return null;

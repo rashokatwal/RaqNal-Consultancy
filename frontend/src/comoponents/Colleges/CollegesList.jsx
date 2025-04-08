@@ -4,7 +4,7 @@ import { useAnimation } from "../../contexts/AnimationContext";
 
 const CollegesList = () => {
     const { Animated } = useAnimation();
-    let duration = 0.2;
+    // let duration = 0.2;
     return (
         <div className="grid md:grid-cols-2 xl:grid-cols-3 lg:mx-[100px]">
             {

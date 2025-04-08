@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Slider from "react-slick";
 import { collegeDetails } from "./collegeDetails";
 import { useAnimation } from "../../contexts/AnimationContext";
+import { useNavigation } from "../../contexts/NavigationContext";
 
 const PrevArrow = (props) => {
     const { onClick } = props;
@@ -23,6 +24,7 @@ const NextArrow = (props) => {
 
 const Colleges = () => {
     const { Animated } = useAnimation();
+    const { navigate } = useNavigation();
     const settings = {
         dots: true,
         infinite: true,
@@ -84,7 +86,7 @@ const Colleges = () => {
                 </Slider>
             </Animated>
             <Animated type="slide-from-bottom">
-                <button className="bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-12 py-4 rounded-lg shadow-md hover:bg-(--primary-color) cursor-pointer hover:opacity-80 duration-200">
+                <button className="bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-12 py-4 rounded-lg shadow-md hover:bg-(--primary-color) cursor-pointer hover:opacity-80 duration-200" onClick={() => navigate("/colleges")}>
                     See More Colleges
                 </button>
             </Animated>

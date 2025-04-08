@@ -3,7 +3,7 @@ import { useAnimation } from "../../contexts/AnimationContext";
 const CollegesHero = () => {
     const { Animated } = useAnimation();
     return (
-        <div className="w-full h-[70vh]">
+        <div className="w-full h-[70vh] min-h-fit">
             <div className="absolute h-[80vh] inset-0 bg-[url('../src/assets/Colleges/colleges_hero_1.jpeg')] bg-cover bg-center opacity-50"></div>
             <div className="flex flex-col items-center justify-start w-full z-10">
                 <div className="relative md:max-w-6xl sm:w-full text-center px-[20px] mt-20">
@@ -12,9 +12,9 @@ const CollegesHero = () => {
                             Colleges
                         </Animated>
                         <Animated type="slide-from-bottom" delay={0.4} className="text-[1.5em]/10 md:text-[2em] font-medium text-(--secondary-color) my-3">
-                            Explore Prestigious Colleges Offering Quality Education
+                            Find the Right College for Your Future
                         </Animated>
-                        <Animated type="slide-from-bottom" delay={0.6} className="">Our partner colleges provide a diverse and enriching academic environment, fostering innovation and excellence. They offer top-notch facilities and expert faculty to ensure you receive the best education and career opportunities.</Animated>
+                        <Animated type="slide-from-bottom" delay={0.6} className="">Discover top colleges and universities that match your passion and ambition. Take the next step towards building your dream career abroad.</Animated>
                     </div>
                     <Animated type="slide-from-bottom" delay={0.8} className="md:flex gap-2">
                         <input type="text" placeholder="Search College" className="bg-white outline-none shadow-md border-1 border-[#9c9c9c3c] rounded-md px-7 py-4 w-full mt-10"/>
