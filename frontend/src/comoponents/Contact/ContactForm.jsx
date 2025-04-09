@@ -4,7 +4,7 @@ import { Animated } from "../../contexts/AnimationContext";
 const ContactForm = () => {
     return (
         <div className="w-fit mx-auto my-10">
-            <Animated type="slide-from-bottom" className="font-semibold text-center text-[1.3em] text-(--secondary-color) mx-[20px]">Any questions or remarks? Just write us a message!</Animated>
+            <Animated type="slide-from-bottom" className="font-medium text-center text-[1.3em] text-(--secondary-color) mx-[20px]">Any questions or remarks? Just write us a message!</Animated>
             <Animated type="slide-from-bottom" delay={0.4} className={"mx-[20px]"}>
                 <form className="max-w-[450px] mx-auto">
                     <div className="flex flex-row gap-4 mt-5 mb-5">
