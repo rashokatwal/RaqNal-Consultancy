@@ -5,7 +5,7 @@ import { useAnimation } from "../contexts/AnimationContext";
 const Footer = () => {
     const { Animated } = useAnimation();
     return (
-        <Animated className="bg-(--background-color) text-(--secondary-color) py-4 px-[10px] border-t-0 border-[#9c9c9c]">
+        <Animated className="bg-(--background-color) text-(--text-color) py-4 px-[10px] border-t-0 border-[#9c9c9c]">
             <div className="w-fit mx-auto mt-10">
                 <div className="text-center mb-10">
                     <img src={homeAssets.logo} className="min-w-[150px] max-w-[150px] mb-6 mx-auto"/>

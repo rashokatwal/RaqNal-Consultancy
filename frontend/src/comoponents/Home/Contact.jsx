@@ -59,7 +59,7 @@ const Contact = () => {
                             <span className="text-[0.9em] text-left">+91-7600300778, +231-776530971</span>
                         </div>
                     </Animated>
-                    <div className="w-fit mx-0 flex items-center gap-x-2 my-5 my-15 lg:my-0">
+                    <div className="w-fit mx-0 flex items-center gap-x-2 my-15 lg:my-0">
                         <Animated type="slide-from-bottom" duration={0.3} className="flex items-center justify-center text-white text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-white hover:text-(--secondary-color) duration-200">
                             <FontAwesomeIcon icon="fa-brands fa-facebook-f" />
                         </Animated>
