@@ -14,7 +14,7 @@ const Contact = () => {
                     We would love to hear from you! Please fill out the form below.
                 </p>
             </Animated>
-            <div className="flex justify-center m-10 shadow-md border-1 border-[#CED4DA] bg-white w-fit mx-auto">
+            <div className="flex flex-col lg:flex-row justify-center m-10 shadow-md border-1 border-[#CED4DA] bg-white w-fit mx-[20px] mx-auto">
                 <Animated type="slide-from-bottom" delay={0.4} className={"p-10"}>
                     <form className="max-w-[450px] mx-auto">
                         <p className="w-fit text-[1.2em] text-(--secondary-color)">Send us a Message</p>
@@ -42,36 +42,36 @@ const Contact = () => {
                     </form>
                 </Animated>
                 <div className="min-h-full flex flex-col px-10 justify-around bg-(--secondary-color) font-light text-white">
-                    <p className="w-fit text-[1.2em]">Contact Information</p>
-                    <div className="ml-2">
+                    <Animated type="slide-from-bottom" className="w-fit text-[1.2em] my-10 lg:my-0">Contact Information</Animated>
+                    <Animated type="slide-from-bottom" delay={0.4} className="ml-2">
                         <div className="flex gap-3">
                             <FontAwesomeIcon icon={"fa-solid fa-location-dot"} className="text-white text-[1.2em]" />
-                            <span className="text-[0.9em]">9th Street Sinkor, 1000 Monrovia 10, Liberia</span>
+                            <span className="text-[0.9em] text-left">9th Street Sinkor, 1000 Monrovia 10, Liberia</span>
                         </div>
                         <br />
                         <div className="flex gap-3">
                             <FontAwesomeIcon icon={"fa-solid fa-envelope"} className="text-white text-[1.1em]" />
-                            <span className="text-[0.9em]">raqnalconsultancy@gmail.com</span>
+                            <span className="text-[0.9em] text-left">raqnalconsultancy@gmail.com</span>
                         </div>
                         <br />
                         <div className="flex gap-3">
                             <FontAwesomeIcon icon={"fa-solid fa-phone"} className="text-white text-[1.1em]" />
-                            <span className="text-[0.9em]">+91-7600300778, +231-776530971</span>
+                            <span className="text-[0.9em] text-left">+91-7600300778, +231-776530971</span>
                         </div>
-                    </div>
-                    <div className="w-fit flex items-center gap-x-2 my-5">
-                        <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-white hover:text-(--secondary-color) duration-200">
+                    </Animated>
+                    <div className="w-fit mx-0 flex items-center gap-x-2 my-5 my-15 lg:my-0">
+                        <Animated type="slide-from-bottom" duration={0.3} className="flex items-center justify-center text-white text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-white hover:text-(--secondary-color) duration-200">
                             <FontAwesomeIcon icon="fa-brands fa-facebook-f" />
-                        </span>
-                        <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-white hover:text-(--secondary-color) duration-200">
+                        </Animated>
+                        <Animated type="slide-from-bottom" delay={0.3} duration={0.3} className="flex items-center justify-center text-white text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-white hover:text-(--secondary-color) duration-200">
                             <FontAwesomeIcon icon="fa-brands fa-instagram" />
-                        </span>
-                        <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-white hover:text-(--secondary-color) duration-200">
+                        </Animated>
+                        <Animated type="slide-from-bottom" delay={0.4} duration={0.3} className="flex items-center justify-center text-white text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-white hover:text-(--secondary-color) duration-200">
                             <FontAwesomeIcon icon="fa-brands fa-linkedin-in" />
-                        </span>
-                        <span className="flex items-center justify-center text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-white hover:text-(--secondary-color) duration-200">
+                        </Animated>
+                        <Animated type="slide-from-bottom" delay={0.5} duration={0.3} className="flex items-center justify-center text-white text-[1em] text-center h-8 w-8 border-1 rounded-full cursor-pointer hover:bg-white hover:text-(--secondary-color) duration-200">
                             <FontAwesomeIcon icon="fa-brands fa-twitter" />
-                        </span>
+                        </Animated>
                     </div>
                 </div>
             </div>
