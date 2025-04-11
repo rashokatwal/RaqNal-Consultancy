@@ -6,8 +6,7 @@ const CollegeDetails = () => {
     const { name } = useParams();
     return (
         <PageWrapper>
-            <CollegeDetailsHero />
-            <h3>{name}</h3>
+            <CollegeDetailsHero name={name} />
         </PageWrapper>
     )
 }
