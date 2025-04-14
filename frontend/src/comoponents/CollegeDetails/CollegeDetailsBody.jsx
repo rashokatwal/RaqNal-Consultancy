@@ -91,6 +91,19 @@ const CollegeDetailBody = ({name}) => {
                       <Gallery images={images} enableImageSelection={false} />
                   </Animated>
               </Animated>
+              <Animated type="slide-from-bottom" className="text-[1.2em] md:text-[1.5em] font-medium text-(--secondary-color) mb-5">HOSTEL ACCOMODATION</Animated>
+              <Animated delay={0.4} className="rounded-md p-6 bg-(--accent-color) flex items-center">
+                  <Animated type="slide-from-bottom" delay={0.4} className="flex-1">
+                      <ul className="space-y-3 list-inside text-(--text-color)">
+                      {facilities.map((item, index) => (
+                          <li key={index} className="leading-relaxed font-medium">{item}</li>
+                      ))}
+                      </ul>
+                  </Animated>
+                  <Animated type="slide-from-bottom" delay={0.6} className="flex-1">
+                      <Gallery images={images} enableImageSelection={false} />
+                  </Animated>
+              </Animated>
           </div>
     )
 }
