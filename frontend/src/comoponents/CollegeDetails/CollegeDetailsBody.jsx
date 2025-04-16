@@ -11,38 +11,38 @@ const CollegeDetailBody = ({name}) => {
       {
           src: "../src/assets/marwadi-assets/images/building-1.jpg",
           original: "../src/assets/marwadi-assets/images/building-1.jpg",
-          thumbnailWidth: 200,
-          thumbnailHeight: 200,
+          // thumbnailWidth: 200,
+          // thumbnailHeight: 200,
         },
         {
           src: "../src/assets/marwadi-assets/images/building-2.jpg",
           original: "../src/assets/marwadi-assets/images/building-2.jpg",
-          thumbnailWidth: 200,
-          thumbnailHeight: 200,
+          // thumbnailWidth: 200,
+          // thumbnailHeight: 200,
         },
         {
           src: "../src/assets/marwadi-assets/images/classroom-1.jpg",
           original: "../src/assets/marwadi-assets/images/classroom-1.jpg",
-          thumbnailWidth: 200,
-          thumbnailHeight: 200,
+          // thumbnailWidth: 200,
+          // thumbnailHeight: 200,
         },
         {
           src: "../src/assets/marwadi-assets/images/classroom-2.jpg",
           original: "../src/assets/marwadi-assets/images/classroom-2.jpg",
-          thumbnailWidth: 200,
-          thumbnailHeight: 200,
+          // thumbnailWidth: 200,
+          // thumbnailHeight: 200,
         },
         {
           src: "../src/assets/marwadi-assets/images/classroom-3.jpg",
           original: "../src/assets/marwadi-assets/images/classroom-3.jpg",
-          thumbnailWidth: 200,
-          thumbnailHeight: 200,
+          // thumbnailWidth: 200,
+          // thumbnailHeight: 200,
         },
         {
           src: "../src/assets/marwadi-assets/images/library-1.JPG",
           original: "../src/assets/marwadi-assets/images/library-1.JPG",
-          thumbnailWidth: 200,
-          thumbnailHeight: 200,
+          // thumbnailWidth: 200,
+          // thumbnailHeight: 200,
         },
       //   {
       //     src: "../src/assets/marwadi-assets/images/workshop-1.jpg",
@@ -118,7 +118,7 @@ const CollegeDetailBody = ({name}) => {
                   </Animated>
               </div>
               <Animated type="slide-from-bottom" className="text-[1.2em] md:text-[1.5em] font-medium text-(--secondary-color) mb-5">CAMPUS INFRASTRUCTURE</Animated>
-              <Animated delay={0.4} className="rounded-md p-6 bg-(--accent-color) flex items-center mb-15">
+              <Animated delay={0.4} className="rounded-md p-6 bg-(--accent-color) xl:flex items-center mb-15">
                   <Animated type="slide-from-bottom" delay={0.4} className="flex-1">
                       <ul className="space-y-3 list-inside text-(--text-color)">
                       {facilities.map((item, index) => (
@@ -131,7 +131,7 @@ const CollegeDetailBody = ({name}) => {
                   </Animated>
               </Animated>
               <Animated type="slide-from-bottom" className="text-[1.2em] md:text-[1.5em] font-medium text-(--secondary-color) mb-5">HOSTEL ACCOMODATION</Animated>
-              <Animated delay={0.4} className="rounded-md p-6 bg-(--accent-color) flex items-center mb-15">
+              <Animated delay={0.4} className="rounded-md p-6 bg-(--accent-color) xl:flex items-center mb-15">
                   <Animated type="slide-from-bottom" delay={0.6} className="flex-1">
                       <Gallery images={images} enableImageSelection={false} />
                   </Animated>
@@ -144,7 +144,7 @@ const CollegeDetailBody = ({name}) => {
                   </Animated>
               </Animated>
               <Animated type="slide-from-bottom" className="text-[1.2em] md:text-[1.5em] font-medium text-(--secondary-color) mb-5">GALLERY</Animated>
-              <Animated type="slide-from-bottom" delay={0.6} className="flex-1">
+              <Animated type="slide-from-bottom" delay={0.6}>
                   <Gallery images={images} enableImageSelection={false} onClick={handleClick} />
                   {currentImage && (
                     <Lightbox
@@ -164,16 +164,5 @@ const CollegeDetailBody = ({name}) => {
           </div>
     )
 }
-
-// const PhotoGrid = ({IMAGES}) => {
-//     return (
-//       <div className="p-4 bg-[#E9F4FB] rounded-2xl">
-//         <h2 className="text-2xl font-bold text-[#3598DB] mb-4">Campus Gallery</h2>
-//         <Gallery
-//           photos={IMAGES}
-//         />
-//       </div>
-//     );
-//   };
 
 export default CollegeDetailBody;

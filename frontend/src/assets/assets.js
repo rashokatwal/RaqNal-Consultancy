@@ -107,7 +107,7 @@ const collegeAssets = {
     rku_cover,
     rku_logo,
     sharda_cover,
-    sharda_logo
+    sharda_logo,
 }
 
 export { homeAssets, servicesAssets, collegeAssets };
