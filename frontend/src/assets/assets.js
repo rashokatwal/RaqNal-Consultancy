@@ -502,6 +502,8 @@ const gokulAssets = {
     gokul_gallery_10
 }
 
-
+const jainAssets = {
+    
+}
 
 export { homeAssets, servicesAssets, collegeAssets, acharyaAssets, amritaAssets, bmsAssets, chandigarhAssets, duttaAssets, gokulAssets };
