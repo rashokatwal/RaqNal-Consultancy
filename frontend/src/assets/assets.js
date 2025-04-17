@@ -51,6 +51,288 @@ import rku_logo from './Colleges/rku_logo.jpg';
 import sharda_cover from './Colleges/sharda_cover.jpg';
 import sharda_logo from './Colleges/sharda_logo.jpg';
 
+import acharya_campus_1 from './acharya-assets/images/campus_1.jpg';
+import acharya_campus_2 from './acharya-assets/images/campus_2.jpg';
+import acharya_campus_3 from './acharya-assets/images/campus_3.jpg';
+import acharya_campus_4 from './acharya-assets/images/campus_4.jpg';
+import acharya_campus_5 from './acharya-assets/images/campus_5.jpg';
+import acharya_campus_6 from './acharya-assets/images/campus_6.jpg';
+import acharya_campus_7 from './acharya-assets/images/campus_7.jpg';
+import acharya_campus_8 from './acharya-assets/images/campus_8.jpg';
+import acharya_campus_9 from './acharya-assets/images/campus_9.jpg';
+import acharya_campus_10 from './acharya-assets/images/campus_10.jpg';
+import acharya_gallery_1 from './acharya-assets/images/gallery_1.jpg';
+import acharya_gallery_2 from './acharya-assets/images/gallery_2.jpg';
+import acharya_gallery_3 from './acharya-assets/images/gallery_3.jpg';
+import acharya_gallery_4 from './acharya-assets/images/gallery_4.jpg';
+import acharya_gallery_5 from './acharya-assets/images/gallery_5.jpg';
+import acharya_gallery_6 from './acharya-assets/images/gallery_6.jpg';
+import acharya_gallery_7 from './acharya-assets/images/gallery_7.jpg';
+import acharya_gallery_8 from './acharya-assets/images/gallery_8.jpg';
+import acharya_gallery_9 from './acharya-assets/images/gallery_9.jpg';
+
+import amrita_campus_1 from './amrita-assets/images/campus_1.jpg';
+import amrita_campus_2 from './amrita-assets/images/campus_2.jpg';
+import amrita_campus_3 from './amrita-assets/images/campus_3.jpg';
+import amrita_campus_4 from './amrita-assets/images/campus_4.jpg';
+import amrita_campus_5 from './amrita-assets/images/campus_5.jpg';
+import amrita_campus_6 from './amrita-assets/images/campus_6.jpg';
+import amrita_campus_7 from './amrita-assets/images/campus_7.jpg';
+import amrita_campus_8 from './amrita-assets/images/campus_8.jpg';
+import amrita_gallery_1 from './amrita-assets/images/gallery_1.jpg';
+import amrita_gallery_2 from './amrita-assets/images/gallery_2.jpg';
+import amrita_gallery_3 from './amrita-assets/images/gallery_3.webp';
+import amrita_gallery_4 from './amrita-assets/images/gallery_4.jpg';
+import amrita_gallery_5 from './amrita-assets/images/gallery_5.jpg';
+import amrita_gallery_6 from './amrita-assets/images/gallery_6.jpg';
+
+import bms_campus_1 from './bms-assets/images/campus_1.jpg';
+import bms_campus_2 from './bms-assets/images/campus_2.jpg';
+import bms_campus_3 from './bms-assets/images/campus_3.jpg';
+import bms_campus_4 from './bms-assets/images/campus_4.jpg';
+import bms_campus_5 from './bms-assets/images/campus_5.jpg';
+import bms_campus_6 from './bms-assets/images/campus_6.jpg';
+import bms_campus_7 from './bms-assets/images/campus_7.jpg';
+import bms_gallery_1 from './bms-assets/images/gallery_1.jpg';
+import bms_gallery_2 from './bms-assets/images/gallery_2.jpg';
+import bms_gallery_3 from './bms-assets/images/gallery_3.jpg';
+import bms_gallery_4 from './bms-assets/images/gallery_4.jpg';
+import bms_gallery_5 from './bms-assets/images/gallery_5.jpg';
+import bms_gallery_6 from './bms-assets/images/gallery_6.jpg';
+import bms_gallery_7 from './bms-assets/images/gallery_7.jpg';
+import bms_gallery_8 from './bms-assets/images/gallery_8.jpg';
+
+import chandigarh_college_1 from './chandigarh-assets/images/college_1.jpg';
+import chandigarh_college_2 from './chandigarh-assets/images/college_2.webp';
+import chandigarh_college_3 from './chandigarh-assets/images/college_3.jpg';
+import chandigarh_college_4 from './chandigarh-assets/images/college_4.webp';
+import chandigarh_college_5 from './chandigarh-assets/images/college_5.jpg';
+import chandigarh_college_6 from './chandigarh-assets/images/college_6.jpg';
+import chandigarh_college_7 from './chandigarh-assets/images/college_7.jpg';
+import chandigarh_college_8 from './chandigarh-assets/images/college_8.webp';
+import chandigarh_college_9 from './chandigarh-assets/images/college_9.webp';
+import chandigarh_gallery_1 from './chandigarh-assets/images/gallery_1.webp';
+import chandigarh_gallery_2 from './chandigarh-assets/images/gallery_2.webp';
+import chandigarh_gallery_3 from './chandigarh-assets/images/gallery_3.webp';
+import chandigarh_gallery_4 from './chandigarh-assets/images/gallery_4.webp';
+import chandigarh_gallery_5 from './chandigarh-assets/images/gallery_5.webp';
+import chandigarh_gallery_6 from './chandigarh-assets/images/gallery_6.webp';
+import chandigarh_gallery_7 from './chandigarh-assets/images/gallery_7.webp';
+import chandigarh_hostel_1 from './chandigarh-assets/images/hostel_1.webp';
+import chandigarh_hostel_2 from './chandigarh-assets/images/hostel_2.webp';
+import chandigarh_hostel_3 from './chandigarh-assets/images/hostel_3.webp';
+
+import dutta_campus_1 from './dutta-assets/images/campus_1.jpg';
+import dutta_campus_2 from './dutta-assets/images/campus_2.jpg';
+import dutta_campus_3 from './dutta-assets/images/campus_3.jpg';
+import dutta_campus_4 from './dutta-assets/images/campus_4.jpg';
+import dutta_campus_5 from './dutta-assets/images/campus_5.jpg';
+import dutta_campus_6 from './dutta-assets/images/campus_6.jpg';
+import dutta_campus_7 from './dutta-assets/images/campus_7.jpg';
+import dutta_campus_8 from './dutta-assets/images/campus_8.jpg';
+import dutta_campus_9 from './dutta-assets/images/campus_9.jpg';
+import dutta_gallery_1 from './dutta-assets/images/gallery_1.jpg';
+import dutta_gallery_2 from './dutta-assets/images/gallery_2.jpg';
+import dutta_gallery_3 from './dutta-assets/images/gallery_3.jpg';
+import dutta_gallery_4 from './dutta-assets/images/gallery_4.jpg';
+import dutta_gallery_5 from './dutta-assets/images/gallery_5.jpg';
+import dutta_gallery_6 from './dutta-assets/images/gallery_6.jpg';
+
+import gokul_gallery_1 from './gokul-assets/images/gallery_1.jpg';
+import gokul_gallery_2 from './gokul-assets/images/gallery_2.webp';
+import gokul_gallery_3 from './gokul-assets/images/gallery_3.webp';
+import gokul_gallery_4 from './gokul-assets/images/gallery_4.webp';
+import gokul_gallery_5 from './gokul-assets/images/gallery_5.webp';
+import gokul_gallery_6 from './gokul-assets/images/gallery_6.jpg';
+import gokul_gallery_7 from './gokul-assets/images/gallery_7.webp';
+import gokul_gallery_8 from './gokul-assets/images/gallery_8.jpg';
+import gokul_gallery_9 from './gokul-assets/images/gallery_9.webp';
+import gokul_gallery_10 from './gokul-assets/images/gallery_10.jpg';
+
+import jain_campus_1 from './jain-assets/images/campus_1.jpg';
+import jain_campus_2 from './jain-assets/images/campus_2.jpg';
+import jain_campus_3 from './jain-assets/images/campus_3.jpg';
+import jain_campus_4 from './jain-assets/images/campus_4.jpg';
+import jain_campus_5 from './jain-assets/images/campus_5.jpg';
+import jain_campus_6 from './jain-assets/images/campus_6.jpg';
+import jain_campus_7 from './jain-assets/images/campus_7.jpg';
+import jain_campus_8 from './jain-assets/images/campus_8.jpg';
+import jain_campus_9 from './jain-assets/images/campus_9.jpg';
+import jain_gallery_1 from './jain-assets/images/gallery_1.jpg';
+import jain_gallery_2 from './jain-assets/images/gallery_2.jpg';
+import jain_gallery_3 from './jain-assets/images/gallery_3.jpg';
+import jain_gallery_4 from './jain-assets/images/gallery_4.jpg';
+import jain_gallery_5 from './jain-assets/images/gallery_5.jpg';
+import jain_gallery_6 from './jain-assets/images/gallery_6.jpg';
+import jain_gallery_7 from './jain-assets/images/gallery_7.webp';
+import jain_gallery_8 from './jain-assets/images/gallery_8.webp';
+import jain_gallery_9 from './jain-assets/images/gallery_9.jpg';
+import jain_gallery_10 from './jain-assets/images/gallery_10.webp';
+import jain_gallery_11 from './jain-assets/images/gallery_11.webp';
+import jain_gallery_12 from './jain-assets/images/gallery_12.webp';
+import jain_gallery_13 from './jain-assets/images/gallery_13.jpg';
+import jain_gallery_14 from './jain-assets/images/gallery_14.jpg';
+import jain_gallery_15 from './jain-assets/images/gallery_15.jpg';
+
+import kiit_campus_1 from './kiit-assets/images/campus_1.jpg';
+import kiit_campus_2 from './kiit-assets/images/campus_2.jpg';
+import kiit_campus_3 from './kiit-assets/images/campus_3.jpg';
+import kiit_campus_4 from './kiit-assets/images/campus_4.jpg';
+import kiit_campus_5 from './kiit-assets/images/campus_5.jpg';
+import kiit_campus_6 from './kiit-assets/images/campus_6.jpg';
+import kiit_campus_7 from './kiit-assets/images/campus_7.jpg';
+import kiit_campus_8 from './kiit-assets/images/campus_8.jpg';
+import kiit_campus_9 from './kiit-assets/images/campus_9.jpg';
+import kiit_gallery_1 from './kiit-assets/images/gallery_1.jpg';
+import kiit_gallery_2 from './kiit-assets/images/gallery_2.jpg';
+import kiit_gallery_3 from './kiit-assets/images/gallery_3.jpg';
+import kiit_gallery_4 from './kiit-assets/images/gallery_4.webp';
+import kiit_gallery_5 from './kiit-assets/images/gallery_5.jpg';
+import kiit_gallery_6 from './kiit-assets/images/gallery_6.jpg';
+import kiit_gallery_7 from './kiit-assets/images/gallery_7.jpg';
+import kiit_gallery_8 from './kiit-assets/images/gallery_8.jpg';
+import kiit_gallery_9 from './kiit-assets/images/gallery_9.jpg';
+import kiit_gallery_10 from './kiit-assets/images/gallery_10.webp';
+import kiit_gallery_12 from './kiit-assets/images/gallery_11.jpg';
+import kiit_gallery_13 from './kiit-assets/images/gallery_12.jpg';
+import kiit_hostel_1 from './kiit-assets/images/hostel_1.jpg';
+import kiit_hostel_2 from './kiit-assets/images/hostel_2.jpg';
+import kiit_hostel_3 from './kiit-assets/images/hostel_3.jpg';
+import kiit_hostel_4 from './kiit-assets/images/hostel_4.jpg';
+import kiit_hostel_5 from './kiit-assets/images/hostel_5.jpg';
+import kiit_hostel_6 from './kiit-assets/images/hostel_6.jpg';
+import kiit_hostel_7 from './kiit-assets/images/hostel_7.jpg';
+import kiit_hostel_8 from './kiit-assets/images/hostel_8.jpg';
+import kiit_hostel_9 from './kiit-assets/images/hostel_9.jpg';
+
+import lovely_campus_1 from './lovely-assets/images/campus_1.jpg';
+import lovely_campus_2 from './lovely-assets/images/campus_2.jpg';
+import lovely_campus_3 from './lovely-assets/images/campus_3.jpg';
+import lovely_campus_4 from './lovely-assets/images/campus_4.jpg';
+import lovely_campus_5 from './lovely-assets/images/campus_5.jpg';
+import lovely_campus_6 from './lovely-assets/images/campus_6.jpg';
+import lovely_campus_7 from './lovely-assets/images/campus_7.jpg';
+import lovely_campus_8 from './lovely-assets/images/campus_8.jpg';
+import lovely_campus_9 from './lovely-assets/images/campus_9.jpg';
+import lovely_gallery_1 from './lovely-assets/images/gallery_1.jpg';
+import lovely_gallery_2 from './lovely-assets/images/gallery_2.jpg';
+import lovely_gallery_3 from './lovely-assets/images/gallery_3.jpg';
+import lovely_gallery_4 from './lovely-assets/images/gallery_4.jpg';
+import lovely_gallery_5 from './lovely-assets/images/gallery_5.webp';
+import lovely_gallery_6 from './lovely-assets/images/gallery_6.webp';
+import lovely_gallery_7 from './lovely-assets/images/gallery_7.webp';
+import lovely_gallery_8 from './lovely-assets/images/gallery_8.webp';
+import lovely_gallery_9 from './lovely-assets/images/gallery_9.webp';
+import lovely_gallery_10 from './lovely-assets/images/gallery_10.webp';
+import lovely_gallery_11 from './lovely-assets/images/gallery_11.webp';
+import lovely_gallery_12 from './lovely-assets/images/gallery_12.webp';
+import lovely_gallery_13 from './lovely-assets/images/gallery_13.webp';
+import lovely_gallery_14 from './lovely-assets/images/gallery_14.jpg';
+import lovely_gallery_15 from './lovely-assets/images/gallery_15.webp';
+import lovely_gallery_16 from './lovely-assets/images/gallery_16.webp';
+import lovely_gallery_17 from './lovely-assets/images/gallery_17.webp';
+
+import marwadi_building_1 from './marwadi-assets/images/building_1.jpg';
+import marwadi_building_2 from './marwadi-assets/images/building_2.jpg';
+import marwadi_canteen_1 from './marwadi-assets/images/canteen_1.jpg';
+import marwadi_classroom_1 from './marwadi-assets/images/classroom_1.JPG';
+import marwadi_classroom_2 from './marwadi-assets/images/classroom_2.jpg';
+import marwadi_classroom_3 from './marwadi-assets/images/classroom_3.jpg';
+import marwadi_gallery_1 from './marwadi-assets/images/gallery_1.jpg';
+import marwadi_gallery_2 from './marwadi-assets/images/gallery_2.jpg';
+import marwadi_gallery_3 from './marwadi-assets/images/gallery_3.jpg';
+import marwadi_gallery_4 from './marwadi-assets/images/gallery_4.jpg';
+import marwadi_gallery_5 from './marwadi-assets/images/gallery_5.jpg';
+import marwadi_gallery_6 from './marwadi-assets/images/gallery_6.jpg';
+import marwadi_gallery_7 from './marwadi-assets/images/gallery_7.jpg';
+import marwadi_gallery_8 from './marwadi-assets/images/gallery_8.jpg';
+import marwadi_hostel_1 from './marwadi-assets/images/hostel_1.JPG';
+import marwadi_hostel_2 from './marwadi-assets/images/hostel_2.JPG';
+import marwadi_hostel_3 from './marwadi-assets/images/hostel_3.JPG';
+import marwadi_hostel_4 from './marwadi-assets/images/hostel_4.JPG';
+import marwadi_hostel_5 from './marwadi-assets/images/hostel_5.jpg';
+import marwadi_hostel_6 from './marwadi-assets/images/hostel_6.JPG';
+import marwadi_hostel_7 from './marwadi-assets/images/hostel_7.JPG';
+import marwadi_hostel_8 from './marwadi-assets/images/hostel_8.JPG';
+import marwadi_hostel_9 from './marwadi-assets/images/hostel_9.JPG';
+import marwadi_hostel_10 from './marwadi-assets/images/hostel_10.JPG';
+import marwadi_hostel_11 from './marwadi-assets/images/hostel_11.JPG';
+import marwadi_international_1 from './marwadi-assets/images/international_1.JPG';
+import marwadi_international_2 from './marwadi-assets/images/international_2.JPG';
+import marwadi_international_3 from './marwadi-assets/images/international_3.JPG';
+import marwadi_international_4 from './marwadi-assets/images/international_4.JPG';
+import marwadi_library_1 from './marwadi-assets/images/library_1.JPG';
+import marwadi_workshop_1 from './marwadi-assets/images/workshop_1.jpg';
+import marwadi_workshop_2 from './marwadi-assets/images/workshop_2.jpg';
+import marwadi_workshop_3 from './marwadi-assets/images/workshop_3.jpg';
+
+import parul_campus_1 from './parul-assets/images/campus_1.jpg';
+import parul_campus_2 from './parul-assets/images/campus_2.webp';
+import parul_campus_3 from './parul-assets/images/campus_3.webp';
+import parul_campus_4 from './parul-assets/images/campus_4.webp';
+import parul_campus_5 from './parul-assets/images/campus_5.webp';
+import parul_campus_6 from './parul-assets/images/campus_6.jpg';
+import parul_campus_7 from './parul-assets/images/campus_7.jpg';
+import parul_campus_8 from './parul-assets/images/campus_8.jpg';
+import parul_campus_9 from './parul-assets/images/campus_9.jpg';
+import parul_campus_10 from './parul-assets/images/campus_10.jpg';
+import parul_gallery_1 from './parul-assets/images/gallery_1.jpg';
+import parul_gallery_2 from './parul-assets/images/gallery_2.jpg';
+import parul_gallery_3 from './parul-assets/images/gallery_3.jpg';
+import parul_gallery_4 from './parul-assets/images/gallery_4.jpg';
+import parul_gallery_5 from './parul-assets/images/gallery_5.webp';
+import parul_gallery_6 from './parul-assets/images/gallery_6.webp';
+import parul_gallery_7 from './parul-assets/images/gallery_7.webp';
+import parul_gallery_8 from './parul-assets/images/gallery_8.webp';
+import parul_gallery_9 from './parul-assets/images/gallery_9.webp';
+import parul_gallery_10 from './parul-assets/images/gallery_10.webp';
+import parul_gallery_11 from './parul-assets/images/gallery_11.webp';
+import parul_gallery_12 from './parul-assets/images/gallery_12.jpg';
+
+import rk_campus_1 from './rk-assets/images/campus_1.jpg';
+import rk_campus_2 from './rk-assets/images/campus_2.jpg';
+import rk_campus_3 from './rk-assets/images/campus_3.jpg';
+import rk_campus_4 from './rk-assets/images/campus_4.jpg';
+import rk_campus_5 from './rk-assets/images/campus_5.jpg';
+import rk_campus_6 from './rk-assets/images/campus_6.webp';
+import rk_campus_7 from './rk-assets/images/campus_7.jpg';
+import rk_campus_8 from './rk-assets/images/campus_8.jpg';
+import rk_campus_9 from './rk-assets/images/campus_9.jpg';
+import rk_campus_10 from './rk-assets/images/campus_10.jpg';
+import rk_campus_11 from './rk-assets/images/campus_11.jpg';
+import rk_campus_12 from './rk-assets/images/campus_12.jpg';
+import rk_gallery_1 from './rk-assets/images/gallery_1.jpg';
+import rk_gallery_2 from './rk-assets/images/gallery_2.jpg';
+import rk_gallery_3 from './rk-assets/images/gallery_3.jpg';
+import rk_gallery_4 from './rk-assets/images/gallery_4.jpg';
+import rk_gallery_5 from './rk-assets/images/gallery_5.jpg';
+import rk_gallery_6 from './rk-assets/images/gallery_6.jpg';
+import rk_gallery_7 from './rk-assets/images/gallery_7.jpg';
+import rk_gallery_8 from './rk-assets/images/gallery_8.jpg';
+import rk_gallery_9 from './rk-assets/images/gallery_9.jpg';
+import rk_gallery_10 from './rk-assets/images/gallery_10.jpg';
+
+import sharda_campus_1 from './sharda-assets/images/campus_1.jpg';
+import sharda_campus_2 from './sharda-assets/images/campus_2.jpg';
+import sharda_campus_3 from './sharda-assets/images/campus_3.jpg';
+import sharda_campus_4 from './sharda-assets/images/campus_4.jpg';
+import sharda_campus_5 from './sharda-assets/images/campus_5.jpg';
+import sharda_campus_6 from './sharda-assets/images/campus_6.jpg';
+import sharda_campus_7 from './sharda-assets/images/campus_7.jpg';
+import sharda_campus_8 from './sharda-assets/images/campus_8.jpg';
+import sharda_campus_9 from './sharda-assets/images/campus_9.jpg';
+import sharda_campus_10 from './sharda-assets/images/campus_10.jpg';
+import sharda_campus_11 from './sharda-assets/images/campus_11.jpg';
+import sharda_gallery_1 from './sharda-assets/images/gallery_1.webp';
+import sharda_gallery_2 from './sharda-assets/images/gallery_2.webp';
+import sharda_gallery_3 from './sharda-assets/images/gallery_3.webp';
+import sharda_gallery_4 from './sharda-assets/images/gallery_4.webp';
+import sharda_gallery_5 from './sharda-assets/images/gallery_5.webp';
+import sharda_gallery_6 from './sharda-assets/images/gallery_6.webp';
+import sharda_gallery_7 from './sharda-assets/images/gallery_7.webp';
+import sharda_gallery_8 from './sharda-assets/images/gallery_8.webp';
+import sharda_gallery_9 from './sharda-assets/images/gallery_9.webp';
+
 const homeAssets = {
     logo,
     logo_2,
@@ -110,4 +392,116 @@ const collegeAssets = {
     sharda_logo,
 }
 
-export { homeAssets, servicesAssets, collegeAssets };
+const acharyaAssets = {
+    acharya_campus_1,
+    acharya_campus_2,
+    acharya_campus_3,
+    acharya_campus_4,
+    acharya_campus_5,
+    acharya_campus_6,
+    acharya_campus_7,
+    acharya_campus_8,
+    acharya_campus_9,
+    acharya_campus_10,
+    acharya_gallery_1,
+    acharya_gallery_2,
+    acharya_gallery_3,
+    acharya_gallery_4,
+    acharya_gallery_5,
+    acharya_gallery_6,
+    acharya_gallery_7,
+    acharya_gallery_8,
+    acharya_gallery_9
+}
+
+const amritaAssets = {
+    amrita_campus_1,
+    amrita_campus_2,
+    amrita_campus_3,
+    amrita_campus_4,
+    amrita_campus_5,
+    amrita_campus_6,
+    amrita_campus_7,
+    amrita_campus_8,
+    amrita_gallery_1,
+    amrita_gallery_2,
+    amrita_gallery_3,
+    amrita_gallery_4,
+    amrita_gallery_5,
+    amrita_gallery_6
+}
+
+const bmsAssets = {
+    bms_campus_1,
+    bms_campus_2,
+    bms_campus_3,
+    bms_campus_4,
+    bms_campus_5,
+    bms_campus_6,
+    bms_campus_7,
+    bms_gallery_1,
+    bms_gallery_2,
+    bms_gallery_3,
+    bms_gallery_4,
+    bms_gallery_5,
+    bms_gallery_6,
+    bms_gallery_7,
+    bms_gallery_8
+}
+
+const chandigarhAssets = {
+    chandigarh_college_1,
+    chandigarh_college_2,
+    chandigarh_college_3,
+    chandigarh_college_4,
+    chandigarh_college_5,
+    chandigarh_college_6,
+    chandigarh_college_7,
+    chandigarh_college_8,
+    chandigarh_college_9,
+    chandigarh_gallery_1,
+    chandigarh_gallery_2,
+    chandigarh_gallery_3,
+    chandigarh_gallery_4,
+    chandigarh_gallery_5,
+    chandigarh_gallery_6,
+    chandigarh_gallery_7,
+    chandigarh_hostel_1,
+    chandigarh_hostel_2,
+    chandigarh_hostel_3
+}
+
+const duttaAssets = {
+    dutta_campus_1,
+    dutta_campus_2,
+    dutta_campus_3,
+    dutta_campus_4,
+    dutta_campus_5,
+    dutta_campus_6,
+    dutta_campus_7,
+    dutta_campus_8,
+    dutta_campus_9,
+    dutta_gallery_1,
+    dutta_gallery_2,
+    dutta_gallery_3,
+    dutta_gallery_4,
+    dutta_gallery_5,
+    dutta_gallery_6
+}
+
+const gokulAssets = {
+    gokul_gallery_1,
+    gokul_gallery_2,
+    gokul_gallery_3,
+    gokul_gallery_4,
+    gokul_gallery_5,
+    gokul_gallery_6,
+    gokul_gallery_7,
+    gokul_gallery_8,
+    gokul_gallery_9,
+    gokul_gallery_10
+}
+
+
+
+export { homeAssets, servicesAssets, collegeAssets, acharyaAssets, amritaAssets, bmsAssets, chandigarhAssets, duttaAssets, gokulAssets };
