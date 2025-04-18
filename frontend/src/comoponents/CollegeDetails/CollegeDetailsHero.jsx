@@ -1,9 +1,11 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useAnimation } from "../../contexts/AnimationContext";
 import { collegeAssets } from "../../assets/assets";
+import { collegeContents } from "./collegeContents";
 
 const CollegeDetailsHero = ({name}) => {
     const { Animated } = useAnimation();
+    const college = collegeContents[name];
     
     return (
         <div className="w-full h-[40vh] min-h-fit">
@@ -12,9 +14,9 @@ const CollegeDetailsHero = ({name}) => {
                 <div className="relative md:max-w-6xl sm:w-full text-center px-[20px] mt-20">
                     <div className="md:max-w-2xl mx-auto">
                         <Animated type="slide-from-bottom" className="text-[1.8em]/10 md:text-[3em]/16 font-bold text-center text-white flex items-center justify-center gap-5"> 
-                            <img src={collegeAssets.marwadi_logo} className="h-20 rounded-full border-5 border-(--primary-color)" />Marwadi University
+                            <img src={collegeAssets.marwadi_logo} className="h-20 rounded-full border-5 border-(--primary-color)" />{college.name}
                         </Animated>
-                        <Animated type="slide-from-bottom" delay={0.4} className="text-[0.9em] text-white md:text-[1.1em] font-normal tracking-wide"><FontAwesomeIcon icon="fa-solid fa-location-dot" className="text-(--primary-color) mr-1"/> Rajkot, Gujarat, India</Animated>
+                        <Animated type="slide-from-bottom" delay={0.4} className="text-[0.9em] text-white md:text-[1.1em] font-normal tracking-wide"><FontAwesomeIcon icon="fa-solid fa-location-dot" className="text-(--primary-color) mr-1"/> {college.location}</Animated>
                     </div>
                 </div>
             </div>

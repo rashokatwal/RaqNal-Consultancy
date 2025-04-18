@@ -8,4 +8,5 @@ export default defineConfig({
   define: {
     global: 'window', // 👈 this is the fix
   },
+  assetsInclude: ['**/*.JPG'],
 })

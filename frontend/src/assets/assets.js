@@ -74,7 +74,6 @@ import acharya_gallery_9 from './acharya-assets/images/gallery_9.jpg';
 import amrita_campus_1 from './amrita-assets/images/campus_1.jpg';
 import amrita_campus_2 from './amrita-assets/images/campus_2.jpg';
 import amrita_campus_3 from './amrita-assets/images/campus_3.jpg';
-import amrita_campus_4 from './amrita-assets/images/campus_4.jpg';
 import amrita_campus_5 from './amrita-assets/images/campus_5.jpg';
 import amrita_campus_6 from './amrita-assets/images/campus_6.jpg';
 import amrita_campus_7 from './amrita-assets/images/campus_7.jpg';
@@ -418,7 +417,6 @@ const amritaAssets = {
     amrita_campus_1,
     amrita_campus_2,
     amrita_campus_3,
-    amrita_campus_4,
     amrita_campus_5,
     amrita_campus_6,
     amrita_campus_7,
