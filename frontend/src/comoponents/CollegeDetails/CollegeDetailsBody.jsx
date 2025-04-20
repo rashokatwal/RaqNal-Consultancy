@@ -69,6 +69,7 @@ const CollegeDetailBody = ({name}) => {
               <Animated type="slide-from-bottom" className="text-[1.2em] md:text-[1.5em] font-medium text-(--secondary-color) mb-5">CAMPUS INFRASTRUCTURE</Animated>
               <Animated delay={0.4} className="rounded-md p-6 bg-(--accent-color) xl:flex items-center mb-15">
                   <Animated type="slide-from-bottom" delay={0.4} className="flex-1">
+                      {college.campus.description ? <p className="text-(--text-color) font-medium mb-5 ">{college.campus.description}</p> : null}
                       <ul className="space-y-3 list-inside text-(--text-color)">
                       {college.campus.features.map((item, index) => (
                           <li key={index} className="leading-relaxed font-medium">{item}</li>
@@ -76,7 +77,7 @@ const CollegeDetailBody = ({name}) => {
                       </ul>
                   </Animated>
                   <Animated type="slide-from-bottom" delay={0.6} className="flex-1">
-                      <Gallery images={campusImages} enableImageSelection={false} />
+                      <Gallery images={campusImages} enableImageSelection={false} margin={7} maxRows={6} />
                   </Animated>
               </Animated>
               <Animated type="slide-from-bottom" className="text-[1.2em] md:text-[1.5em] font-medium text-(--secondary-color) mb-5">HOSTEL ACCOMODATION</Animated>
@@ -85,6 +86,7 @@ const CollegeDetailBody = ({name}) => {
                       <Gallery images={hostelImages} enableImageSelection={false} />
                   </Animated>
                   <Animated type="slide-from-bottom" delay={0.4} className="flex-1">
+                      {college.hostel.description ? <p className="text-(--text-color) font-medium mb-5">{college.hostel.description}</p> : null}
                       <ul className="space-y-3 list-inside text-(--text-color)">
                       {college.hostel.features.map((item, index) => (
                           <li key={index} className="leading-relaxed font-medium">{item}</li>
