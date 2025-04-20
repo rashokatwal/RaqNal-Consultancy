@@ -98,9 +98,9 @@ export const collegeContents = {
                 marwadiAssets.marwadi_classroom_2,
                 marwadiAssets.marwadi_classroom_3,
                 marwadiAssets.marwadi_library_1,
-                // marwadiAssets.marwadi_workshop_1,
-                // marwadiAssets.marwadi_workshop_2,
-                // marwadiAssets.marwadi_workshop_3
+                marwadiAssets.marwadi_workshop_1,
+                marwadiAssets.marwadi_workshop_2,
+                marwadiAssets.marwadi_workshop_3
             ]
         },
         hostel: {
@@ -122,9 +122,9 @@ export const collegeContents = {
                 marwadiAssets.marwadi_hostel_6,
                 marwadiAssets.marwadi_hostel_7,
                 marwadiAssets.marwadi_hostel_8,
-                // marwadiAssets.marwadi_hostel_9,
-                // marwadiAssets.marwadi_hostel_10,
-                // marwadiAssets.marwadi_hostel_11
+                marwadiAssets.marwadi_hostel_9,
+                marwadiAssets.marwadi_hostel_10,
+                marwadiAssets.marwadi_hostel_11
             ]
         },
         gallery: [
