@@ -90,6 +90,6 @@ export const collegeDetails = [
         location: "Wardha, Maharashtra, India",
         coverImage: collegeAssets.dutta_cover,
         logo: collegeAssets.dutta_logo,
-        link: "/college/dutta"
+        link: "/college/datta"
     }
 ]

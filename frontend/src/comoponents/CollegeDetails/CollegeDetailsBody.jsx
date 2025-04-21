@@ -8,15 +8,38 @@ import { collegeContents } from "./collegeContents";
 const CollegeDetailBody = ({name}) => {
     const { Animated } = useAnimation();
     const college = collegeContents[name];
-    const [campusImages, setCampusImages] = useState([]);
-    const [hostelImages, setHostelImages] = useState([]);
+    // const [campusImages, setCampusImages] = useState([]);
+    // const [hostelImages, setHostelImages] = useState([]);
     const [galleryImages, setGalleryImages] = useState([]);
 
-    function generateImageObjects(images) {
-      return images.map(image => ({
-        src: image,
-        original: image
-      }));
+    useEffect(() => {
+      const loadGalleryImages = async () => {
+        const images = await generateImageObjects(Object.values(college.gallery));
+        setGalleryImages(images);
+      };
+
+      loadGalleryImages();
+    }, []);
+
+    async function generateImageObjects(images) {
+      const getImageSize = (src) => {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            resolve({
+              src,
+              original: src,
+              thumbnail: src,
+              width: img.width,
+              height: img.height,
+            });
+          };
+          img.src = src;
+        });
+      };
+
+      const imageData = await Promise.all(images.map(getImageSize));
+      return imageData;
     }
 
     // const images = generateImageObjects(college.campus.images);
@@ -50,12 +73,6 @@ const CollegeDetailBody = ({name}) => {
       }
     }, [index]);
 
-    useEffect(() => {
-      setCampusImages(generateImageObjects(college.campus.images));
-      setHostelImages(generateImageObjects(college.hostel.images));
-      setGalleryImages(generateImageObjects(college.gallery));
-    }, [])
-
     // const closeLightbox = () => setLightboxIsOpen(false);
       
     return (
@@ -69,24 +86,24 @@ const CollegeDetailBody = ({name}) => {
               <Animated type="slide-from-bottom" className="text-[1.2em] md:text-[1.5em] font-medium text-(--secondary-color) mb-5">CAMPUS INFRASTRUCTURE</Animated>
               <Animated delay={0.4} className="rounded-md p-6 bg-(--accent-color) xl:flex items-center mb-15 gap-10">
                   <Animated type="slide-from-bottom" delay={0.4} className="flex-1">
-                      {college.campus.description ? <p className="text-(--text-color) font-medium mb-5 text-[1em]/10">{college.campus.description}</p> : null}
+                      {college.campus.description ? <p className="text-(--text-color) font-medium mb-5">{college.campus.description}</p> : null}
                       <ul className="space-y-3 list-inside text-(--text-color)">
                       {college.campus.features.map((item, index) => (
                           <li key={index} className="leading-relaxed font-medium">{item}</li>
                       ))}
                       </ul>
                   </Animated>
-                  <Animated type="slide-from-bottom" delay={0.6} className="flex-1">
+                  {/* <Animated type="slide-from-bottom" delay={0.6} className="flex-1">
                       <Gallery images={campusImages} enableImageSelection={false} margin={7} maxRows={6} />
-                  </Animated>
+                  </Animated> */}
               </Animated>
               <Animated type="slide-from-bottom" className="text-[1.2em] md:text-[1.5em] font-medium text-(--secondary-color) mb-5">HOSTEL ACCOMODATION</Animated>
               <Animated delay={0.4} className="rounded-md p-6 bg-(--accent-color) xl:flex items-center mb-15">
-                  <Animated type="slide-from-bottom" delay={0.6} className="flex-1">
+                  {/* <Animated type="slide-from-bottom" delay={0.6} className="flex-1">
                       <Gallery images={hostelImages} enableImageSelection={false} margin={7} maxRows={6} />
-                  </Animated>
+                  </Animated> */}
                   <Animated type="slide-from-bottom" delay={0.4} className="flex-1">
-                      {college.hostel.description ? <p className="text-(--text-color) font-medium mb-5 text-[1em]/10">{college.hostel.description}</p> : null}
+                      {college.hostel.description ? <p className="text-(--text-color) font-medium mb-5">{college.hostel.description}</p> : null}
                       <ul className="space-y-3 list-inside text-(--text-color)">
                       {college.hostel.features.map((item, index) => (
                           <li key={index} className="leading-relaxed font-medium">{item}</li>
