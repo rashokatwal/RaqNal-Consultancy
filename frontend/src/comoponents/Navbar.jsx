@@ -18,7 +18,7 @@ const Navbar = () => {
                 {/* <div className="flex items-center"> */}
                     <img src={homeAssets.logo} alt="Logo" className="w-25"/>
                     <div className="flex items-center justify-end gap-5 w-full">
-                        <ul className={`flex h-fit text-(--secondary-color) text-base font-medium ${isSearchOpen ? "flex-grow delay-0" : "w-fit delay-300"} transition-all linear duration-500`}>
+                        <ul className={`hidden md:flex h-fit text-(--secondary-color) text-base font-medium ${isSearchOpen ? "flex-grow delay-0" : "w-fit delay-300"} transition-all linear duration-500`}>
                             <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200" onClick={() => navigate("/")}>HOME</li>
                             <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200" onClick={() => navigate("/services")}>SERVICES</li>
                             <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200" onClick={() => navigate("/colleges")}>COLLEGES</li>
@@ -30,6 +30,7 @@ const Navbar = () => {
                             {/* <button className="bg-(--secondary-color) text-white px-5 py-2.5 rounded-lg cursor-pointer hover:opacity-80 duration-200">Search</button> */}
                         </div>
                         <FontAwesomeIcon icon="fa-solid fa-magnifying-glass" className="cursor-pointer text-(--secondary-color) hover:text-(--primary-color) duration-200" onClick={() => setIsSearchOpen(!isSearchOpen)}/>
+                        <FontAwesomeIcon icon="fa-solid fa-bars" className="cursor-pointer text-(--secondary-color) text-[1.2em] hover:text-(--primary-color) duration-200" onClick={console.log("")}/>
                     </div>
             </nav>
         </div>

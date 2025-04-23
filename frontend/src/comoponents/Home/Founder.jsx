@@ -12,9 +12,9 @@ const Founder = () => {
                     Meet the Visionary Behind Our Success
                 </h2>
             </Animated>
-            <div className="lg:flex items-center w-fit m-auto mt-15 gap-x-15 px-[20px] md:mx-auto">
+            <div className="lg:flex items-center w-fit m-auto mt-15 gap-x-15 px-[20px]mx-[20px] md:mx-auto">
                 <Animated type="slide-from-bottom">
-                    <img src={homeAssets.founder} className="w-full md:pr-[10px] md:w-[700px] lg:w-[600px] rounded-md" />
+                    <img src={homeAssets.founder} className="w-fit px-[10px] md:pr-[10px] md:w-[700px] lg:w-[600px] rounded-md" />
                 </Animated>
                 <div className="lg:text-left">
                     <Animated type="slide-from-bottom" delay={0.4}>

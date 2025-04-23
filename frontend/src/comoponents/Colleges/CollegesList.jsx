@@ -2,14 +2,29 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { collegeDetails } from "../Home/collegeDetails";
 import { useAnimation } from "../../contexts/AnimationContext";
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 
-const CollegesList = () => {
+const CollegesList = ({collegeName, collegeLocation}) => {
     const { Animated } = useAnimation();
-    
+    const [ filteredColleges, setFilteredColleges ] = useState([]);
+
+    useEffect(() => {
+
+    })
+
+    useEffect(() => {
+        console.log(collegeLocation);
+        collegeName != "" || collegeLocation != "" ? setFilteredColleges(
+            collegeDetails.filter(college =>
+              (collegeName ? college.name.toLowerCase().includes(collegeName.toLowerCase()) : true) &&
+              (collegeLocation ? college.location.toLowerCase() === collegeLocation.toLowerCase() : true)
+            )
+          ) : setFilteredColleges(collegeDetails);
+    }, [collegeName, collegeLocation])
     return (
         <div className="grid md:grid-cols-2 xl:grid-cols-3 lg:mx-[100px]">
             {
-                collegeDetails.map((college, index) => (
+                filteredColleges.map((college, index) => (
                     <Animated type="slide-from-bottom" delay={0.2} className="px-[10px] py-[20px]" key={index}>
                         <Link to={college.link}>
                             <div className="max-w-[500px] mx-auto shadow-sm hover:shadow-lg border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer">

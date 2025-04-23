@@ -1,6 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useAnimation } from "../../contexts/AnimationContext";
-import { collegeAssets } from "../../assets/assets";
+import { useAnimation } from "../../contexts/AnimationContext"
 import { collegeContents } from "./collegeContents";
 
 const CollegeDetailsHero = ({name}) => {
