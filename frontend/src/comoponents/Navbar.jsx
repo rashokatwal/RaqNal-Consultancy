@@ -31,7 +31,7 @@ const Navbar = () => {
       }, [isSideBarOpen]);
 
     return (
-            <div className="px-[20px] xl:px-[70px] py-5 sticky top-0 w-full z-15">
+            <div ref={sidebarRef} className="px-[20px] xl:px-[70px] py-5 sticky top-0 w-full z-15">
                 <nav className={`${navbarWidth} m-auto shadow-md flex items-center justify-between z-10 p-5 py-3 bg-(--background-color) rounded-lg overflow-hidden transition-all duration-600 ease-in-out`}>
                     {/* <div className="flex items-center"> */}
                         <img src={homeAssets.logo} alt="Logo" className="w-25"/>
@@ -51,7 +51,7 @@ const Navbar = () => {
                             <div className="block md:hidden"><FontAwesomeIcon icon="fa-solid fa-bars" className="cursor-pointer text-(--secondary-color) text-[1.2em] hover:text-(--primary-color) duration-200" onClick={() => setIsSideBarOpen(!isSideBarOpen)}/></div>
                         </div>
                 </nav>
-                <div  ref={sidebarRef} className={`block md:hidden bg-(--background-color) fixed top-0 right-0 w-[100vw] ${isSideBarOpen ? 'h-75' : 'h-0'} z-[-10] duration-300 overflow-hidden`}>
+                <div className={`block md:hidden bg-(--background-color) fixed top-0 right-0 w-[100vw] ${isSideBarOpen ? 'h-75' : 'h-0'} z-[-10] duration-300 overflow-hidden`}>
                     <ul className={`text-(--secondary-color) text-base font-medium mt-28`}>
                         <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200 mb-5" onClick={() => {navigate("/");setIsSideBarOpen(false) }}>HOME</li>
                         <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200 mb-5" onClick={() => {navigate("/services");setIsSideBarOpen(false) }}>SERVICES</li>
