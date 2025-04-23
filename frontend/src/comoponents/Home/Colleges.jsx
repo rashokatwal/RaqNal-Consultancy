@@ -53,6 +53,7 @@ const Colleges = () => {
             }
           ]
     };
+    const slideItems = collegeDetails.slice(0, 5);
     return (
         <div className="text-center my-25">
             <Animated type="slide-from-left" className="relative md:max-w-2xl sm:w-full text-center px-[20px] m-auto mt-20 lg:mt-40">
@@ -65,7 +66,7 @@ const Colleges = () => {
             <Animated type="fade-in" duration={1} className="xl:w-[1250px] mx-[20px] xl:mx-auto my-15">
                 <Slider {...settings} >
                     {
-                        collegeDetails.map((college, index) => (
+                        slideItems.map((college, index) => (
                             <Link to={college.link}>
                                 <div className="px-[10px] py-[20px]" key={index}>
                                     <div className="max-w-[500px] mx-auto shadow-sm hover:shadow-lg border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer">

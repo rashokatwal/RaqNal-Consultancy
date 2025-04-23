@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 
 const CollegesList = () => {
     const { Animated } = useAnimation();
+    
     return (
         <div className="grid md:grid-cols-2 xl:grid-cols-3 lg:mx-[100px]">
             {
