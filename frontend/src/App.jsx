@@ -14,6 +14,7 @@ import Contact from "./pages/Contact";
 import ScrollToTop from "./comoponents/ScrollToTop";
 import { AnimatePresence } from "framer-motion";
 import CollegeDetails from "./pages/CollegeDetails";
+import Login from "./pages/Login";
 
 const MainLayout = () => {
   const location = useLocation();
@@ -30,6 +31,7 @@ const MainLayout = () => {
               <Route path="/services" element={<Services />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/college/:name" element={<CollegeDetails />} />
+              <Route path="/login" element={<Login />} />
             </Routes>
           </AnimatePresence>
           <Footer />

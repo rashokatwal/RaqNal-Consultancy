@@ -44,6 +44,21 @@ const Agents = () => {
                         </div>
                     </div>
                 </Animated>
+                <Animated type="slide-from-bottom" delay={0.6} className="shadow-sm border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer mx-[50px] sm:mx-0">
+                    <div className="sm:h-[500px] md:h-[330px]">
+                        <img src={homeAssets.agent_3} className="w-full h-full object-cover" />
+                    </div>
+                    <div className="flex items-center justify-start gap-5 px-6 py-5">
+                        <div className="w-full text-center">
+                            <h3 className="text-(--secondary-color) font-bold mb-1">
+                                James Butler
+                            </h3>
+                            <p className="text-[0.9em]">
+                                Agents Coordinator
+                            </p>
+                        </div>
+                    </div>
+                </Animated>
             </div>
         </div>
     )

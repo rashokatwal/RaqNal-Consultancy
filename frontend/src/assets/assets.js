@@ -8,6 +8,7 @@ import carousel4 from './Home/carousel4.jpeg';
 import founder from './Home/founder.jpg';
 import agent_1 from './Home/agent_1.jpeg';
 import agent_2 from './Home/agent_2.jpeg';
+import agent_3 from './Home/agent_3.jpeg';
 import logo_2 from './Home/logo_2.png';
 import logo_3 from './Home/logo_3.png';
 import logo_white from './Home/logo_white.png';
@@ -345,7 +346,8 @@ const homeAssets = {
     carousel4,
     founder,
     agent_1,
-    agent_2
+    agent_2,
+    agent_3
 }
 
 const servicesAssets = {
