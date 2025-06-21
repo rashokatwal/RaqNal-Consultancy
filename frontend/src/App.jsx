@@ -18,12 +18,14 @@ import Login from "./pages/Login";
 
 const MainLayout = () => {
   const location = useLocation();
+  const dontShowFooterAndNavbar = ["/login"];
+  
   return (
     <>
       <ScrollToTop />
       <AnimationProvider>
         <NavigationProvider>
-          <Navbar />
+          {!dontShowFooterAndNavbar.includes(location.pathname) && <Navbar />}
           <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<Home />} />
@@ -34,7 +36,7 @@ const MainLayout = () => {
               <Route path="/login" element={<Login />} />
             </Routes>
           </AnimatePresence>
-          <Footer />
+          {!dontShowFooterAndNavbar.includes(location.pathname) && <Footer />}
         </NavigationProvider>
       </AnimationProvider>
     </>
