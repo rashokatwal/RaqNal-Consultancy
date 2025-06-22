@@ -1,5 +1,5 @@
-import LoginForm from "../comoponents/Login/LoginForm";
-import PageWrapper from "../comoponents/PageWrapper"
+import LoginForm from "../../comoponents/Login/LoginForm";
+import PageWrapper from "../../comoponents/PageWrapper"
 
 const Login = () => {
     return (

@@ -7,14 +7,14 @@ import { fas } from '@fortawesome/free-solid-svg-icons';
 import { far } from '@fortawesome/free-regular-svg-icons';
 import Navbar from './comoponents/Navbar';
 import Footer from './comoponents/Footer';
-import Home from './pages/Home';
-import Colleges from './pages/Colleges';
-import Services from "./pages/Services";
-import Contact from "./pages/Contact";
+import Home from './pages/user/Home';
+import Colleges from './pages/user/Colleges';
+import Services from "./pages/user/Services";
+import Contact from "./pages/user/Contact";
 import ScrollToTop from "./comoponents/ScrollToTop";
 import { AnimatePresence } from "framer-motion";
-import CollegeDetails from "./pages/CollegeDetails";
-import Login from "./pages/Login";
+import CollegeDetails from "./pages/user/CollegeDetails";
+import Login from "./pages/auth/Login";
 
 const MainLayout = () => {
   const location = useLocation();

@@ -12,6 +12,8 @@ import agent_3 from './Home/agent_3.jpeg';
 import logo_2 from './Home/logo_2.png';
 import logo_3 from './Home/logo_3.png';
 import logo_white from './Home/logo_white.png';
+import bg from './Home/bg.png';
+import bg1 from './Home/bg1.png';
 
 import about from './Services/about.png';
 import service_1 from './Services/service_1.jpg';
@@ -338,6 +340,8 @@ const homeAssets = {
     logo_2,
     logo_3,
     logo_white,
+    bg,
+    bg1,
     hero_background,
     hero_background1,
     carousel1,

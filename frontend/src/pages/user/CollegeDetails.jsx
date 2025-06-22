@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
-import PageWrapper from "../comoponents/PageWrapper"
-import CollegeDetailsHero from "../comoponents/CollegeDetails/CollegeDetailsHero";
-import CollegeDetailBody from "../comoponents/CollegeDetails/CollegeDetailsBody";
+import PageWrapper from "../../comoponents/PageWrapper";
+import CollegeDetailsHero from "../../comoponents/CollegeDetails/CollegeDetailsHero";
+import CollegeDetailBody from "../../comoponents/CollegeDetails/CollegeDetailsBody";
 
 const CollegeDetails = () => {
     const { name } = useParams();
