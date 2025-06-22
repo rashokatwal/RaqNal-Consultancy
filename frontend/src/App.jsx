@@ -1,57 +1,106 @@
-import { BrowserRouter as Router, Route, Routes, useLocation, Navigate, Outlet, BrowserRouter } from "react-router-dom";
-import { AnimationProvider } from './contexts/AnimationContext';
-import { NavigationProvider } from './contexts/NavigationContext';
-import { library } from '@fortawesome/fontawesome-svg-core';
-import { fab } from '@fortawesome/free-brands-svg-icons';
-import { fas } from '@fortawesome/free-solid-svg-icons';
-import { far } from '@fortawesome/free-regular-svg-icons';
-import Navbar from './comoponents/Navbar';
-import Footer from './comoponents/Footer';
-import Home from './pages/user/Home';
-import Colleges from './pages/user/Colleges';
+// App.jsx
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+  Outlet
+} from "react-router-dom";
+
+import { AnimatePresence } from "framer-motion";
+import { AnimationProvider } from "./contexts/AnimationContext";
+import { NavigationProvider } from "./contexts/NavigationContext";
+
+import Navbar from "./comoponents/Navbar";
+import Footer from "./comoponents/Footer";
+import Sidebar from "./comoponents/common/Sidebar";
+import ScrollToTop from "./comoponents/ScrollToTop";
+
+// User Pages
+import Home from "./pages/user/Home";
+import Colleges from "./pages/user/Colleges";
 import Services from "./pages/user/Services";
 import Contact from "./pages/user/Contact";
-import ScrollToTop from "./comoponents/ScrollToTop";
-import { AnimatePresence } from "framer-motion";
 import CollegeDetails from "./pages/user/CollegeDetails";
+
+// Admin Pages
+import AdminDashboard from "./pages/admin/AdminDashboard";
+
+// Auth
 import Login from "./pages/auth/Login";
 
-const MainLayout = () => {
-  const location = useLocation();
-  const dontShowFooterAndNavbar = ["/login"];
-  
-  return (
-    <>
-      <ScrollToTop />
-      <AnimationProvider>
-        <NavigationProvider>
-          {!dontShowFooterAndNavbar.includes(location.pathname) && <Navbar />}
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<Home />} />
-              <Route path="/colleges" element={<Colleges />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/college/:name" element={<CollegeDetails />} />
-              <Route path="/login" element={<Login />} />
-            </Routes>
-          </AnimatePresence>
-          {!dontShowFooterAndNavbar.includes(location.pathname) && <Footer />}
-        </NavigationProvider>
-      </AnimationProvider>
-    </>
-  );
-}
+import { library } from "@fortawesome/fontawesome-svg-core";
+import { fab } from "@fortawesome/free-brands-svg-icons";
+import { fas } from "@fortawesome/free-solid-svg-icons";
+import { far } from "@fortawesome/free-regular-svg-icons";
+library.add(fab, fas, far);
+
+// Layouts
+const UserLayout = () => (
+  <>
+    <Navbar />
+    <ScrollToTop />
+    <Outlet />
+    <Footer />
+  </>
+);
+
+const AdminLayout = () => (
+  <div className="flex">
+    <Sidebar />
+    <ScrollToTop />
+    <Outlet />
+  </div>
+);
+
+const AgentLayout = () => (
+  <div className="flex">
+    <Sidebar />
+    <ScrollToTop />
+    <Outlet />
+  </div>
+)
 
 function App() {
-
   return (
-    <BrowserRouter>
-      <MainLayout />
-    </BrowserRouter>
+    <Router>
+      <AnimationProvider>
+        <NavigationProvider>
+          <AnimatePresence mode="wait">
+            <Routes>
+              {/* Public/User Layout */}
+              <Route element={<UserLayout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/colleges" element={<Colleges />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/college/:name" element={<CollegeDetails />} />
+              </Route>
+
+              {/* Admin Layout */}
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route path="dashboard" element={<AdminDashboard />} />
+                <Route path="applications" element={<AdminDashboard />} />
+                <Route path="agents" element={<AdminDashboard />} />
+                <Route path="contact" element={<AdminDashboard />} />
+              </Route>
+
+              {/* Agent Layout */}
+              <Route path="/agent" element={<AgentLayout />}>
+                {/* <Route path="dashboard" element={<AgentDashboard />} /> */}
+              </Route>
+
+              {/* Auth */}
+              <Route path="/login" element={<Login />} />
+
+              {/* Catch-all route */}
+              <Route path="*" element={<Navigate to="/" />} />
+            </Routes>
+          </AnimatePresence>
+        </NavigationProvider>
+      </AnimationProvider>
+    </Router>
   );
 }
 
-export default App
-
-library.add(fab, fas, far)
+export default App;
