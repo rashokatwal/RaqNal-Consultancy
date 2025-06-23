@@ -4,7 +4,8 @@ import {
   Routes,
   Route,
   Navigate,
-  Outlet
+  Outlet,
+  useLocation
 } from "react-router-dom";
 
 import { AnimatePresence } from "framer-motion";
@@ -33,6 +34,7 @@ import { library } from "@fortawesome/fontawesome-svg-core";
 import { fab } from "@fortawesome/free-brands-svg-icons";
 import { fas } from "@fortawesome/free-solid-svg-icons";
 import { far } from "@fortawesome/free-regular-svg-icons";
+import AdminApplications from "./pages/admin/AdminApplications";
 library.add(fab, fas, far);
 
 // Layouts
@@ -61,44 +63,61 @@ const AgentLayout = () => (
   </div>
 )
 
+const MainLayout = () => {
+  const location = useLocation();
+  return (
+    <AnimationProvider>
+      <NavigationProvider>
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            {/* Public/User Layout */}
+            {/* <Route element={<UserLayout />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/colleges" element={<Colleges />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/college/:name" element={<CollegeDetails />} />
+            </Route> */}
+
+            <Route path="/" element={<UserLayout />}>
+              <Route index element={<Home />} />
+              <Route path="colleges" element={<Colleges />} />
+              <Route path="services" element={<Services />} />
+              <Route path="contact" element={<Contact />} />
+              <Route path="college/:name" element={<CollegeDetails />} />
+            </Route>
+
+            {/* Admin Layout */}
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="applications" element={<AdminApplications />} />
+              <Route path="agents" element={<AdminDashboard />} />
+              <Route path="contact" element={<AdminDashboard />} />
+            </Route>
+
+            {/* Agent Layout */}
+            <Route path="/agent" element={<AgentLayout />}>
+              {/* <Route path="dashboard" element={<AgentDashboard />} /> */}
+            </Route>
+
+            {/* Auth */}
+            <Route path="/login" element={<Login />} />
+
+            {/* Catch-all route */}
+            <Route path="*" element={<Navigate to="/" />} />
+          </Routes>
+        </AnimatePresence>
+      </NavigationProvider>
+    </AnimationProvider>
+  )
+}
+
 function App() {
+  // const location = useLocation();
+
   return (
     <Router>
-      <AnimationProvider>
-        <NavigationProvider>
-          <AnimatePresence mode="wait">
-            <Routes>
-              {/* Public/User Layout */}
-              <Route element={<UserLayout />}>
-                <Route path="/" element={<Home />} />
-                <Route path="/colleges" element={<Colleges />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/college/:name" element={<CollegeDetails />} />
-              </Route>
-
-              {/* Admin Layout */}
-              <Route path="/admin" element={<AdminLayout />}>
-                <Route path="dashboard" element={<AdminDashboard />} />
-                <Route path="applications" element={<AdminDashboard />} />
-                <Route path="agents" element={<AdminDashboard />} />
-                <Route path="contact" element={<AdminDashboard />} />
-              </Route>
-
-              {/* Agent Layout */}
-              <Route path="/agent" element={<AgentLayout />}>
-                {/* <Route path="dashboard" element={<AgentDashboard />} /> */}
-              </Route>
-
-              {/* Auth */}
-              <Route path="/login" element={<Login />} />
-
-              {/* Catch-all route */}
-              <Route path="*" element={<Navigate to="/" />} />
-            </Routes>
-          </AnimatePresence>
-        </NavigationProvider>
-      </AnimationProvider>
+      <MainLayout />
     </Router>
   );
 }
