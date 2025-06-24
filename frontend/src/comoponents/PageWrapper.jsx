@@ -6,13 +6,14 @@ const pageVariants = {
     exit: { opacity: 0, transition: { duration: 0.3, ease: "easeInOut" } },
 };
 
-const PageWrapper = ({ children }) => {
+const PageWrapper = ({ children, className }) => {
   return (
     <motion.div
       variants={pageVariants}
       initial="initial"
       animate="animate"
       exit="exit"
+      className={className}
     >
       {children}
     </motion.div>
