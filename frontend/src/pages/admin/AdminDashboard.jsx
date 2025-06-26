@@ -36,7 +36,10 @@ const AdminDashboard = () => {
                         <SummaryCards key={index} data={item} />
                     ))}
                 </div>
-                <div className="flex mt-5">
+                <div className="flex mt-5 gap-6">
+                    <div className="w-full shadow-sm p-5 pl-0">
+                        <h2 className="text-md font-semibold mb-5 ml-5 text-(--secondary-color)">Agents</h2>
+                    </div>
                     <LineGraph title={"Applications"}/>
                 </div>
             </div>

@@ -2,18 +2,18 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts'
 
 const LineGraph = ({ data, width, height, title }) => {
     const data1 = [
-        { name: 'Jan', applications: 30 },
-        { name: 'Feb', applications: 45 },
-        { name: 'Mar', applications: 20 },
-        { name: 'Apr', applications: 100 },
-        { name: 'May', applications: null },
-        { name: 'Jun', applications: null },
-        { name: 'Jul', applications: null },
-        { name: 'Aug', applications: null },
-        { name: 'Sep', applications: null },
-        { name: 'Oct', applications: null },
-        { name: 'Nov', applications: null },
-        { name: 'Dec', applications: null },
+        { name: 'Jan', applicationsReceived: 30, applicationsApproved: 20 },
+        { name: 'Feb', applicationsReceived: 45, applicationsApproved: 30 },
+        { name: 'Mar', applicationsReceived: 20, applicationsApproved: 20 },
+        { name: 'Apr', applicationsReceived: 100, applicationsApproved: 50 },
+        { name: 'May', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Jun', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Jul', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Aug', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Sep', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Oct', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Nov', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Dec', applicationsReceived: null, applicationsApproved: null },
     ];
     return (
         <div className='shadow-sm p-5 pl-0'>
@@ -21,9 +21,10 @@ const LineGraph = ({ data, width, height, title }) => {
             <LineChart width={600} height={200} data={data1}>
                 <XAxis dataKey="name" fontSize={10}/>
                 <YAxis fontSize={10} />
-                <Tooltip wrapperStyle={{ backgroundColor: '#ccc', fontSize: 15 }} />
+                <Tooltip wrapperStyle={{ backgroundColor: '#ccc', fontSize: 13 }} />
                 <CartesianGrid strokeDasharray="1 1" />
-                <Line type="monotone" dataKey="applications" stroke="#8884d8" />
+                <Line type="monotone" dataKey="applicationsReceived" stroke="#3598DB" />
+                <Line type="monotone" dataKey="applicationsApproved" stroke="#0E2E50" />
             </LineChart>
         </div>
     )
