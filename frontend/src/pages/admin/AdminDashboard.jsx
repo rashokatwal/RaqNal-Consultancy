@@ -30,14 +30,14 @@ const AdminDashboard = () => {
     return (
         <PageWrapper className="w-full">
             <div className="min-w-100 h-screen px-10 py-5">
-                <h1 className="text-2xl font-bold mb-4">Dashboard</h1>
+                {/* <h1 className="text-2xl font-bold mb-4">Dashboard</h1> */}
                 <div className="flex w-full gap-6">
                     {summaryData.map((item, index) => (
                         <SummaryCards key={index} data={item} />
                     ))}
                 </div>
-                <div>
-                    <LineGraph />
+                <div className="flex mt-5">
+                    <LineGraph title={"Applications"}/>
                 </div>
             </div>
         </PageWrapper>

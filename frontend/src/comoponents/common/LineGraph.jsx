@@ -1,6 +1,6 @@
 import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 
-const LineGraph = ({ data, width, height }) => {
+const LineGraph = ({ data, width, height, title }) => {
     const data1 = [
         { name: 'Jan', applications: 30 },
         { name: 'Feb', applications: 45 },
@@ -16,13 +16,16 @@ const LineGraph = ({ data, width, height }) => {
         { name: 'Dec', applications: null },
     ];
     return (
-        <LineChart width={550} height={250} data={data1}>
-            <XAxis dataKey="name" fontSize={10}/>
-            <YAxis fontSize={10} />
-            <Tooltip wrapperStyle={{ backgroundColor: '#ccc', fontSize: 15 }} />
-            <CartesianGrid strokeDasharray="1 1" />
-            <Line type="monotone" dataKey="applications" stroke="#8884d8" />
-        </LineChart>
+        <div className='shadow-sm p-5 pl-0'>
+            <h2 className="text-md font-semibold mb-5 ml-5 text-(--secondary-color)">{title}</h2>
+            <LineChart width={600} height={200} data={data1}>
+                <XAxis dataKey="name" fontSize={10}/>
+                <YAxis fontSize={10} />
+                <Tooltip wrapperStyle={{ backgroundColor: '#ccc', fontSize: 15 }} />
+                <CartesianGrid strokeDasharray="1 1" />
+                <Line type="monotone" dataKey="applications" stroke="#8884d8" />
+            </LineChart>
+        </div>
     )
 }
 
