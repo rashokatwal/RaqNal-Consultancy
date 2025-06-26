@@ -1,6 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PageWrapper from "../../comoponents/PageWrapper"
 import SummaryCards from "../../comoponents/common/SummaryCards";
+import LineGraph from "../../comoponents/common/LineGraph";
 
 const AdminDashboard = () => {
     const summaryData = [
@@ -34,6 +35,9 @@ const AdminDashboard = () => {
                     {summaryData.map((item, index) => (
                         <SummaryCards key={index} data={item} />
                     ))}
+                </div>
+                <div>
+                    <LineGraph />
                 </div>
             </div>
         </PageWrapper>
