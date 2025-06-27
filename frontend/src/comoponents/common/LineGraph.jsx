@@ -18,7 +18,7 @@ const LineGraph = ({ data, width, height, title }) => {
     return (
         <div className='shadow-sm p-5 pl-0'>
             <h2 className="text-md font-semibold mb-5 ml-5 text-(--secondary-color)">{title}</h2>
-            <LineChart width={600} height={200} data={data1}>
+            <LineChart width={600} height={270} data={data1}>
                 <XAxis dataKey="name" fontSize={10}/>
                 <YAxis fontSize={10} />
                 <Tooltip wrapperStyle={{ backgroundColor: '#ccc', fontSize: 13 }} />
