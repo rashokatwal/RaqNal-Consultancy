@@ -48,7 +48,7 @@ const UserLayout = () => (
 );
 
 const AdminLayout = () => (
-  <div className="flex">
+  <div className="flex h-screen overflow-hidden">
     <Sidebar />
     <ScrollToTop />
     <Outlet />
@@ -56,7 +56,7 @@ const AdminLayout = () => (
 );
 
 const AgentLayout = () => (
-  <div className="flex">
+  <div className="flex h-screen overflow-hidden">
     <Sidebar />
     <ScrollToTop />
     <Outlet />

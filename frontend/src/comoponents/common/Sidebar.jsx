@@ -21,7 +21,7 @@ const Sidebar = () => {
   ];
 
   return (
-    <div className="h-screen min-w-fit text-white relative text-center p-5 shadow-lg">
+    <aside className="h-screen min-w-fit text-white text-center p-5 shadow-lg">
         {/* <div className="h-full py-10 rounded-lg" > */}
             <img src={homeAssets.logo} alt="Logo" className="w-40 mx-auto mb-10"/>
             <button className="cursor-pointer whitespace-nowrap px-5 py-3 bg-(--primary-color) m-5 mb-3 rounded-md text-sm flex items-center gap-5">New application <FontAwesomeIcon icon="fa-solid fa-plus" /></button>
@@ -42,7 +42,7 @@ const Sidebar = () => {
                 ))}
             </ul>
         {/* </div> */}
-    </div>
+    </aside>
   );
 };
 
