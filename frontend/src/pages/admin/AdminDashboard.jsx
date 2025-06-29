@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PageWrapper from "../../comoponents/PageWrapper"
 import SummaryCards from "../../comoponents/common/SummaryCards";
 import LineGraph from "../../comoponents/common/LineGraph";
+import BarGraph from "../../comoponents/common/BarGraph";
 
 const AdminDashboard = () => {
     const summaryData = [
@@ -38,43 +39,33 @@ const AdminDashboard = () => {
                     ))}
                 </div>
                 <div className="flex mt-5 gap-6">
-                    <div className="w-full shadow-sm p-5">
-                        <h2 className="text-md font-semibold mb-5 text-(--secondary-color)">Recent Applications</h2>
-                        <div className="overflow-y-auto max-h-65">
-                            <table className="w-full table-auto text-sm">
-                                <thead className="sticky top-0 bg-white">
-                                    <tr className="border-b border-gray-200">
-                                        <th className="text-left py-2 px-4">Application ID</th>
-                                        <th className="text-left py-2 px-4">Applicant Name</th>
-                                        <th className="text-left py-2 px-4">Status</th>
-                                        <th className="text-left py-2 px-4">Date</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {/* Sample data, replace with actual data */}
-                                    {Array.from({ length: 10 }).map((_, index) => (
-                                        <tr key={index} className="border-b border-gray-200">
-                                            <td className="py-2 px-4">APP-{index + 1}</td>
-                                            <td className="py-2 px-4">Applicant {index + 1}</td>
-                                            <td className="py-2 px-4">Approved</td>
-                                            <td className="py-2 px-4">2023-10-0{index + 1}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                    <BarGraph title={"Applications this week"} />
                     <LineGraph title={"Applications over the year"}/>
                 </div>
-                <div className="mt-5">
-                    <h2 className="text-md font-semibold mb-5 text-(--secondary-color)">Recent Activities</h2>
-                    <div className="bg-white shadow-sm p-5">
-                        <ul className="list-disc pl-5 space-y-2">
-                            {/* Sample activities, replace with actual data */}
-                            {Array.from({ length: 5 }).map((_, index) => (
-                                <li key={index}>Activity {index + 1} - {new Date().toLocaleDateString()}</li>
-                            ))}
-                        </ul>
+                <div className="w-full shadow-sm p-5">
+                    <h2 className="text-md font-semibold mb-5 text-(--secondary-color)">Recent Applications</h2>
+                    <div className="overflow-y-auto max-h-65">
+                        <table className="w-full table-auto text-sm">
+                            <thead className="sticky top-0 bg-white">
+                                <tr className="border-b border-gray-200">
+                                    <th className="text-left py-2 px-4">Application ID</th>
+                                    <th className="text-left py-2 px-4">Applicant Name</th>
+                                    <th className="text-left py-2 px-4">Status</th>
+                                    <th className="text-left py-2 px-4">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {/* Sample data, replace with actual data */}
+                                {Array.from({ length: 10 }).map((_, index) => (
+                                    <tr key={index} className="border-b border-gray-200">
+                                        <td className="py-2 px-4">APP-{index + 1}</td>
+                                        <td className="py-2 px-4">Applicant {index + 1}</td>
+                                        <td className="py-2 px-4">Approved</td>
+                                        <td className="py-2 px-4">2023-10-0{index + 1}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
