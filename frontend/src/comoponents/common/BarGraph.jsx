@@ -4,7 +4,7 @@ const BarGraph  = ({data1, width, height, title}) => {
   const data = [
     { name: 'Mon', applications: 2 },
     { name: 'Tue', applications: 5 },
-    { name: 'Wed', applications: 0 },
+    { name: 'Wed', applications: 1 },
     { name: 'Thu', applications: 10 },
     { name: 'Fri', applications: 2 },
     { name: 'Sat', applications: 6 },
