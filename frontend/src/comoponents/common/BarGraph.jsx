@@ -20,7 +20,7 @@ const BarGraph  = ({data1, width, height, title}) => {
         <Tooltip wrapperStyle={{fontSize: 13, backgroundColor: '#ccc' }} />
         {/* <Legend width={100} wrapperStyle={{ top: 40, right: 20, backgroundColor: '#f5f5f5', border: '1px solid #d5d5d5', borderRadius: 3, lineHeight: '40px' }} /> */}
         <CartesianGrid stroke="#ccc" strokeDasharray="5 5" />
-        <Bar dataKey="applications" fill="#3598DB" barSize={10} radius={10} />
+        <Bar dataKey="applications" fill="#3598DB" barSize={10} radius={10} isAnimationActive={true} animationBegin={500} animationDuration={1000} />
       </BarChart>
     </div>
   )

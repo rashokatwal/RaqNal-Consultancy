@@ -23,8 +23,8 @@ const LineGraph = ({ data, width, height, title }) => {
                 <YAxis fontSize={10} stroke="" />
                 <Tooltip wrapperStyle={{ backgroundColor: '#ccc', fontSize: 13 }} />
                 <CartesianGrid strokeDasharray="1 1" />
-                <Line type="monotone" dataKey="applicationsReceived" stroke="#3598DB" />
-                <Line type="monotone" dataKey="applicationsApproved" stroke="#0E2E50" />
+                <Line type="monotone" dataKey="applicationsReceived" stroke="#3598DB" isAnimationActive={true} animationBegin={500} animationDuration={1500} />
+                <Line type="monotone" dataKey="applicationsApproved" stroke="#0E2E50" isAnimationActive={true} animationBegin={500} animationDuration={1500} />
             </LineChart>    
         </div>
     )
