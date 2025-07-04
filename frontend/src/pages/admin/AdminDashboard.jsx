@@ -30,9 +30,7 @@ const AdminDashboard = () => {
 
     return (
         <PageWrapper className="w-full">
-            <div className="min-w-100 h-screen px-10 py-5 overflow-y-scroll">
-                <p className="text-sm font-medium mb-2">Admin / <span className="text-(--secondary-color)">Dashboard</span></p>
-                <h1 className="text-xl font-bold mb-5 text-(--secondary-color)">Dashboard</h1>
+            <div>
                 <div className="flex w-full gap-6">
                     {summaryData.map((item, index) => (
                         <SummaryCards key={index} data={item} />

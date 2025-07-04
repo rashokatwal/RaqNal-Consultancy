@@ -35,6 +35,7 @@ import { fab } from "@fortawesome/free-brands-svg-icons";
 import { fas } from "@fortawesome/free-solid-svg-icons";
 import { far } from "@fortawesome/free-regular-svg-icons";
 import AdminApplications from "./pages/admin/AdminApplications";
+import TopBar from "./comoponents/common/TopBar";
 library.add(fab, fas, far);
 
 // Layouts
@@ -50,8 +51,11 @@ const UserLayout = () => (
 const AdminLayout = () => (
   <div className="flex h-screen overflow-hidden">
     <Sidebar />
-    <ScrollToTop />
-    <Outlet />
+    <div className="min-w-100 h-screen px-10 py-5 overflow-y-scroll">
+      <ScrollToTop />
+      <TopBar />
+      <Outlet />
+    </div>
   </div>
 );
 
