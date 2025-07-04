@@ -36,11 +36,11 @@ const AdminDashboard = () => {
                         <SummaryCards key={index} data={item} />
                     ))}
                 </div>
-                <div className="flex mt-5 gap-6">
-                    <BarGraph title={"Applications this week"} />
-                    <LineGraph title={"Applications over the year"}/>
+                <div className="flex mt-5 gap-6 w-full">
+                    <BarGraph title={"Applications this week"} width={500} height={270} />
+                    <LineGraph title={"Applications over the year"} width={600} height={270}/>
                 </div>
-                <div className="w-full shadow-sm p-5 mt-5">
+                <div className="-w-full shadow-sm p-5 mt-5">
                     <h2 className="text-md font-semibold mb-5 text-(--secondary-color)">Recent Applications</h2>
                     <div className="overflow-y-auto max-h-100">
                         <table className="w-full table-auto text-sm">
