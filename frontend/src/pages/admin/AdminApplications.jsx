@@ -12,6 +12,7 @@ const AdminApplications = () => {
                             <th className="text-left py-2 px-4">College</th>
                             <th className="text-center py-2 px-4">Status</th>
                             <th className="text-left py-2 px-4">Date</th>
+                            {/* <th className="text-left py-2 px-4">Options</th> */}
                         </tr>
                     </thead>
                     <tbody>
@@ -27,8 +28,9 @@ const AdminApplications = () => {
                                     </div>
                                 </td>
                                 <td className="py-2 px-4">College {index + 1}</td>
-                                <td className="py-2 px-4"><p className="py-2 px-4 text-[10px] bg-green-600 text-white text-center uppercase w-fit mx-auto rounded-lg">Approved</p></td>
+                                <td className="py-2 px-4"><p className="py-1 px-2 text-[10px] bg-green-600 text-white text-center uppercase w-fit mx-auto rounded-sm">Approved</p></td>
                                 <td className="py-2 px-4">2023-10-0{index + 1}</td>
+                                <td className="py-2 px-4"> Assign</td>
                             </tr>
                         ))}
                     </tbody>
