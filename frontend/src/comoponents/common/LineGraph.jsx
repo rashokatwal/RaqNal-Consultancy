@@ -16,7 +16,7 @@ const LineGraph = ({ data, width, height, title }) => {
         { name: 'Dec', applicationsReceived: null, applicationsApproved: null },
     ];
     return (
-        <div className='shadow-sm p-5 pl-0 rounded-md'>
+        <div className='shadow-sm p-5 pl-0 rounded-md bg-white'>
             <h2 className="text-md font-semibold mb-5 ml-5 text-(--secondary-color)">{title}</h2>
             <LineChart width={width} height={height} data={data1}>
                 <XAxis dataKey="name" fontSize={10} stroke=""/>

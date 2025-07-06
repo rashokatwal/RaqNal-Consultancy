@@ -3,7 +3,7 @@ import PageWrapper from "../../comoponents/PageWrapper";
 const AdminApplications = () => {
     return (
         <PageWrapper>
-            <div className="overflow-y-auto max-h-full min-w-full">
+            <div className="overflow-y-auto max-h-full min-w-full bg-white shadow-sm p-5 rounded-md">
                 <table className="w-full table-auto text-sm">
                     <thead className="sticky top-0 bg-white">
                         <tr className="border-b border-gray-200">

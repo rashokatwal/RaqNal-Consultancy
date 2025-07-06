@@ -21,9 +21,9 @@ const Sidebar = () => {
   ];
 
   return (
-    <aside className="h-screen min-w-fit text-white text-center p-5 shadow-lg">
+    <aside className="min-w-fit text-white text-center p-5 pt-10 rounded-2xl shadow-md bg-white m-5 mr-0">
         {/* <div className="h-full py-10 rounded-lg" > */}
-            <img src={homeAssets.logo} alt="Logo" className="w-40 mx-auto mb-10"/>
+            <img src={homeAssets.logo} alt="Logo" className="w-40 mx-auto mb-10 rounded-lg"/>
             <button className="cursor-pointer whitespace-nowrap px-5 py-3 bg-(--primary-color) m-5 mb-3 rounded-md text-sm flex items-center gap-5">New application <FontAwesomeIcon icon="fa-solid fa-plus" /></button>
             <ul className="space-y-8 text-sm font-medium text-gray-400 p-4 mx-5">
                 {adminNavItems.map((item) => (

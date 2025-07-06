@@ -49,9 +49,9 @@ const UserLayout = () => (
 );
 
 const AdminLayout = () => (
-  <div className="flex h-screen overflow-hidden">
+  <div className="flex h-screen overflow-hidden bg-[#f2f5f7]">
     <Sidebar />
-    <div className="w-full h-screen px-10 py-5 overflow-y-scroll">
+    <div className="w-full h-screen px-7 py-5 overflow-y-scroll">
       <ScrollToTop />
       <TopBar />
       <Outlet />
@@ -60,7 +60,7 @@ const AdminLayout = () => (
 );
 
 const AgentLayout = () => (
-  <div className="flex h-screen overflow-hidden">
+  <div className="flex h-screen overflow-hidden bg-[#f2f5f7]">
     <Sidebar />
     <ScrollToTop />
     <Outlet />
