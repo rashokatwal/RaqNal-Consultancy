@@ -28,6 +28,31 @@ const AdminDashboard = () => {
         }
     ]
 
+    const lineGraphData = [
+        { name: 'Jan', applicationsReceived: 30, applicationsApproved: 20 },
+        { name: 'Feb', applicationsReceived: 45, applicationsApproved: 30 },
+        { name: 'Mar', applicationsReceived: 20, applicationsApproved: 20 },
+        { name: 'Apr', applicationsReceived: 100, applicationsApproved: 50 },
+        { name: 'May', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Jun', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Jul', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Aug', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Sep', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Oct', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Nov', applicationsReceived: null, applicationsApproved: null },
+        { name: 'Dec', applicationsReceived: null, applicationsApproved: null },
+    ];
+
+    const barGraphData = [
+        { name: 'Mon', applications: 2 },
+        { name: 'Tue', applications: 5 },
+        { name: 'Wed', applications: 1 },
+        { name: 'Thu', applications: 10 },
+        { name: 'Fri', applications: 2 },
+        { name: 'Sat', applications: 6 },
+        { name: 'Sun', applications: 3 }
+    ];
+
     return (
         <PageWrapper className="w-full">
             <div>
@@ -37,8 +62,8 @@ const AdminDashboard = () => {
                     ))}
                 </div>
                 <div className="flex mt-5 gap-6 w-full">
-                    <BarGraph title={"Applications this week"} width={525} height={270} />
-                    <LineGraph title={"Applications over the year"} width={600} height={270}/>
+                    <BarGraph title={"Applications this week"} width={525} height={270} data={barGraphData} />
+                    <LineGraph title={"Applications over the year"} width={600} height={270} data={lineGraphData} />
                 </div>
                 <div className="-w-full shadow-sm p-5 mt-5 h-full rounded-md bg-white">
                     <h2 className="text-md font-semibold mb-5 text-(--secondary-color)">Recent Applications</h2>

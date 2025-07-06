@@ -1,16 +1,6 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, CartesianGrid } from 'recharts';
 
-const BarGraph  = ({data1, width, height, title}) => {
-  const data = [
-    { name: 'Mon', applications: 2 },
-    { name: 'Tue', applications: 5 },
-    { name: 'Wed', applications: 1 },
-    { name: 'Thu', applications: 10 },
-    { name: 'Fri', applications: 2 },
-    { name: 'Sat', applications: 6 },
-    { name: 'Sun', applications: 3 }
-  ];
-
+const BarGraph  = ({data, width, height, title}) => {
   return (
     <div className='shadow-sm p-5 pl-0 rounded-md bg-white'>
       <h2 className="text-md font-semibold mb-5 ml-5 text-(--secondary-color)">{title}</h2>
