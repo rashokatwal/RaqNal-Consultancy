@@ -36,6 +36,7 @@ import { fas } from "@fortawesome/free-solid-svg-icons";
 import { far } from "@fortawesome/free-regular-svg-icons";
 import AdminApplications from "./pages/admin/AdminApplications";
 import TopBar from "./comoponents/common/TopBar";
+import AdminAgents from "./pages/admin/AdminAgents";
 library.add(fab, fas, far);
 
 // Layouts
@@ -95,7 +96,7 @@ const MainLayout = () => {
             <Route path="/admin" element={<AdminLayout />}>
               <Route path="dashboard" element={<AdminDashboard />} />
               <Route path="applications" element={<AdminApplications />} />
-              <Route path="agents" element={<AdminDashboard />} />
+              <Route path="agents" element={<AdminAgents />} />
               <Route path="contact" element={<AdminDashboard />} />
             </Route>
 

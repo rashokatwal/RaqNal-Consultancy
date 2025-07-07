@@ -70,12 +70,12 @@ const AdminDashboard = () => {
                     <div className="overflow-y-auto max-h-100">
                         <table className="w-full table-auto text-sm">
                             <thead className="sticky top-0 bg-white">
-                                <tr className="border-b border-gray-200">
-                                    <th className="text-left py-2 px-4">Application ID</th>
-                                    <th className="text-left py-2 px-4">Applicant</th>
-                                    <th className="text-left py-2 px-4">College</th>
-                                    <th className="text-center py-2 px-4">Status</th>
-                                    <th className="text-left py-2 px-4">Date</th>
+                                <tr className="border-b border-gray-200 text-xs">
+                                    <th className="text-left py-2 px-4">APPLICATION ID</th>
+                                    <th className="text-left py-2 px-4">APPLICANT</th>
+                                    <th className="text-left py-2 px-4">COLLEGE</th>
+                                    <th className="text-center py-2 px-4">STATUS</th>
+                                    <th className="text-left py-2 px-4">DATE</th>
                                 </tr>
                             </thead>
                             <tbody>

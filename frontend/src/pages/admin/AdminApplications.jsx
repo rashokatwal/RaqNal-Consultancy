@@ -6,18 +6,18 @@ const AdminApplications = () => {
             <div className="overflow-y-auto max-h-full min-w-full bg-white shadow-sm p-5 rounded-md">
                 <table className="w-full table-auto text-sm">
                     <thead className="sticky top-0 bg-white">
-                        <tr className="border-b border-gray-200">
-                            <th className="text-left py-2 px-4">Application ID</th>
-                            <th className="text-left py-2 px-4">Applicant</th>
-                            <th className="text-left py-2 px-4">College</th>
-                            <th className="text-center py-2 px-4">Status</th>
-                            <th className="text-left py-2 px-4">Date</th>
+                        <tr className="border-b border-gray-200 text-xs">
+                            <th className="text-left py-2 px-4">APPLICATION ID</th>
+                            <th className="text-left py-2 px-4">APPLICANT</th>
+                            <th className="text-left py-2 px-4">COLLEGE</th>
+                            <th className="text-center py-2 px-4">STATUS</th>
+                            <th className="text-left py-2 px-4">DATE</th>
                             {/* <th className="text-left py-2 px-4">Options</th> */}
                         </tr>
                     </thead>
                     <tbody>
                         {/* Sample data, replace with actual data */}
-                        {Array.from({ length: 10 }).map((_, index) => (
+                        {Array.from({ length: 5 }).map((_, index) => (
                             <tr key={index} className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200">
                                 <td className="py-2 px-4">APP-{index + 1}</td>
                                 <td className="p-4 flex items-center gap-3">
