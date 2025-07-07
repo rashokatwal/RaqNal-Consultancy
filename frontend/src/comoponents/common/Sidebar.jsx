@@ -22,25 +22,30 @@ const Sidebar = () => {
 
   return (
     <aside className="min-w-fit fixed 2xl:relative h-full left-0 text-white z-9 text-center p-5 pr-2 rounded-2xl">
-        <div className="h-full py-10 px-3 rounded-lg bg-white shadow-md" >
-            <img src={homeAssets.logo} alt="Logo" className="w-40 mx-auto mb-10 rounded-lg"/>
-            <button className="cursor-pointer whitespace-nowrap px-5 py-3 bg-(--primary-color) m-5 mb-3 rounded-md text-sm flex items-center gap-5">New Application <FontAwesomeIcon icon="fa-solid fa-plus" /></button>
-            <ul className="space-y-8 text-sm font-medium text-gray-400 p-4 mx-5">
-                {adminNavItems.map((item) => (
-                    <li
-                    key={item.name}
-                    onClick={() => navigate(item.path)}
-                    className={`flex items-center gap-3 cursor-pointer transition-colors ${
-                        currentPath === item.path ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"
-                    }`}
-                    >
-                        <span className="w-5 h-5 flex items-center justify-center">
-                            <FontAwesomeIcon icon={item.icon} className="text-base" />
-                        </span>
-                        <span className="leading-none">{item.name}</span>
-                    </li>
-                ))}
-            </ul>
+        <div className="h-full py-10 px-3 rounded-lg bg-white shadow-md flex flex-col justify-between" >
+            <div>
+              <img src={homeAssets.logo} alt="Logo" className="w-40 mx-auto mb-10 rounded-lg"/>
+              <button className="cursor-pointer whitespace-nowrap px-5 py-3 bg-(--primary-color) m-5 mb-3 rounded-md text-sm flex items-center gap-5">New Application <FontAwesomeIcon icon="fa-solid fa-plus" /></button>
+              <ul className="space-y-8 text-sm font-medium text-gray-400 p-4 mx-5">
+                  {adminNavItems.map((item) => (
+                      <li
+                      key={item.name}
+                      onClick={() => navigate(item.path)}
+                      className={`flex items-center gap-3 cursor-pointer transition-colors ${
+                          currentPath === item.path ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"
+                      }`}
+                      >
+                          <span className="w-5 h-5 flex items-center justify-center">
+                              <FontAwesomeIcon icon={item.icon} className="text-base" />
+                          </span>
+                          <span className="leading-none">{item.name}</span>
+                      </li>
+                  ))}
+              </ul>
+            </div>
+            <div className="text-sm font-medium text-gray-400 p-4 mx-5 text-left">
+              <p className="cursor-pointer hover:text-(--primary-color)">Profile</p>
+            </div>
         </div>
     </aside>
   );
