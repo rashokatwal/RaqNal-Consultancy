@@ -2,11 +2,13 @@ import { useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useNavigation } from "../../contexts/NavigationContext";
 import { homeAssets } from "../../assets/assets";
+import { useState } from "react";
 
 const Sidebar = () => {
   const location = useLocation();
   const { navigate } = useNavigation();
   const currentPath = location.pathname;
+  const [isDropDownOpen, setIsDropdownOpen] = useState(false);
 
   const adminNavItems = [
     { name: "Dashboard", path: "/admin/dashboard", icon: "fa-solid fa-chart-simple" },
@@ -22,11 +24,11 @@ const Sidebar = () => {
 
   return (
     <aside className="min-w-fit fixed 2xl:relative h-full left-0 text-white z-9 text-center p-5 pr-2 rounded-2xl">
-        <div className="h-full py-10 px-3 rounded-lg bg-white shadow-md flex flex-col justify-between" >
+        <div className="h-full py-10 px-3 rounded-lg bg-white shadow-md" >
             <div>
               <img src={homeAssets.logo} alt="Logo" className="w-40 mx-auto mb-10 rounded-lg"/>
               <button className="cursor-pointer whitespace-nowrap px-5 py-3 bg-(--primary-color) m-5 mb-3 rounded-md text-sm flex items-center gap-5">New Application <FontAwesomeIcon icon="fa-solid fa-plus" /></button>
-              <ul className="space-y-8 text-sm font-medium text-gray-400 p-4 mx-5">
+              <ul className="space-y-8 text-sm font-medium text-gray-400 py-4 px-2 mx-5">
                   {adminNavItems.map((item) => (
                       <li
                       key={item.name}
@@ -43,10 +45,15 @@ const Sidebar = () => {
                   ))}
               </ul>
             </div>
-            <div className="text-sm font-medium text-gray-400 p-4 mx-5 text-left">
-              <div className="flex items-center gap-3">
-                <img src="..\src\assets\default-applicant.jpg" width={25} height={25} className="rounded-full" /><p className="cursor-pointer hover:text-(--primary-color)">Varney S. Butler</p><FontAwesomeIcon icon="fa-solid fa-chevron-right" className="text-xs cursor-pointer" />
+            <h2 className="text-gray-500 text-left mx-5 my-4 font-extrabold text-xs">ACCOUNT</h2>
+            <div className="text-sm relative font-medium text-gray-400 px-2 py-3 mx-5 text-left">
+              <div className="flex items-center gap-3" onClick={() => setIsDropdownOpen(!isDropDownOpen)}>
+                <img src="..\src\assets\default-applicant.jpg" width={25} height={25} className="rounded-full" /><p className="cursor-pointer hover:text-(--primary-color)">Varney S. Butler</p><FontAwesomeIcon icon="fa-solid fa-chevron-down" className={`text-xs cursor-pointer ${isDropDownOpen ? "rotate-180" : ""} duration-200`} />
               </div>
+              <ul className={`space-y-3 my-5 mx-10 ${isDropDownOpen ? "h-100" : "h-0"} overflow-hidden duration-200`}>
+                <li className="cursor-pointer hover:text-(--primary-color) duration-200"><FontAwesomeIcon icon="fa-solid fa-user" className="mr-4" />Profile</li>
+                <li className="cursor-pointer text-red-400"><FontAwesomeIcon icon="fa-solid fa-arrow-right-from-bracket" className="mr-4" />Logout</li>
+              </ul>
             </div>
         </div>
     </aside>
