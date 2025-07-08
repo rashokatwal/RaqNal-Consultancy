@@ -44,7 +44,9 @@ const Sidebar = () => {
               </ul>
             </div>
             <div className="text-sm font-medium text-gray-400 p-4 mx-5 text-left">
-              <p className="cursor-pointer hover:text-(--primary-color)">Profile</p>
+              <div className="flex items-center gap-3">
+                <img src="..\src\assets\default-applicant.jpg" width={25} height={25} className="rounded-full" /><p className="cursor-pointer hover:text-(--primary-color)">Varney S. Butler</p><FontAwesomeIcon icon="fa-solid fa-chevron-right" className="text-xs cursor-pointer" />
+              </div>
             </div>
         </div>
     </aside>
