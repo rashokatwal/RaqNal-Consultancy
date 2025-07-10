@@ -1,9 +1,10 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PageWrapper from "../../comoponents/PageWrapper";
 
 const AdminAgents = () => {
     return (
         <PageWrapper>
-            <div className="overflow-y-auto max-h-full min-w-full bg-white shadow-sm p-5 rounded-md">
+            <div className="overflow-y-auto max-h-full min-w-full bg-white shadow-sm p-5 rounded-md relative">
                 <table className="w-full table-auto text-sm">
                     <thead className="sticky top-0 bg-white">
                         <tr className="border-b border-gray-200 text-xs">
@@ -35,6 +36,7 @@ const AdminAgents = () => {
                         ))}
                     </tbody>
                 </table>
+                <button className="px-5 py-3 bg-(--primary-color) text-white fixed bottom-10 right-15 rounded-md shadow-lg cursor-pointer flex gap-3 items-center justify-center text-sm"><FontAwesomeIcon icon={"fa-solid fa-plus"} /> Add Agent</button>
             </div>
         </PageWrapper>
     )
