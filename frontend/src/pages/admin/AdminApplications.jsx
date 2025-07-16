@@ -3,7 +3,7 @@ import PageWrapper from "../../comoponents/PageWrapper";
 const AdminApplications = () => {
     return (
         <PageWrapper className={"h-full"}>
-            <div className="overflow-y-auto min-h-full max-h-100 flex flex-1 min-w-full bg-white shadow-sm p-5 pt-0 rounded-md">
+            <div className="overflow-y-auto min-h-full max-h-100 min-w-full bg-white shadow-sm p-5 pt-0 rounded-md">
                 <table className="w-full table-auto text-sm h-full max-h-full"> 
                     <thead className="sticky top-0 bg-white">
                         <tr className="border-b border-gray-200 text-xs">
@@ -16,7 +16,6 @@ const AdminApplications = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {/* Sample data, replace with actual data */}
                         {Array.from({ length: 15 }).map((_, index) => (
                             <tr key={index} className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200">
                                 <td className="py-2 px-4">APP-{index + 1}</td>
