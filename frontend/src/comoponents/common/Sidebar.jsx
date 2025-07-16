@@ -3,17 +3,19 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useNavigation } from "../../contexts/NavigationContext";
 import { homeAssets } from "../../assets/assets";
 import { useState } from "react";
+import { icon } from "@fortawesome/fontawesome-svg-core";
 
 const Sidebar = () => {
   const location = useLocation();
   const { navigate } = useNavigation();
   const currentPath = location.pathname;
-  const [isDropDownOpen, setIsDropdownOpen] = useState(false);
+  const [isProfileDropDownOpen, setProfileIsDropdownOpen] = useState(false);
+  const [isApplicationsDropDownOpen, setApplicationsIsDropdownOpen] = useState(false);
 
   const adminNavItems = [
-    { name: "Dashboard", path: "/admin/dashboard", icon: "fa-solid fa-chart-simple" },
-    { name: "Applications", path: "/admin/applications", icon: "fa-solid fa-file-lines" },
-    { name: "Agents", path: "/admin/agents", icon: "fa-solid fa-user-group" },
+    { name: "Dashboard", path: "/admin/dashboard", icon: "fa-solid fa-chart-simple", subItems: null },
+    { name: "Applications", path: "/admin/applications", icon: "fa-solid fa-file-lines", subItems: [{name: "All", path: "/admin/applications/all", icon: "fa-solid fa-folder"}, {name: "Assigned", path: "/admin/applications/assigned", icon: "fa-solid fa-user-check"}] },
+    { name: "Agents", path: "/admin/agents", icon: "fa-solid fa-user-group", subItems: null },
   ];
 
   const agentNavItems = [
@@ -30,27 +32,37 @@ const Sidebar = () => {
               <button className="cursor-pointer whitespace-nowrap px-5 py-3 bg-(--primary-color) m-5 mb-3 rounded-md text-sm flex items-center gap-5">New Application <FontAwesomeIcon icon="fa-solid fa-plus" /></button>
               <ul className="space-y-8 text-sm font-medium text-gray-400 py-4 px-2 mx-5">
                   {adminNavItems.map((item) => (
-                      <li
-                      key={item.name}
-                      onClick={() => navigate(item.path)}
-                      className={`flex items-center gap-3 cursor-pointer transition-colors ${
-                          currentPath === item.path ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"
-                      }`}
-                      >
-                          <span className="w-5 h-5 flex items-center justify-center">
-                              <FontAwesomeIcon icon={item.icon} className="text-base" />
-                          </span>
-                          <span className="leading-none">{item.name}</span>
-                      </li>
+                      <div>
+                        <li
+                          key={item.name}
+                          onClick={() => item.subItems ? setApplicationsIsDropdownOpen(!isApplicationsDropDownOpen) : navigate(item.path)}
+                          className={`flex items-center gap-3 cursor-pointer transition-colors ${
+                              currentPath === item.path ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"
+                          }`}
+                          >
+                              <span className="w-5 h-5 flex items-center justify-center">
+                                  <FontAwesomeIcon icon={item.icon} className="text-base" />
+                              </span>
+                              <span className="leading-none">{item.name}</span>
+                        </li>
+                        {item.subItems &&
+                          <ul className={`text-left space-y-4 mx-10 ${isApplicationsDropDownOpen ? "h-full my-5" : "h-0"} text-gray-500 overflow-hidden duration-500`}>
+                            {item.subItems.map((subItem) => (
+                              <li className="cursor-pointer hover:text-(--primary-color) duration-200"><FontAwesomeIcon icon={subItem.icon} className="mr-4" onClick={() => navigate(subItem.path)} />{subItem.name}</li>
+                              // <li className="cursor-pointer hover:text-red-400"><FontAwesomeIcon icon="fa-solid fa-arrow-right-from-bracket" className="mr-4" />Logout</li>
+                            ))}
+                          </ul>
+                        }
+                      </div>
                   ))}
               </ul>
             </div>
             <h2 className="text-gray-500 text-left mx-5 my-4 font-extrabold text-xs">ACCOUNT</h2>
             <div className="text-sm relative font-medium text-gray-400 px-2 py-3 mx-5 text-left">
-              <div className="flex items-center gap-3" onClick={() => setIsDropdownOpen(!isDropDownOpen)}>
-                <img src="..\src\assets\default-applicant.jpg" width={25} height={25} className="rounded-full" /><p className="cursor-pointer hover:text-(--primary-color)">Varney S. Butler</p><FontAwesomeIcon icon="fa-solid fa-chevron-down" className={`text-xs cursor-pointer ${isDropDownOpen ? "rotate-180" : ""} duration-200`} />
+              <div className="flex items-center gap-3" onClick={() => setProfileIsDropdownOpen(!isProfileDropDownOpen)}>
+                <img src="..\src\assets\default-applicant.jpg" width={25} height={25} className="rounded-full" /><p className="cursor-pointer hover:text-(--primary-color)">Varney S. Butler</p><FontAwesomeIcon icon="fa-solid fa-chevron-down" className={`text-xs cursor-pointer ${isProfileDropDownOpen ? "rotate-180" : ""} duration-200`} />
               </div>
-              <ul className={`space-y-4 my-6 mx-10 ${isDropDownOpen ? "h-100" : "h-0"} overflow-hidden duration-500`}>
+              <ul className={`space-y-4 my-6 mx-10 ${isProfileDropDownOpen ? "h-100" : "h-0"} overflow-hidden duration-500`}>
                 <li className="cursor-pointer hover:text-(--primary-color) duration-200"><FontAwesomeIcon icon="fa-solid fa-user" className="mr-4" />Profile</li>
                 <li className="cursor-pointer hover:text-red-400"><FontAwesomeIcon icon="fa-solid fa-arrow-right-from-bracket" className="mr-4" />Logout</li>
               </ul>
