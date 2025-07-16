@@ -95,7 +95,8 @@ const MainLayout = () => {
             {/* Admin Layout */}
             <Route path="/admin" element={<AdminLayout />}>
               <Route path="dashboard" element={<AdminDashboard />} />
-              <Route path="applications" element={<AdminApplications />} />
+              <Route path="applications/all" element={<AdminApplications />} />
+              <Route path="applications/assigned" element={<AdminAgents />} />
               <Route path="agents" element={<AdminAgents />} />
               <Route path="contact" element={<AdminDashboard />} />
             </Route>

@@ -20,7 +20,7 @@ const AdminApplications = () => {
                             <tr key={index} className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200">
                                 <td className="py-2 px-4">APP-{index + 1}</td>
                                 <td className="p-4 flex items-center gap-3">
-                                    <img src="..\src\assets\default-applicant.jpg" width={35} height={35} className="rounded-md" />
+                                    <img src="..\..\src\assets\default-applicant.jpg" width={35} height={35} className="rounded-md" />
                                     <div>
                                         <p className="text-(--secondary-color) font-semibold">Applicant {index + 1}</p>
                                         <p className="text-gray-500 text-xs">applicant{index + 1}@abc.xyz</p>
