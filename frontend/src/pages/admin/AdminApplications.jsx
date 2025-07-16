@@ -2,22 +2,22 @@ import PageWrapper from "../../comoponents/PageWrapper";
 
 const AdminApplications = () => {
     return (
-        <PageWrapper>
-            <div className="overflow-y-auto max-h-full min-w-full bg-white shadow-sm p-5 rounded-md">
-                <table className="w-full table-auto text-sm">
+        <PageWrapper className={"h-full"}>
+            <div className="overflow-y-auto min-h-full max-h-100 flex flex-1 min-w-full bg-white shadow-sm p-5 pt-0 rounded-md">
+                <table className="w-full table-auto text-sm h-full max-h-full"> 
                     <thead className="sticky top-0 bg-white">
                         <tr className="border-b border-gray-200 text-xs">
-                            <th className="text-left py-2 px-4">APPLICATION ID</th>
-                            <th className="text-left py-2 px-4">APPLICANT</th>
-                            <th className="text-left py-2 px-4">COLLEGE</th>
-                            <th className="text-center py-2 px-4">STATUS</th>
-                            <th className="text-left py-2 px-4">DATE</th>
-                            {/* <th className="text-left py-2 px-4">Options</th> */}
+                            <th className="text-left py-5 px-4">APPLICATION ID</th>
+                            <th className="text-left py-5 px-4">APPLICANT</th>
+                            <th className="text-left py-5 px-4">COLLEGE</th>
+                            <th className="text-center py-5 px-4">STATUS</th>
+                            <th className="text-left py-5 px-4">DATE</th>
+                            <th className="text-left py-5 px-4"></th>
                         </tr>
                     </thead>
                     <tbody>
                         {/* Sample data, replace with actual data */}
-                        {Array.from({ length: 5 }).map((_, index) => (
+                        {Array.from({ length: 15 }).map((_, index) => (
                             <tr key={index} className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200">
                                 <td className="py-2 px-4">APP-{index + 1}</td>
                                 <td className="p-4 flex items-center gap-3">
