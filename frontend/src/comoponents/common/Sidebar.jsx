@@ -2,15 +2,20 @@ import { useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useNavigation } from "../../contexts/NavigationContext";
 import { homeAssets } from "../../assets/assets";
-import { useState } from "react";
-import { icon } from "@fortawesome/fontawesome-svg-core";
+import { useEffect, useState } from "react";
 
 const Sidebar = () => {
   const location = useLocation();
   const { navigate } = useNavigation();
   const currentPath = location.pathname;
   const [isProfileDropDownOpen, setProfileIsDropdownOpen] = useState(false);
-  const [isApplicationsDropDownOpen, setApplicationsIsDropdownOpen] = useState(false);
+  const [isApplicationsDropDownOpen, setApplicationsIsDropdownOpen] = useState(currentPath.includes("/admin/applications") ? true : false);
+
+  // useEffect(() => {
+  //   if(currentPath.includes("/admin/applications")) {
+  //     setApplicationsIsDropdownOpen(true);
+  //   }
+  // }, [])
 
   const adminNavItems = [
     { name: "Dashboard", path: "/admin/dashboard", icon: "fa-solid fa-chart-simple", subItems: null },
@@ -47,7 +52,7 @@ const Sidebar = () => {
                         {item.subItems &&
                           <ul className={`text-left space-y-4 mx-10 ${isApplicationsDropDownOpen ? "h-14 mt-5" : "h-0"} text-gray-400 overflow-hidden duration-500`}>
                             {item.subItems.map((subItem) => (
-                              <li key={subItem.name} className="cursor-pointer hover:text-(--primary-color) duration-200" onClick={() => navigate(subItem.path)}><FontAwesomeIcon icon={subItem.icon} className="mr-4" />{subItem.name}</li>
+                              <li key={subItem.name} className={`cursor-pointer hover:text-(--primary-color) duration-200 ${currentPath === subItem.path ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"}`} onClick={() => navigate(subItem.path)}><FontAwesomeIcon icon={subItem.icon} className="mr-4" />{subItem.name}</li>
                             ))}
                           </ul>
                         }
