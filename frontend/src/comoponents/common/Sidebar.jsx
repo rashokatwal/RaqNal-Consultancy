@@ -52,7 +52,7 @@ const Sidebar = () => {
                         {item.subItems &&
                           <ul className={`text-left space-y-4 mx-10 ${isApplicationsDropDownOpen ? "h-14 mt-5" : "h-0"} text-gray-400 overflow-hidden duration-500`}>
                             {item.subItems.map((subItem) => (
-                              <li key={subItem.name} className={`cursor-pointer hover:text-(--primary-color) duration-200 ${currentPath === subItem.path ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"}`} onClick={() => navigate(subItem.path)}><FontAwesomeIcon icon={subItem.icon} className="mr-4" />{subItem.name}</li>
+                              <li key={subItem.name} className={`cursor-pointer ${currentPath === subItem.path ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"}`} onClick={() => navigate(subItem.path)}><FontAwesomeIcon icon={subItem.icon} className="mr-4" />{subItem.name}</li>
                             ))}
                           </ul>
                         }
