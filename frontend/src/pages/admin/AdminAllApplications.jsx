@@ -1,6 +1,6 @@
 import PageWrapper from "../../comoponents/PageWrapper";
 
-const AdminApplications = () => {
+const AdminAllApplications = () => {
     return (
         <PageWrapper className={"h-full"}>
             <div className="overflow-y-auto min-h-full max-h-100 min-w-full bg-white shadow-sm p-5 pt-0 rounded-md">
@@ -39,4 +39,4 @@ const AdminApplications = () => {
     )
 }
 
-export default AdminApplications;
+export default AdminAllApplications;

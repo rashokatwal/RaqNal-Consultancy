@@ -11,7 +11,7 @@ const TopBar = () => {
     return (
         <div className="flex items-center justify-between mb-5">
             <div>
-                <p className="text-sm font-medium mb-2">{formattedParts[0]} / <span className="text-(--secondary-color)">{formattedParts[1]}</span></p>
+                <p className="text-sm font-medium mb-2">{formattedParts[0]} / <span className="text-(--secondary-color)">{formattedParts[1]}</span> {formattedParts[2] &&  <span className="text-(--secondary-color)"> / {formattedParts[2]}</span>}</p>
                 <h1 className="text-xl font-bold mb-5 text-(--secondary-color)">{formattedParts[1]}</h1>
             </div>
             <div>
