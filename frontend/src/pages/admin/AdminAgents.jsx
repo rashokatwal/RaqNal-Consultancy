@@ -1,10 +1,22 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PageWrapper from "../../comoponents/PageWrapper";
+import PaginationSection from "../../comoponents/common/PaginationSection";
+import { useState } from "react";
 
 const AdminAgents = () => {
+    const data = [...Array(50).keys()]; // Example: 50 items
+    const itemsPerPage = 15;
+    const [currentPage, setCurrentPage] = useState(0);
+
+    const offset = currentPage * itemsPerPage;
+    const currentItems = data.slice(offset, offset + itemsPerPage);
+
+    const handlePageChange = ({ selected }) => {
+        setCurrentPage(selected);
+    };
     return (
         <PageWrapper className={"h-full"}>
-            <div className="overflow-y-auto min-h-full max-h-100 min-w-full bg-white shadow-sm p-5 pt-0 rounded-md">
+            <div className="overflow-y-auto min-h-[90%] max-h-100 min-w-full bg-white shadow-sm p-5 pt-0 rounded-md">
                 <table className="w-full table-auto text-sm h-full max-h-full">
                     <thead className="sticky top-0 bg-white">
                         <tr className="border-b border-gray-200 text-xs">
@@ -36,8 +48,13 @@ const AdminAgents = () => {
                         ))}
                     </tbody>
                 </table>
-                <button className="px-5 py-3 bg-(--primary-color) text-white fixed bottom-10 right-15 rounded-md shadow-lg cursor-pointer flex gap-3 items-center justify-center text-sm"><FontAwesomeIcon icon={"fa-solid fa-plus"} /> Add Agent</button>
+                <button className="px-5 py-3 bg-(--primary-color) text-white fixed bottom-25 right-20 rounded-md shadow-lg cursor-pointer flex gap-3 items-center justify-center text-sm"><FontAwesomeIcon icon={"fa-solid fa-plus"} /> Add Agent</button>
             </div>
+            <PaginationSection
+                pageCount={Math.ceil(data.length / itemsPerPage)}
+                onPageChange={handlePageChange}
+                forcePage={currentPage}
+            />
         </PageWrapper>
     )
 }

@@ -14,7 +14,7 @@ const PaginationSection = ({ pageCount, onPageChange, forcePage }) => {
         pageRangeDisplayed={3}
         onPageChange={onPageChange}
         forcePage={forcePage}
-        containerClassName={"pagination flex space-x-2 items-center text-sm mb-6"}
+        containerClassName={"pagination flex space-x-2 items-center text-sm mb-2 mt-1"}
         pageClassName={"px-2"}
         pageLinkClassName={"text-gray-400 font-semibold hover:text-(--secondary-color) duration-200 cursor-pointer"}
         activeClassName={"active-page bg-(--secondary-color) duration-200 font-semibold"}

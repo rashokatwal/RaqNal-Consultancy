@@ -53,7 +53,7 @@ const UserLayout = () => (
 const AdminLayout = () => (
   <div className="flex h-screen overflow-hidden bg-[#f2f5f7]">
     <Sidebar />
-    <div className="flex flex-col w-full min-h-screen px-7 py-5 overflow-y-scroll relative">
+    <div className="flex flex-col w-full min-h-screen max-h-screen px-7 py-5 overflow-y-scroll relative">
       <ScrollToTop />
       <TopBar />
       <Outlet />
