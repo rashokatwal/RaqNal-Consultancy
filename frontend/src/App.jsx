@@ -38,6 +38,7 @@ import TopBar from "./comoponents/common/TopBar";
 import AdminAgents from "./pages/admin/AdminAgents";
 import AdminAllApplications from "./pages/admin/AdminAllApplications";
 import AdminAssignedApplications from "./pages/admin/AdminAssignedApplications";
+import ProfilePage from "./pages/common/ProfilePage";
 library.add(fab, fas, far);
 
 // Layouts
@@ -100,6 +101,7 @@ const MainLayout = () => {
               <Route path="applications/assigned" element={<AdminAssignedApplications />} />
               <Route path="agents" element={<AdminAgents />} />
               <Route path="contact" element={<AdminDashboard />} />
+              <Route path="profile" element={<ProfilePage />} />
             </Route>
 
             {/* Agent Layout */}

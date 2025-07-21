@@ -66,7 +66,7 @@ const Sidebar = () => {
                 <img src="..\..\src\assets\default-applicant.jpg" width={25} height={25} className="rounded-full" /><p className="cursor-pointer hover:text-(--primary-color)">Varney S. Butler</p><FontAwesomeIcon icon="fa-solid fa-chevron-down" className={`text-xs cursor-pointer ${isProfileDropDownOpen ? "rotate-180" : ""} duration-200`} />
               </div>
               <ul className={`space-y-4 my-6 mx-10 ${isProfileDropDownOpen ? "h-100" : "h-0"} overflow-hidden duration-500`}>
-                <li className="cursor-pointer hover:text-(--primary-color) duration-200"><FontAwesomeIcon icon="fa-solid fa-user" className="mr-4" />Profile</li>
+                <li className="cursor-pointer hover:text-(--primary-color) duration-200" onClick={() => navigate("/admin/profile")}><FontAwesomeIcon icon="fa-solid fa-user" className="mr-4" />Profile</li>
                 <li className="cursor-pointer hover:text-red-400"><FontAwesomeIcon icon="fa-solid fa-arrow-right-from-bracket" className="mr-4" />Logout</li>
               </ul>
             </div>
