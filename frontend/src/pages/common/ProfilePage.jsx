@@ -1,3 +1,4 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PageWrapper from "../../comoponents/PageWrapper";
 
 const ProfilePage = () => {
@@ -5,9 +6,9 @@ const ProfilePage = () => {
         firstName: "Varney S.",
         lastName: "Butler",
         role: "Admin",
-        email: "varney@example.com",
-        phone: "+231-XXX-XXXX",
-        joined: "March 12, 2023",
+        email: "varney@abc.xyz",
+        phone: "+91 12345 67890",
+        joined: "July 20, 2025",
     }
     return (
         <PageWrapper>
@@ -19,19 +20,24 @@ const ProfilePage = () => {
                     className="w-24 h-24 rounded-full shadow-md"
                     />
                     <div>
-                        <h2 className="text-xl text-(--secondary-color) font-bold">Varney S. Butler</h2>
-                        <p className="text-gray-600 font-medium">Admin</p>
-                        <p className="text-gray-500 text-sm">varney@example.com</p>
+                        <h2 className="text-xl text-(--secondary-color) font-bold">{`${userPersonalInfo.firstName} ${userPersonalInfo.lastName}`}</h2>
+                        <p className="text-gray-600 font-medium">{userPersonalInfo.role}</p>
+                        <p className="text-gray-500 text-sm">{userPersonalInfo.email}</p>
                     </div>
                 </div>
 
                 <div className="bg-white shadow rounded-lg py-5 px-10">
-                    <h3 className="text-md font-semibold mb-4 text-gray-700">Personal Information</h3>
+                    <div className="flex items-center justify-between mb-4">
+                        <h3 className="text-md font-semibold mb-4 text-(--secondary-color)">Personal Information</h3>
+                        <button className="cursor-pointer text-sm text-gray-500 hover:text-(--primary-color) duration-200 flex items-center gap-1">
+                            <FontAwesomeIcon icon="pen-to-square" /> Edit
+                        </button>
+                    </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {userPersonalInfo && Object.entries(userPersonalInfo).map(([key, value]) => (
                             <div key={key} className="space-y-1">
                                 <p className="text-xs font-bold text-gray-400 uppercase">{key.replace(/([A-Z])/g, ' $1')}</p>
-                                <p className="text-md font-medium text-(--secondary-color)">{value}</p>
+                                <p className="text-md font-medium text-gray-600">{value}</p>
                             </div>
                         ))}
                     </div>
