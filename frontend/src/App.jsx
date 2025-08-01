@@ -39,6 +39,9 @@ import AdminAgents from "./pages/admin/AdminAgents";
 import AdminAllApplications from "./pages/admin/AdminAllApplications";
 import AdminAssignedApplications from "./pages/admin/AdminAssignedApplications";
 import ProfilePage from "./pages/common/ProfilePage";
+import AgentDashboard from "./pages/agent/AgentDashboard";
+import AgentApplications from "./pages/agent/AgentApplications";
+import AgentTasks from "./pages/agent/AgentTasks";
 library.add(fab, fas, far);
 
 // Layouts
@@ -65,8 +68,11 @@ const AdminLayout = () => (
 const AgentLayout = () => (
   <div className="flex h-screen overflow-hidden bg-[#f2f5f7]">
     <Sidebar />
-    <ScrollToTop />
-    <Outlet />
+    <div className="flex flex-col w-full min-h-screen max-h-screen px-7 py-5 overflow-y-scroll relative">
+      <ScrollToTop />
+      <TopBar />
+      <Outlet />
+    </div>
   </div>
 )
 
@@ -106,7 +112,9 @@ const MainLayout = () => {
 
             {/* Agent Layout */}
             <Route path="/agent" element={<AgentLayout />}>
-              {/* <Route path="dashboard" element={<AgentDashboard />} /> */}
+              <Route path="dashboard" element={<AgentDashboard />} />
+              <Route path="applications" element={<AgentApplications />} />
+              <Route path="tasks" element={<AgentTasks />} />
             </Route>
 
             {/* Auth */}

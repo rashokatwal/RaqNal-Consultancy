@@ -36,7 +36,7 @@ const Sidebar = () => {
               <img src={homeAssets.logo} alt="Logo" className="w-30 mb-10 rounded-lg ml-5"/>
               <button className="cursor-pointer whitespace-nowrap px-5 py-3 bg-(--primary-color) m-5 mb-3 rounded-md text-sm flex items-center gap-5">New Application <FontAwesomeIcon icon="fa-solid fa-plus" /></button>
               <ul className="space-y-8 text-sm font-medium text-gray-400 py-4 px-2 mx-5">
-                  {adminNavItems.map((item) => (
+                  {agentNavItems.map((item) => (
                       <div key={item.name}>
                         <li
                           onClick={() => item.subItems ? setApplicationsIsDropdownOpen(!isApplicationsDropDownOpen) : navigate(item.path)}
