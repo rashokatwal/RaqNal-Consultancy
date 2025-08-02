@@ -42,6 +42,7 @@ import ProfilePage from "./pages/common/ProfilePage";
 import AgentDashboard from "./pages/agent/AgentDashboard";
 import AgentApplications from "./pages/agent/AgentApplications";
 import AgentTasks from "./pages/agent/AgentTasks";
+import ApplicantForm from "./pages/user/ApplicantForm";
 library.add(fab, fas, far);
 
 // Layouts
@@ -98,6 +99,7 @@ const MainLayout = () => {
               <Route path="services" element={<Services />} />
               <Route path="contact" element={<Contact />} />
               <Route path="college/:name" element={<CollegeDetails />} />
+              <Route path="apply" element={<ApplicantForm />} />
             </Route>
 
             {/* Admin Layout */}
