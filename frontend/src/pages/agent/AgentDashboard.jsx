@@ -7,19 +7,19 @@ import BarGraph from "../../comoponents/common/BarGraph";
 const AgentDashboard = () => {
     const summaryData = [
         {
-            icon: "fa-solid fa-file-lines",
+            icon: "fa-solid fa-check",
             count: 2000,
-            label: "Total Applications"
+            label: "Total Applications Submitted"
         },
         {
             icon: "fa-solid fa-check",
             count: 300,
-            label: "Applications Approved"
+            label: "Tasks Assigned"
         },
         {
-            icon: "fa-solid fa-users",
+            icon: "fa-solid fa-hourglass-half",
             count: 5,
-            label: "Total Agents"
+            label: "Pending Applications"
         },
         {
             icon: "fa-solid fa-graduation-cap",
@@ -66,7 +66,7 @@ const AgentDashboard = () => {
                     <LineGraph title={"Applications over the year"} width={600} height={270} data={lineGraphData} />
                 </div>
                 <div className="-w-full shadow-sm p-5 mt-5 h-full rounded-md bg-white">
-                    <h2 className="text-md font-semibold mb-5 text-(--secondary-color)">Recent Applications</h2>
+                    <h2 className="text-md font-semibold mb-5 text-(--secondary-color)">Assigned Applications</h2>
                     <div className="overflow-y-auto max-h-100">
                         <table className="w-full table-auto text-sm">
                             <thead className="sticky top-0 bg-white">
