@@ -59,8 +59,8 @@ const HomeHero = () => {
                         </p>
                     </Animated>
                     <Animated type="slide-from-bottom" delay={0.6}>
-                        <button className="mt-10 bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-12 py-4 rounded-lg shadow-md hover:bg-(--primary-color) cursor-pointer hover:opacity-80 duration-200">
-                            Get Started
+                        <button className="mt-10 bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-12 py-4 rounded-lg shadow-md hover:bg-(--primary-color) cursor-pointer hover:opacity-90 duration-200">
+                            Apply Now <FontAwesomeIcon icon="fa-solid fa-graduation-cap" className="ml-2" />
                         </button>
                     </Animated>
                 </div>

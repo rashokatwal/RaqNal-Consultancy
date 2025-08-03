@@ -43,6 +43,7 @@ import AgentDashboard from "./pages/agent/AgentDashboard";
 import AgentApplications from "./pages/agent/AgentApplications";
 import AgentTasks from "./pages/agent/AgentTasks";
 import ApplicantForm from "./pages/user/ApplicantForm";
+import ApplyButton from "./comoponents/ApplyButton";
 library.add(fab, fas, far);
 
 // Layouts
@@ -51,6 +52,7 @@ const UserLayout = () => (
     <Navbar />
     <ScrollToTop />
     <Outlet />
+    <ApplyButton />
     <Footer />
   </>
 );

@@ -15,7 +15,7 @@ const Courses = () => {
             </Animated>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:w-[1200px] mx-[20px] xl:mx-auto my-15 gap-x-5 gap-y-5 sm:gap-y-10">
                 {courseDetails.map((course, index) => (
-                    <Animated key={index} type="slide-from-bottom" delay={index * 0.1} className="text-center shadow-sm rounded-lg bg-(--accent-color) hover:bg-(--background-color) border-1 border-[#9c9c9c3c] p-10 cursor-pointer duration-200">
+                    <Animated key={index} type="slide-from-bottom" delay={index * 0.1} className="text-center p-10 cursor-pointer">
                         <FontAwesomeIcon icon={course.icon} size="3x" className="text-(--primary-color)" />
                         <h3 className="text-(--secondary-color) font-bold my-5">
                             {course.title}
