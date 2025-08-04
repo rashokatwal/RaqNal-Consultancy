@@ -35,18 +35,24 @@ const ApplicantForm = () => {
     alert("Form submitted successfully!");
   };
 
-  const InputField = ({ icon, ...props }) => (
-    <div className="relative">
-      <FontAwesomeIcon icon={icon} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-      <input {...props} className="w-full pl-10 p-3 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200" />
+  const InputField = ({ icon, label, ...props }) => (
+    <div>
+      <p className="text-xs font-medium mb-1">{label}</p>
+      <div className="relative">
+        <FontAwesomeIcon icon={icon} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+        <input {...props} className="w-full pl-10 p-3 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200" />
+      </div>
     </div>
   );
 
-  const TextAreaField = ({ icon, ...props }) => (
-    <div className="relative">
-      <FontAwesomeIcon icon={icon} className="absolute left-3 top-4 text-gray-400" />
-      <textarea {...props} className="w-full h-30 pl-10 p-3 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200 resize-none" />
-    </div>
+  const TextAreaField = ({ icon, label, ...props }) => (
+     <div>
+      <p className="text-xs font-medium mb-1">{label}</p>
+      <div className="relative">
+        <FontAwesomeIcon icon={icon} className="absolute left-3 top-4 text-gray-400" />
+        <textarea {...props} className="w-full h-30 pl-10 p-3 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200 resize-none" />
+      </div>
+     </div>
   );
 
   const stepVariants = {
@@ -93,11 +99,12 @@ const ApplicantForm = () => {
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="space-y-10"
+                className="space-y-5"
               >
                 <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Personal Information</h2>
-                <InputField icon={faUser} type="text" name="fullName" placeholder="Full Name" value={formData.fullName} onChange={handleChange} required />
-                <InputField icon={faCalendar} type="date" name="dob" value={formData.dob} onChange={handleChange} required />
+                <InputField icon={faUser} type="text" name="fullName" placeholder="Full Name" label={"Full Name"} value={formData.fullName} onChange={handleChange} required />
+                <InputField icon={faCalendar} type="date" name="dob" label={"Date of Birth"} value={formData.dob} onChange={handleChange} required />
+                <p className="text-xs font-medium mb-1">Gender</p>
                 <div className="relative">
                   <FontAwesomeIcon icon={faVenusMars} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
                   <select name="gender" value={formData.gender} onChange={handleChange} className="w-full pl-10 p-3 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200" required>
@@ -117,12 +124,12 @@ const ApplicantForm = () => {
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="space-y-10"
+                className="space-y-5"
               >
                 <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Contact Details</h2>
-                <InputField icon={faEnvelope} type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
-                <InputField icon={faPhone} type="text" name="phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} required />
-                <TextAreaField icon={faMapMarkerAlt} name="address" placeholder="Address" value={formData.address} onChange={handleChange} required />
+                <InputField icon={faEnvelope} type="email" name="email" label={"Email"} placeholder="Email" value={formData.email} onChange={handleChange} required />
+                <InputField icon={faPhone} type="text" name="phone" label="Phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} required />
+                <TextAreaField icon={faMapMarkerAlt} name="address" label="Address" placeholder="Address" value={formData.address} onChange={handleChange} required />
               </motion.div>
             )}
 
@@ -133,12 +140,12 @@ const ApplicantForm = () => {
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="space-y-10"
+                className="space-y-5"
               >
                 <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Academic Background</h2>
-                <InputField icon={faGraduationCap} type="text" name="highestQualification" placeholder="Highest Qualification" value={formData.highestQualification} onChange={handleChange} required />
-                <InputField icon={faUniversity} type="text" name="institution" placeholder="Institution Name" value={formData.institution} onChange={handleChange} required />
-                <InputField icon={faCalendarCheck} type="text" name="yearOfPassing" placeholder="Year of Passing" value={formData.yearOfPassing} onChange={handleChange} required />
+                <InputField icon={faGraduationCap} type="text" name="highestQualification" label={"Highest Qualification"} placeholder="Highest Qualification" value={formData.highestQualification} onChange={handleChange} required />
+                <InputField icon={faUniversity} type="text" name="institution" label={"Institution Name"} placeholder="Institution Name" value={formData.institution} onChange={handleChange} required />
+                <InputField icon={faCalendarCheck} type="text" name="yearOfPassing" label={"Year of Passing"} placeholder="Year of Passing" value={formData.yearOfPassing} onChange={handleChange} required />
               </motion.div>
             )}
 
@@ -149,12 +156,12 @@ const ApplicantForm = () => {
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="space-y-10"
+                className="space-y-5"
               >
                 <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Course Preferences</h2>
-                <InputField icon={faGlobe} type="text" name="preferredCountry" placeholder="Preferred Country" value={formData.preferredCountry} onChange={handleChange} required />
-                <InputField icon={faBook} type="text" name="preferredCourse" placeholder="Preferred Course" value={formData.preferredCourse} onChange={handleChange} required />
-                <InputField icon={faClock} type="text" name="intake" placeholder="Intake Month/Year" value={formData.intake} onChange={handleChange} required />
+                <InputField icon={faGlobe} type="text" name="preferredCountry" label={"Preferred Country"} placeholder="Preferred Country" value={formData.preferredCountry} onChange={handleChange} required />
+                <InputField icon={faBook} type="text" name="preferredCourse" label={"Preferred Course"} placeholder="Preferred Course" value={formData.preferredCourse} onChange={handleChange} required />
+                <InputField icon={faClock} type="text" name="intake" label={"Intake"} placeholder="Intake Month/Year" value={formData.intake} onChange={handleChange} required />
               </motion.div>
             )}
           </AnimatePresence>

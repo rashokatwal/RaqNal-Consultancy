@@ -101,7 +101,7 @@ const MainLayout = () => {
               <Route path="services" element={<Services />} />
               <Route path="contact" element={<Contact />} />
               <Route path="college/:name" element={<CollegeDetails />} />
-              <Route path="apply" element={<ApplicantForm />} />
+              {/* <Route path="apply" element={<ApplicantForm />} /> */}
             </Route>
 
             {/* Admin Layout */}
@@ -123,6 +123,7 @@ const MainLayout = () => {
 
             {/* Auth */}
             <Route path="/login" element={<Login />} />
+            <Route path="/apply" element={<ApplicantForm />} />
 
             {/* Catch-all route */}
             <Route path="*" element={<Navigate to="/" />} />
