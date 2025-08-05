@@ -7,12 +7,15 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
+# Node.js - backend and frontend
+/frontend/node_modules/
+/backend/node_modules/
 *-assets
 *.pdf
 dist
 dist-ssr
 *.local
+*.env
 
 # Editor directories and files
 .vscode/*
@@ -24,3 +27,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+*-assets
+*.pdf
+dist
+dist-ssr
+*.local

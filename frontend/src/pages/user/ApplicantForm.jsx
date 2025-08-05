@@ -65,7 +65,7 @@ const ApplicantForm = () => {
 
   return (
     <PageWrapper>
-      <div className="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-md my-10">
+      <div className="max-w-3xl mx-auto p-6 bg-white sm:shadow-md rounded-md my-10">
         <img src={coverImage} alt="Study Abroad" className="w-full h-48 object-cover rounded-md mb-6" />
 
         {/* Step Progress Bar */}
