@@ -3,19 +3,15 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useNavigation } from "../../contexts/NavigationContext";
 import { homeAssets } from "../../assets/assets";
 import { useEffect, useState } from "react";
+import { useSignout } from "../../hooks/userSignOut";
 
 const Sidebar = () => {
   const location = useLocation();
   const { navigate } = useNavigation();
+  const { signout } = useSignout();
   const currentPath = location.pathname;
   const [isProfileDropDownOpen, setProfileIsDropdownOpen] = useState(currentPath.includes("/admin/profile"));
   const [isApplicationsDropDownOpen, setApplicationsIsDropdownOpen] = useState(currentPath.includes("/admin/applications"));
-
-  // useEffect(() => {
-  //   if(currentPath.includes("/admin/applications")) {
-  //     setApplicationsIsDropdownOpen(true);
-  //   }
-  // }, [])
 
   const adminNavItems = [
     { name: "Dashboard", path: "/admin/dashboard", icon: "fa-solid fa-chart-simple", subItems: null },
@@ -28,6 +24,11 @@ const Sidebar = () => {
     { name: "Applications", path: "/agent/applications", icon: "fa-solid fa-file-lines" },
     { name: "Tasks", path: "/agent/tasks", icon: "fa-solid fa-bars-progress" },
   ];
+
+  const handleSignout = () => {
+    signout();
+    navigate('/login');
+  }
 
   return (
     <aside className="min-w-fit fixed 2xl:relative h-full left-0 text-white z-9 text-center p-5 pr-2 rounded-2xl">
@@ -67,7 +68,7 @@ const Sidebar = () => {
               </div>
               <ul className={`space-y-4 my-6 mx-10 ${isProfileDropDownOpen ? "h-100" : "h-0"} overflow-hidden duration-500`}>
                 <li className={`cursor-pointer ${currentPath == "/admin/profile" ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"}`} onClick={() => navigate("/admin/profile")}><FontAwesomeIcon icon="fa-solid fa-user" className="mr-4" />Profile</li>
-                <li className="cursor-pointer hover:text-red-400"><FontAwesomeIcon icon="fa-solid fa-arrow-right-from-bracket" className="mr-4" />Logout</li>
+                <li className="cursor-pointer hover:text-red-400" onClick={() => handleSignout()}><FontAwesomeIcon icon="fa-solid fa-arrow-right-from-bracket" className="mr-4" />Logout</li>
               </ul>
             </div>
         </div>

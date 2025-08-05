@@ -47,6 +47,8 @@ import ApplyButton from "./comoponents/ApplyButton";
 import { AuthContextProvider } from "./contexts/AuthContext";
 import { Toaster } from "react-hot-toast";
 import { useAuthContext } from "./hooks/useAuthContext";
+import ProtectedRoute from "./comoponents/ProtectedRoute";
+import PublicRoute from "./comoponents/PublicRoute";
 library.add(fab, fas, far);
 
 // Layouts
@@ -97,7 +99,7 @@ const MainLayout = () => {
           toastOptions={{
             success: {
               iconTheme: {
-                primary: "var(--primart-color)"
+                primary: "var(--primary-color)"
               }
             }
           }}
@@ -123,25 +125,32 @@ const MainLayout = () => {
             </Route>
 
             {/* Admin Layout */}
-            {user && <Route path="/admin" element={<AdminLayout />}>
-              <Route path="dashboard" element={<AdminDashboard />} />
-              <Route path="applications/all" element={<AdminAllApplications />} />
-              <Route path="applications/assigned" element={<AdminAssignedApplications />} />
-              <Route path="agents" element={<AdminAgents />} />
-              <Route path="contact" element={<AdminDashboard />} />
-              <Route path="profile" element={<ProfilePage />} />
-              <Route path="*" element={<Navigate to="/admin/dashboard" />} />
-            </Route>}
-
-            {/* Agent Layout */}
-            <Route path="/agent" element={<AgentLayout />}>
-              <Route path="dashboard" element={<AgentDashboard />} />
-              <Route path="applications" element={<AgentApplications />} />
-              <Route path="tasks" element={<AgentTasks />} />
+            <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route path="dashboard" element={<AdminDashboard />} />
+                <Route path="applications/all" element={<AdminAllApplications />} />
+                <Route path="applications/assigned" element={<AdminAssignedApplications />} />
+                <Route path="agents" element={<AdminAgents />} />
+                {/* <Route path="contact" element={<AdminDashboard />} /> */}
+                <Route path="profile" element={<ProfilePage />} />
+                <Route path="*" element={<Navigate to="/admin/dashboard" />} />
+              </Route>
             </Route>
 
-            {/* Auth */}
-            {!user && <Route path="/login" element={<Login />} />}
+            {/* Agent Layout */}
+            <Route element={<ProtectedRoute allowedRoles={["agent"]} />}>
+              <Route path="/agent" element={<AgentLayout />}>
+                <Route path="dashboard" element={<AgentDashboard />} />
+                <Route path="applications" element={<AgentApplications />} />
+                <Route path="tasks" element={<AgentTasks />} />
+                <Route path="profile" element={<ProfilePage />} />
+              </Route>
+            </Route>
+
+            <Route element={<PublicRoute />}>
+              <Route path="/login" element={<Login />} />
+            </Route>
+
             <Route path="/apply" element={<ApplicantForm />} />
 
             {/* Catch-all route */}

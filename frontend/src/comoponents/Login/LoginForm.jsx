@@ -1,51 +1,55 @@
 import { useState } from "react";
 import { homeAssets } from "../../assets/assets";
 import { useSignin } from "../../hooks/useSignIn";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
 
 const LoginForm = () => {
     const [ email, setEmail ] = useState("");
     const [ password, setPassword ] = useState("");
-    const { signin, isLoading } = useSignin();
+    const { signin } = useSignin();
 
      const handleSignIn = async (e) => {
         e.preventDefault();
-        console.log(email, password);
         await signin(email, password);
     }
 
+    const InputField = ({ icon, label, ...props }) => (
+        <div>
+            <p className="text-xs font-medium mb-1">{label}</p>
+            <div className="relative">
+                <FontAwesomeIcon icon={icon} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <input {...props} className="w-full pl-10 p-3 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200" />
+            </div>
+        </div>
+    );
+
     return (
         <div className="flex flex-col items-center justify-center min-h-screen bg-[url('../src/assets/Home/bg1.png')] p-5">
-            <div className="w-full max-w-md bg-(--background-color) rounded-lg shadow-md p-8">
-                <img src={homeAssets.logo} className="min-w-[150px] max-w-[150px] mb-10 mx-auto"/>
-                {/* <h2 className="text-2xl font-bold text-center mb-6 text-(--secondary-color)">Login</h2> */}
+            <img src={homeAssets.logo} className="min-w-[150px] max-w-[150px] mb-10 mx-auto"/>
+            <div className="w-full max-w-md rounded-sm shadow-md p-8">
+                <h2 className="text-2xl font-bold text-center text-white mb-2">Login</h2>
+                <p className="text-xs font-medium text-gray-300 text-center mb-6">Please enter your credentials to proceed.</p>
                 <form>
-                    <div className="mb-4">
-                        <label className="block text-sm font-medium text-(--secondary-color) mb-2" htmlFor="email">Email</label>
-                        <input
-                            type="email"
-                            id="email"
-                            className="w-full px-3 py-2 border border-gray-400 rounded focus:outline-none focus:ring focus:ring-(--primary-color)"
-                            // placeholder="Enter your email"
-                            required
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                        />
-                    </div>
-                    <div className="mb-6">
-                        <label className="block text-sm font-medium text-(--secondary-color) mb-2" htmlFor="password">Password</label>
-                        <input
-                            type="password"
-                            id="password"
-                            className="w-full px-3 py-2 border border-gray-400 rounded focus:outline-none focus:ring focus:ring-(--primary-color)"
-                            // placeholder="Enter your password"
-                            required
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                        />
+                    <div className="space-y-5">
+                        <div>
+                            <p className="text-xs font-medium mb-1 text-gray-300">Email</p>
+                            <div className="relative">
+                                <FontAwesomeIcon icon={faEnvelope} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                                <input type="text" name="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required className="w-full text-sm pl-10 p-3 px-5 py-2 border-2 border-gray-300 focus:border-(--secondary-color) duration-200" />
+                            </div>
+                        </div>
+                        <div>
+                            <p className="text-xs font-medium mb-1 text-gray-300">Password</p>
+                            <div className="relative">
+                                <FontAwesomeIcon icon={faLock} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                                <input type="password" name="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required className="w-full text-sm pl-10 p-3 px-5 py-2 border-2 border-gray-300 focus:border-(--secondary-color) duration-200" />
+                            </div>
+                        </div>
                     </div>
                     <button
                         type="submit"
-                        className="w-full bg-(--primary-color) text-white py-2 rounded cursor-pointer hover:opacity-90 transition duration-200"
+                        className="w-full bg-(--primary-color) text-white py-2 mt-10 rounded cursor-pointer hover:opacity-90 transition duration-200"
                         onClick={handleSignIn}
                     >
                         Login
