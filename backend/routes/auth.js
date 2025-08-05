@@ -7,9 +7,6 @@ const dotenv = require('dotenv');
 
 dotenv.config();
 
-// JWT secret from environment variables
-const JWT_SECRET = process.env.JWT_SECRET;
-
 // POST /api/login
 router.post('/login', async (req, res) => {
   const { email, password } = req.body;

@@ -44,6 +44,9 @@ import AgentApplications from "./pages/agent/AgentApplications";
 import AgentTasks from "./pages/agent/AgentTasks";
 import ApplicantForm from "./pages/user/ApplicantForm";
 import ApplyButton from "./comoponents/ApplyButton";
+import { AuthContextProvider } from "./contexts/AuthContext";
+import { Toaster } from "react-hot-toast";
+import { useAuthContext } from "./hooks/useAuthContext";
 library.add(fab, fas, far);
 
 // Layouts
@@ -81,9 +84,24 @@ const AgentLayout = () => (
 
 const MainLayout = () => {
   const location = useLocation();
+  const user = useAuthContext().user;
+  // const user = userDetails.user;
+  console.log("User", user);
+
   return (
     <AnimationProvider>
       <NavigationProvider>
+        <Toaster 
+          position="bottom-center" 
+          reverseOrder={false} 
+          toastOptions={{
+            success: {
+              iconTheme: {
+                primary: "var(--primart-color)"
+              }
+            }
+          }}
+        />
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             {/* Public/User Layout */}
@@ -105,14 +123,15 @@ const MainLayout = () => {
             </Route>
 
             {/* Admin Layout */}
-            <Route path="/admin" element={<AdminLayout />}>
+            {user && <Route path="/admin" element={<AdminLayout />}>
               <Route path="dashboard" element={<AdminDashboard />} />
               <Route path="applications/all" element={<AdminAllApplications />} />
               <Route path="applications/assigned" element={<AdminAssignedApplications />} />
               <Route path="agents" element={<AdminAgents />} />
               <Route path="contact" element={<AdminDashboard />} />
               <Route path="profile" element={<ProfilePage />} />
-            </Route>
+              <Route path="*" element={<Navigate to="/admin/dashboard" />} />
+            </Route>}
 
             {/* Agent Layout */}
             <Route path="/agent" element={<AgentLayout />}>
@@ -122,7 +141,7 @@ const MainLayout = () => {
             </Route>
 
             {/* Auth */}
-            <Route path="/login" element={<Login />} />
+            {!user && <Route path="/login" element={<Login />} />}
             <Route path="/apply" element={<ApplicantForm />} />
 
             {/* Catch-all route */}
@@ -139,7 +158,9 @@ function App() {
 
   return (
     <Router>
-      <MainLayout />
+      <AuthContextProvider>
+        <MainLayout />
+      </AuthContextProvider>
     </Router>
   );
 }
