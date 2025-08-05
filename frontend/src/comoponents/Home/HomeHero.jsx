@@ -54,7 +54,7 @@ const HomeHero = () => {
                         </h1>
                     </Animated>
                     <Animated type="slide-from-bottom" delay={0.4}>
-                        <p className="mt-5 text-[0.9em] md:text-[1.1em]">
+                        <p className="mt-5 text-[0.9em] text-gray-800 md:text-[1.1em]">
                             Our courses are designed to equip you with the skills and knowledge needed to create innovative solutions for tomorrow's challenges. Join us to stay ahead in your field and drive progress in an ever-evolving world.
                         </p>
                     </Animated>

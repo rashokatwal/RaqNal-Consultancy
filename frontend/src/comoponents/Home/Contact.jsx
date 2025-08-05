@@ -14,7 +14,7 @@ const Contact = () => {
                     We would love to hear from you! Please fill out the form below.
                 </p>
             </Animated>
-            <div className="flex flex-col lg:flex-row justify-center m-10 shadow-md border-1 border-[#CED4DA] bg-white w-fit mx-[20px] mx-auto">
+            <div className="flex flex-col lg:flex-row justify-center m-10 shadow-md border-1 border-[#CED4DA] bg-white w-fit mx-auto">
                 <Animated type="slide-from-bottom" delay={0.4} className={"p-10"}>
                     <form className="max-w-[450px] mx-auto">
                         <p className="w-fit text-[1.2em] text-(--secondary-color)">Send us a Message</p>
