@@ -5,6 +5,26 @@ import { AnimatePresence, motion } from "framer-motion";
 import coverImage from '../../assets/coverImage.png'; // Add your cover image path here
 import PageWrapper from "../../comoponents/PageWrapper";
 
+const InputField = ({ icon, label, ...props }) => (
+  <div>
+    <p className="mb-1 text-xs font-medium">{label}</p>
+    <div className="relative">
+      <FontAwesomeIcon icon={icon} className="absolute text-gray-400 transform -translate-y-1/2 left-3 top-1/2" />
+      <input {...props} className="w-full pl-10 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200" />
+    </div>
+  </div>
+);
+
+const TextAreaField = ({ icon, label, ...props }) => (
+  <div>
+    <p className="mb-1 text-xs font-medium">{label}</p>
+    <div className="relative">
+      <FontAwesomeIcon icon={icon} className="absolute text-gray-400 left-3 top-4" />
+      <textarea {...props} className="w-full h-30 pl-10 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200 resize-none" />
+    </div>
+  </div>
+);
+
 const ApplicantForm = () => {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
@@ -24,6 +44,7 @@ const ApplicantForm = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    console.log(`Field changed: ${name} = ${value}`);
     setFormData({ ...formData, [name]: value });
   };
 
@@ -35,26 +56,6 @@ const ApplicantForm = () => {
     alert("Form submitted successfully!");
   };
 
-  const InputField = ({ icon, label, ...props }) => (
-    <div>
-      <p className="text-xs font-medium mb-1">{label}</p>
-      <div className="relative">
-        <FontAwesomeIcon icon={icon} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-        <input {...props} className="w-full pl-10 p-3 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200" />
-      </div>
-    </div>
-  );
-
-  const TextAreaField = ({ icon, label, ...props }) => (
-     <div>
-      <p className="text-xs font-medium mb-1">{label}</p>
-      <div className="relative">
-        <FontAwesomeIcon icon={icon} className="absolute left-3 top-4 text-gray-400" />
-        <textarea {...props} className="w-full h-30 pl-10 p-3 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200 resize-none" />
-      </div>
-     </div>
-  );
-
   const stepVariants = {
     initial: { opacity: 0, x: 100 },
     animate: { opacity: 1, x: 0 },
@@ -65,8 +66,8 @@ const ApplicantForm = () => {
 
   return (
     <PageWrapper>
-      <div className="max-w-3xl mx-auto p-6 bg-white sm:shadow-md rounded-md my-10">
-        <img src={coverImage} alt="Study Abroad" className="w-full h-48 object-cover rounded-md mb-6" />
+      <div className="max-w-3xl p-6 mx-auto my-10 bg-white rounded-md sm:shadow-md">
+        <img src={coverImage} alt="Study Abroad" className="object-cover w-full h-48 mb-6 rounded-md" />
 
         {/* Step Progress Bar */}
         <div className="flex items-center justify-between mb-8">
@@ -75,7 +76,7 @@ const ApplicantForm = () => {
             const isActive = step === current;
             const isCompleted = step > current;
             return (
-              <div key={label} className="flex-1 flex flex-col text-center relative">
+              <div key={label} className="relative flex flex-col flex-1 text-center">
                 <div className={`mx-auto h-8 w-8 flex items-center justify-center rounded-full border-2 text-sm font-semibold z-10 ${
                   isActive ? 'bg-(--secondary-color) text-white border-(--secondary-color)' : isCompleted ? 'bg-(--primary-color) text-white border-(--primary-color)' : 'text-gray-400 border-gray-300 bg-white'
                 }`}>
@@ -102,11 +103,11 @@ const ApplicantForm = () => {
                 className="space-y-5"
               >
                 <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Personal Information</h2>
-                <InputField icon={faUser} type="text" name="fullName" placeholder="Full Name" label={"Full Name"} value={formData.fullName} onChange={handleChange} required />
+                <InputField icon={faUser} type="text" name="fullName" label={"Full Name"} placeholder="Full Name" value={formData.fullName} onChange={handleChange} required />
                 <InputField icon={faCalendar} type="date" name="dob" label={"Date of Birth"} value={formData.dob} onChange={handleChange} required />
-                <p className="text-xs font-medium mb-1">Gender</p>
+                <p className="mb-1 text-xs font-medium">Gender</p>
                 <div className="relative">
-                  <FontAwesomeIcon icon={faVenusMars} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                  <FontAwesomeIcon icon={faVenusMars} className="absolute text-gray-400 transform -translate-y-1/2 left-3 top-1/2" />
                   <select name="gender" value={formData.gender} onChange={handleChange} className="w-full pl-10 p-3 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200" required>
                     <option value="">Select Gender</option>
                     <option value="Male">Male</option>
