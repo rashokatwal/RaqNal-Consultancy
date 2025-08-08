@@ -6,13 +6,13 @@ import { useNavigation } from "../contexts/NavigationContext";
 const Navbar = () => {
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [isSideBarOpen, setIsSideBarOpen] = useState(false);
-    const [navbarWidth, setNavbarWidth] = useState("w-1/4");
+    // const [navbarWidth, setNavbarWidth] = useState("w-1/4");
     const { navigate } = useNavigation();
     const sidebarRef = useRef();
 
-    useEffect(() => {
-        setNavbarWidth("w-full");
-    }, [])
+    // useEffect(() => {
+    //     setNavbarWidth("w-full");
+    // }, [])
 
     useEffect(() => {
         const handleClickOutside = (event) => {
@@ -32,10 +32,10 @@ const Navbar = () => {
 
     return (
             <div ref={sidebarRef} className="px-[20px] xl:px-[70px] py-5 sticky top-0 w-full z-15">
-                <nav className={`${navbarWidth} m-auto shadow-md flex items-center justify-between z-10 p-5 py-3 bg-(--background-color) rounded-lg overflow-hidden transition-all duration-600 ease-in-out`}>
+                <nav className={`w-full m-auto shadow-md flex items-center justify-between z-10 p-5 py-3 bg-(--background-color) rounded-lg overflow-hidden transition-all duration-600 ease-in-out`}>
                     {/* <div className="flex items-center"> */}
                         <img src={homeAssets.logo} alt="Logo" className="w-25"/>
-                        <div className="flex items-center justify-end gap-5 w-full">
+                        <div className="flex items-center justify-end w-full gap-5">
                             <ul className={`hidden md:flex h-fit text-(--secondary-color) text-base font-medium ${isSearchOpen ? "flex-grow delay-0" : "w-fit delay-300"} transition-all linear duration-500`}>
                                 <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200" onClick={() => navigate("/")}>HOME</li>
                                 <li className="ml-10 cursor-pointer h-fit hover:text-(--primary-color) duration-200" onClick={() => navigate("/services")}>SERVICES</li>
