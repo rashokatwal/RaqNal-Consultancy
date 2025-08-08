@@ -27,9 +27,9 @@ const CollegesList = ({collegeName, collegeLocation}) => {
                 filteredColleges.map((college, index) => (
                     <Animated type="slide-from-bottom" delay={0.2} className="px-[10px] py-[20px]" key={index}>
                         <Link to={college.link}>
-                            <div className="max-w-[500px] mx-auto shadow-sm hover:shadow-lg border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer">
+                            <div className="max-w-[500px] mx-auto shadow-sm hover:shadow-lg border-1 border-[#9c9c9c3c] overflow-hidden duration-200 cursor-pointer">
                                 <div className="h-[230px]">
-                                    <img src={college.coverImage} className="w-full h-full object-cover" />
+                                    <img src={college.coverImage} className="object-cover w-full h-full" />
                                 </div>
                                 <div className="flex items-center justify-start gap-5 px-6 py-5">
                                     <img src={college.logo} className="h-[60px] w-[60px]"/>

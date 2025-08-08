@@ -11,7 +11,7 @@ const OurServices = () => {
                     servicesDetails.map((service, index) => {
                         return (
                             <Animated type="slide-from-bottom" delay={index * 0.2} key={index}>
-                                <div className="relative bg-(--background-color) shadow-sm border-1 m-5 border-[#9c9c9c3c] h-fit p-[20px] ">
+                                <div className="relative bg-(--background-color) shadow-xs border-1 m-5 border-[#bcbcbc3c] h-fit p-[20px] ">
                                     <img src={service.image} className="mb-5" />
                                     <h2 className="text-[1.2em] text-(--secondary-color) text-center font-bold mb-2">{service.title}</h2>
                                     <p className="text-center">{service.description}</p>

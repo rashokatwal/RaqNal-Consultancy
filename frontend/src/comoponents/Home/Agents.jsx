@@ -13,10 +13,10 @@ const Agents = () => {
                 </h2>
                 <p>Our experienced agents are here to provide expert advice and tailored solutions, ensuring you find the perfect educational and career opportunities. Trust their knowledge and dedication to guide you every step of the way.</p>
             </Animated>
-            <div className="flex flex-col md:flex-row items-center justify-center gap-10 mt-15">
-                <Animated type="slide-from-bottom" className="shadow-sm border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer mx-[50px] sm:mx-0">
+            <div className="flex flex-col items-center justify-center gap-10 md:flex-row mt-15">
+                <Animated type="slide-from-bottom" className="shadow-sm border-1 border-[#9c9c9c3c] overflow-hidden duration-200 cursor-pointer mx-[50px] sm:mx-0">
                     <div className="sm:h-[500px] md:h-[330px]">
-                        <img src={homeAssets.agent_1} className="w-full h-full object-cover" />
+                        <img src={homeAssets.agent_1} className="object-cover w-full h-full" />
                     </div>
                     <div className="flex items-center justify-start gap-5 px-6 py-5">
                         <div className="w-full text-center">
@@ -29,9 +29,9 @@ const Agents = () => {
                         </div>
                     </div>
                 </Animated>
-                <Animated type="slide-from-bottom" delay={0.4} className="shadow-sm border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer mx-[50px] sm:mx-0">
+                <Animated type="slide-from-bottom" delay={0.4} className="shadow-sm border-1 border-[#9c9c9c3c] overflow-hidden duration-200 cursor-pointer mx-[50px] sm:mx-0">
                     <div className="sm:h-[500px] md:h-[330px]">
-                        <img src={homeAssets.agent_2} className="w-full h-full object-cover" />
+                        <img src={homeAssets.agent_2} className="object-cover w-full h-full" />
                     </div>
                     <div className="flex items-center justify-start gap-5 px-6 py-5">
                         <div className="w-full text-center">
@@ -44,9 +44,9 @@ const Agents = () => {
                         </div>
                     </div>
                 </Animated>
-                <Animated type="slide-from-bottom" delay={0.6} className="shadow-sm border-1 border-[#9c9c9c3c] rounded-md overflow-hidden duration-200 cursor-pointer mx-[50px] sm:mx-0">
+                <Animated type="slide-from-bottom" delay={0.6} className="shadow-sm border-1 border-[#9c9c9c3c] overflow-hidden duration-200 cursor-pointer mx-[50px] sm:mx-0">
                     <div className="sm:h-[500px] md:h-[330px]">
-                        <img src={homeAssets.agent_3} className="w-full h-full object-cover" />
+                        <img src={homeAssets.agent_3} className="object-cover w-full h-full" />
                     </div>
                     <div className="flex items-center justify-start gap-5 px-6 py-5">
                         <div className="w-full text-center">

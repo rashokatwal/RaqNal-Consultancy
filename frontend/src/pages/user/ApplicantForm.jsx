@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser, faCalendar, faVenusMars, faEnvelope, faPhone, faMapMarkerAlt, faGraduationCap, faUniversity, faCalendarCheck, faGlobe, faBook, faClock, faCheckCircle } from '@fortawesome/free-solid-svg-icons';
+import { faUser, faCalendar, faVenusMars, faEnvelope, faPhone, faMapMarkerAlt, faGraduationCap, faUniversity, faCalendarCheck, faGlobe, faBook, faClock, faCheckCircle, faImage, faPassport, faFile, faCertificate, faFolderOpen, faFileAlt } from '@fortawesome/free-solid-svg-icons';
 import { AnimatePresence, motion } from "framer-motion";
 import coverImage from '../../assets/coverImage.png'; // Add your cover image path here
 import PageWrapper from "../../comoponents/PageWrapper";
@@ -62,7 +62,7 @@ const ApplicantForm = () => {
     exit: { opacity: 0, x: -100 }
   };
 
-  const steps = ["Personal Info", "Contact Details", "Academics", "Preferences"];
+  const steps = ["Personal Info", "Contact Details", "Academics", "Preferences", "Documents"];
 
   return (
     <PageWrapper>
@@ -165,6 +165,77 @@ const ApplicantForm = () => {
                 <InputField icon={faClock} type="text" name="intake" label={"Intake"} placeholder="Intake Month/Year" value={formData.intake} onChange={handleChange} required />
               </motion.div>
             )}
+
+            {step === 5 && (
+              <motion.div
+                key="step5"
+                variants={stepVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                className="space-y-5"
+              >
+                <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Upload Required Documents</h2>
+
+                {/* Passport Sized Photo */}
+                <InputField
+                  icon={faImage}
+                  type="file"
+                  name="passportPhoto"
+                  label="Passport Sized Photo"
+                  onChange={handleChange}
+                  accept="image/png, image/jpeg"
+                  required
+                />
+
+                {/* Scanned Passport Copy */}
+                <InputField
+                  icon={faPassport}
+                  type="file"
+                  name="passportCopy"
+                  label="Scanned Passport Copy"
+                  onChange={handleChange}
+                  accept="image/png, image/jpeg, .pdf"
+                  required
+                />
+
+                {/* Academic Transcripts */}
+                <InputField
+                  icon={faFileAlt}
+                  type="file"
+                  name="academicTranscripts"
+                  label="Academic Transcripts"
+                  onChange={handleChange}
+                  accept="image/png, image/jpeg, .pdf"
+                  multiple
+                  required
+                />
+
+                {/* Certificates */}
+                <InputField
+                  icon={faCertificate}
+                  type="file"
+                  name="certificates"
+                  label="Certificates"
+                  onChange={handleChange}
+                  accept="image/png, image/jpeg, .pdf"
+                  multiple
+                  required
+                />
+
+                {/* Other Supporting Documents */}
+                <InputField
+                  icon={faFolderOpen}
+                  type="file"
+                  name="supportingDocs"
+                  label="Other Supporting Documents"
+                  onChange={handleChange}
+                  accept="image/png, image/jpeg, .pdf"
+                  multiple
+                />
+              </motion.div>
+            )}
+
           </AnimatePresence>
 
           <div className="flex justify-between mt-8">
@@ -173,7 +244,7 @@ const ApplicantForm = () => {
                 <FontAwesomeIcon icon="fa-solid fa-arrow-left" className="mr-2" /> Back
               </button>
             )}
-            {step < 4 ? (
+            {step < 5 ? (
               <button type="button" onClick={nextStep} className="ml-auto px-4 py-2 bg-(--primary-color) text-white font-medium rounded hover:opacity-90 duration-200 cursor-pointer">
                 Next <FontAwesomeIcon icon="fa-solid fa-arrow-right" className="ml-2" />
               </button>
