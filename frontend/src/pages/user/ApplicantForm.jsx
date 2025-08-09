@@ -4,26 +4,76 @@ import { faUser, faCalendar, faVenusMars, faEnvelope, faPhone, faMapMarkerAlt, f
 import { AnimatePresence, motion } from "framer-motion";
 import coverImage from '../../assets/coverImage.png'; // Add your cover image path here
 import PageWrapper from "../../comoponents/PageWrapper";
+import guestRequestHandler from "../../helpers/guestRequestHandler";
+import toast from "react-hot-toast";
 
-const InputField = ({ icon, label, ...props }) => (
+const InputField = ({ icon, label, name, errors, touched, ...props }) => (
   <div>
-    <p className="mb-1 text-xs font-medium">{label}</p>
+    <p className="mb-1 text-xs font-medium">{label}<span className="text-sm text-(--error-color)">*</span></p>
     <div className="relative">
-      <FontAwesomeIcon icon={icon} className="absolute text-gray-400 transform -translate-y-1/2 left-3 top-1/2" />
-      <input {...props} className="w-full pl-10 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200" />
+      <FontAwesomeIcon 
+        icon={icon} 
+        className={`absolute transform -translate-y-1/2 left-3 top-1/2 ${
+          errors?.[name] ? 'text-(--error-color) -translate-y-4' : 'text-gray-400'
+        }`} 
+      />
+      <input 
+        name={name}
+        className={`w-full pl-10 px-5 py-2 border-2 rounded-md focus:border-(--secondary-color) duration-200 ${
+          errors?.[name] ? 'border-(--error-color)' : 'border-gray-300'
+        }`}
+        {...props}
+      />
+      {touched?.[name] && errors?.[name] && (
+        <p className="mt-1 text-xs text-(--error-color)">{errors[name]}</p>
+      )}
     </div>
   </div>
 );
 
-const TextAreaField = ({ icon, label, ...props }) => (
+const TextAreaField = ({ icon, label, name, errors, touched, ...props }) => (
   <div>
-    <p className="mb-1 text-xs font-medium">{label}</p>
+    <p className="mb-1 text-xs font-medium">{label}<span className="text-sm text-(--error-color)">*</span></p>
     <div className="relative">
-      <FontAwesomeIcon icon={icon} className="absolute text-gray-400 left-3 top-4" />
-      <textarea {...props} className="w-full h-30 pl-10 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200 resize-none" />
+      <FontAwesomeIcon 
+        icon={icon} 
+        className={`absolute left-3 top-4 ${
+          errors?.[name] ? 'text-(--error-color)' : 'text-gray-400'
+        }`} 
+      />
+      <textarea 
+        name={name}
+        className={`w-full h-30 pl-10 px-5 py-2 border-2 rounded-md focus:border-(--secondary-color) duration-200 resize-none ${
+          errors?.[name] ? 'border-(--error-color)' : 'border-gray-300'
+        }`}
+        {...props}
+      />
+      {touched?.[name] && errors?.[name] && (
+        <p className="mt-1 text-xs text-(--error-color)">{errors[name]}</p>
+      )}
     </div>
   </div>
 );
+
+const FilePreview = ({ file, onRemove }) => {
+  if (!file) return null;
+
+  return (
+    <div className="flex items-center justify-between gap-3 p-2 mt-2 ml-0 bg-(--accent-color) rounded">
+      <div className="flex items-center">
+        <FontAwesomeIcon icon={faFile} className="mr-2 text-gray-500" />
+        <span className="max-w-xs text-sm truncate">{file.name}</span>
+      </div>
+      <button 
+        type="button" 
+        onClick={onRemove}
+        className="text-red-500 cursor-pointer hover:text-red-700"
+      >
+        <FontAwesomeIcon icon="fa-solid fa-times" />
+      </button>
+    </div>
+  );
+};
 
 const ApplicantForm = () => {
   const [step, setStep] = useState(1);
@@ -39,21 +89,180 @@ const ApplicantForm = () => {
     yearOfPassing: "",
     preferredCountry: "",
     preferredCourse: "",
-    intake: ""
+    intake: "",
+    passportPhoto: null,
+    passportCopy: null,
+    academicTranscripts: [],
+    certificates: [],
+    supportingDocs: []
   });
+  const [touched, setTouched] = useState({});
+  const [errors, setErrors] = useState({});
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    console.log(`Field changed: ${name} = ${value}`);
-    setFormData({ ...formData, [name]: value });
+  const validateField = (name, value) => {
+    let error = '';
+    if (!value) {
+      error = 'This field is required';
+    }
+    // Add more specific validations if needed
+    return error;
   };
 
-  const nextStep = () => setStep(step + 1);
-  const prevStep = () => setStep(step - 1);
-  const handleSubmit = (e) => {
+  const validateStep = (step) => {
+    const newErrors = {};
+    let isValid = true;
+
+    switch(step) {
+      case 1:
+        ['fullName', 'dob', 'gender'].forEach(field => {
+          newErrors[field] = validateField(field, formData[field]);
+          if (newErrors[field]) isValid = false;
+        });
+        break;
+      case 2:
+        ['email', 'phone', 'address'].forEach(field => {
+          newErrors[field] = validateField(field, formData[field]);
+          if (newErrors[field]) isValid = false;
+        });
+        break;
+      case 3:
+        ['highestQualification', 'institution', 'yearOfPassing'].forEach(field => {
+          newErrors[field] = validateField(field, formData[field]);
+          if (newErrors[field]) isValid = false;
+        });
+        break;
+      case 4:
+        ['preferredCountry', 'preferredCourse', 'intake'].forEach(field => {
+          newErrors[field] = validateField(field, formData[field]);
+          if (newErrors[field]) isValid = false;
+        });
+        break;
+      case 5:
+        if (!formData.passportPhoto) {
+          newErrors.passportPhoto = 'Passport photo is required';
+          isValid = false;
+        }
+        if (!formData.passportCopy) {
+          newErrors.passportCopy = 'Passport copy is required';
+          isValid = false;
+        }
+        if (formData.academicTranscripts.length === 0) {
+          newErrors.academicTranscripts = 'At least one transcript is required';
+          isValid = false;
+        }
+        break;
+    }
+
+    setErrors(newErrors);
+    return isValid;
+  };
+
+  const handleChange = (e) => {
+    const { name, type, files, value } = e.target;
+
+    if (type === "file") {
+      if (e.target.multiple) {
+        // Store multiple files as an array
+        const newFiles = Array.from(files);
+        setFormData((prev) => ({
+          ...prev,
+          [name]: [...(prev[name] || []), ...newFiles],
+        }));
+      } else {
+        // Single file
+        setFormData((prev) => ({
+          ...prev,
+          [name]: files[0] || null,
+        }));
+      }
+    } else {
+      // Text/number inputs
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+
+      if (touched[name]) {
+        setErrors(prev => ({
+          ...prev,
+          [name]: validateField(name, value),
+        }));
+      }
+    }
+  };
+
+  const nextStep = (e) => {
+    if (e) {
+      e.preventDefault(); // Prevent form submission
+    }
+    
+    if (validateStep(step)) {
+      setStep(step + 1);
+    } else {
+      // Mark all fields in current step as touched
+      const newTouched = {...touched};
+      switch(step) {
+        case 1: ['fullName', 'dob', 'gender'].forEach(f => newTouched[f] = true); break;
+        case 2: ['email', 'phone', 'address'].forEach(f => newTouched[f] = true); break;
+        case 3: ['highestQualification', 'institution', 'yearOfPassing'].forEach(f => newTouched[f] = true); break;
+        case 4: ['preferredCountry', 'preferredCourse', 'intake'].forEach(f => newTouched[f] = true); break;
+      }
+      setTouched(newTouched);
+    }
+    console.log("Current Step:", step)
+  };
+  const prevStep = () => {setStep(step - 1); console.log("Current Step:", step);};
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Submitted Data:", formData);
-    alert("Form submitted successfully!");
+    console.log("Form submitted at step:", step); // Debug log
+
+    let allValid = true;
+    for (let i = 1; i <= steps.length; i++) {
+      if (!validateStep(i)) {
+        allValid = false;
+      }
+    }
+    
+    if (!allValid) {
+      alert('Please fill all required fields before submitting');
+      return;
+    }
+
+    console.log("Proceeding with final submission");
+    const data = new FormData();
+    Object.entries(formData).forEach(([key, value]) => {
+      if (key === 'passportPhoto' && value) {
+        data.append(key, value);
+      } 
+      else if (Array.isArray(value)) {
+        value.forEach(file => file && data.append(key, file));
+      }
+      else if (value !== null && typeof value !== 'object') {
+        data.append(key, value);
+      }
+    });
+
+    console.log("Submitting data:", data);
+    alert("Application submitted successfully!");
+
+    // await guestRequestHandler.post('/api/apply', data)
+    //   .then((response) => {
+    //     toast.success('Application submitted successfully!');
+    //     setFormData({
+    //       fullName: "",
+    //       dob: "",
+    //       gender: "",
+    //       email: "",
+    //       phone: "",
+    //       address: "",
+    //       highestQualification: "",
+    //       institution: "",
+    //       yearOfPassing: "",
+    //       preferredCountry: "",
+    //       preferredCourse: "",
+    //       intake: ""
+    //     });
+    //   })
   };
 
   const stepVariants = {
@@ -62,7 +271,7 @@ const ApplicantForm = () => {
     exit: { opacity: 0, x: -100 }
   };
 
-  const steps = ["Personal Info", "Contact Details", "Academics", "Preferences", "Documents"];
+  const steps = ["Personal Info", "Contact", "Academics", "Preferences", "Documents"];
 
   return (
     <PageWrapper>
@@ -91,7 +300,15 @@ const ApplicantForm = () => {
           })}
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <form 
+          onSubmit={handleSubmit} 
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && step < steps.length) {
+              e.preventDefault();
+              nextStep();
+            }
+          }}
+        >
           <AnimatePresence mode="wait">
             {step === 1 && (
               <motion.div
@@ -103,17 +320,36 @@ const ApplicantForm = () => {
                 className="space-y-5"
               >
                 <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Personal Information</h2>
-                <InputField icon={faUser} type="text" name="fullName" label={"Full Name"} placeholder="Full Name" value={formData.fullName} onChange={handleChange} required />
-                <InputField icon={faCalendar} type="date" name="dob" label={"Date of Birth"} value={formData.dob} onChange={handleChange} required />
-                <p className="mb-1 text-xs font-medium">Gender</p>
-                <div className="relative">
-                  <FontAwesomeIcon icon={faVenusMars} className="absolute text-gray-400 transform -translate-y-1/2 left-3 top-1/2" />
-                  <select name="gender" value={formData.gender} onChange={handleChange} className="w-full pl-10 p-3 px-5 py-2 border-2 border-gray-300 rounded-md focus:border-(--secondary-color) duration-200" required>
-                    <option value="">Select Gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
-                  </select>
+                <InputField icon={faUser} type="text" name="fullName" label={"Full Name"} placeholder="Full Name" value={formData.fullName} onChange={handleChange} onBlur={() => setTouched({...touched, fullName: true})} errors={errors} touched={touched} required />
+                <InputField icon={faCalendar} type="date" name="dob" label={"Date of Birth"} value={formData.dob} onChange={handleChange} onBlur={() => setTouched({...touched, dob: true})} errors={errors} touched={touched} required />
+                <div>
+                  <p className="mb-1 text-xs font-medium">Gender<span className="text-sm text-(--error-color)">*</span></p>
+                  <div className="relative">
+                    <FontAwesomeIcon 
+                      icon={faVenusMars} 
+                      className={`absolute transform -translate-y-1/2 left-3 top-1/2 ${
+                        errors.gender ? 'text-(--error-color) -translate-y-4' : 'text-gray-400'
+                      }`} 
+                    />
+                    <select 
+                      name="gender" 
+                      value={formData.gender} 
+                      onChange={handleChange}
+                      onBlur={() => setTouched({...touched, gender: true})}
+                      className={`w-full pl-10 p-3 px-5 py-2 border-2 rounded-md focus:border-(--secondary-color) duration-200 ${
+                        errors.gender ? 'border-(--error-color)' : 'border-gray-300'
+                      }`} 
+                      required
+                    >
+                      <option value="">Select Gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    {touched.gender && errors.gender && (
+                      <p className="mt-1 text-xs text-(--error-color)">{errors.gender}</p>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             )}
@@ -128,9 +364,9 @@ const ApplicantForm = () => {
                 className="space-y-5"
               >
                 <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Contact Details</h2>
-                <InputField icon={faEnvelope} type="email" name="email" label={"Email"} placeholder="Email" value={formData.email} onChange={handleChange} required />
-                <InputField icon={faPhone} type="text" name="phone" label="Phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} required />
-                <TextAreaField icon={faMapMarkerAlt} name="address" label="Address" placeholder="Address" value={formData.address} onChange={handleChange} required />
+                <InputField icon={faEnvelope} type="email" name="email" label={"Email"} placeholder="Email" value={formData.email} onChange={handleChange} onBlur={() => setTouched({...touched, email: true})} errors={errors} touched={touched} required />
+                <InputField icon={faPhone} type="text" name="phone" label="Phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} onBlur={() => setTouched({...touched, phone: true})} errors={errors} touched={touched} required />
+                <TextAreaField icon={faMapMarkerAlt} name="address" label="Address" placeholder="Address" value={formData.address} onChange={handleChange} onBlur={() => setTouched({...touched, address: true})} errors={errors} touched={touched} required />
               </motion.div>
             )}
 
@@ -144,9 +380,9 @@ const ApplicantForm = () => {
                 className="space-y-5"
               >
                 <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Academic Background</h2>
-                <InputField icon={faGraduationCap} type="text" name="highestQualification" label={"Highest Qualification"} placeholder="Highest Qualification" value={formData.highestQualification} onChange={handleChange} required />
-                <InputField icon={faUniversity} type="text" name="institution" label={"Institution Name"} placeholder="Institution Name" value={formData.institution} onChange={handleChange} required />
-                <InputField icon={faCalendarCheck} type="text" name="yearOfPassing" label={"Year of Passing"} placeholder="Year of Passing" value={formData.yearOfPassing} onChange={handleChange} required />
+                <InputField icon={faGraduationCap} type="text" name="highestQualification" label={"Highest Qualification"} placeholder="Highest Qualification" value={formData.highestQualification} onChange={handleChange} onBlur={() => setTouched({...touched, highestQualification: true})} errors={errors} touched={touched} required />
+                <InputField icon={faUniversity} type="text" name="institution" label={"Institution Name"} placeholder="Institution Name" value={formData.institution} onChange={handleChange} onBlur={() => setTouched({...touched, institution: true})} errors={errors} touched={touched} required />
+                <InputField icon={faCalendarCheck} type="text" name="yearOfPassing" label={"Year of Passing"} placeholder="Year of Passing" value={formData.yearOfPassing} onChange={handleChange} onBlur={() => setTouched({...touched, yearOfPassing: true})} errors={errors} touched={touched} required />
               </motion.div>
             )}
 
@@ -160,9 +396,9 @@ const ApplicantForm = () => {
                 className="space-y-5"
               >
                 <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Course Preferences</h2>
-                <InputField icon={faGlobe} type="text" name="preferredCountry" label={"Preferred Country"} placeholder="Preferred Country" value={formData.preferredCountry} onChange={handleChange} required />
-                <InputField icon={faBook} type="text" name="preferredCourse" label={"Preferred Course"} placeholder="Preferred Course" value={formData.preferredCourse} onChange={handleChange} required />
-                <InputField icon={faClock} type="text" name="intake" label={"Intake"} placeholder="Intake Month/Year" value={formData.intake} onChange={handleChange} required />
+                <InputField icon={faGlobe} type="text" name="preferredCountry" label={"Preferred Country"} placeholder="Preferred Country" value={formData.preferredCountry} onChange={handleChange} onBlur={() => setTouched({...touched, preferredCountry: true})} errors={errors} touched={touched} required />
+                <InputField icon={faBook} type="text" name="preferredCourse" label={"Preferred Course"} placeholder="Preferred Course" value={formData.preferredCourse} onChange={handleChange} onBlur={() => setTouched({...touched, preferredCourse: true})} errors={errors} touched={touched} required />
+                <InputField icon={faClock} type="text" name="intake" label={"Intake"} placeholder="Intake Month/Year" value={formData.intake} onChange={handleChange} onBlur={() => setTouched({...touched, intake: true})} errors={errors} touched={touched} required />
               </motion.div>
             )}
 
@@ -173,66 +409,132 @@ const ApplicantForm = () => {
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="space-y-5"
+                className="space-y-8"
               >
                 <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Upload Required Documents</h2>
 
                 {/* Passport Sized Photo */}
-                <InputField
-                  icon={faImage}
-                  type="file"
-                  name="passportPhoto"
-                  label="Passport Sized Photo"
-                  onChange={handleChange}
-                  accept="image/png, image/jpeg"
-                  required
-                />
+                <div>
+                  <InputField
+                    icon={faImage}
+                    type="file"
+                    name="passportPhoto"
+                    label="Passport Sized Photo"
+                    onChange={handleChange}
+                    accept="image/png, image/jpeg"
+                    required
+                  />
+
+                  {formData.passportPhoto && (
+                    <FilePreview 
+                      file={formData.passportPhoto} 
+                      onRemove={() => setFormData(prev => ({ ...prev, passportPhoto: null }))}
+                    />
+                  )}
+                </div>
 
                 {/* Scanned Passport Copy */}
-                <InputField
-                  icon={faPassport}
-                  type="file"
-                  name="passportCopy"
-                  label="Scanned Passport Copy"
-                  onChange={handleChange}
-                  accept="image/png, image/jpeg, .pdf"
-                  required
-                />
+                <div>
+                  <InputField
+                    icon={faPassport}
+                    type="file"
+                    name="passportCopy"
+                    label="Scanned Passport Copy"
+                    onChange={handleChange}
+                    accept="image/png, image/jpeg, .pdf"
+                    required
+                  />
+
+                  {formData.passportCopy && (
+                    <FilePreview 
+                      file={formData.passportCopy} 
+                      onRemove={() => setFormData(prev => ({ ...prev, passportCopy: null }))}
+                    />
+                  )}
+                </div>
 
                 {/* Academic Transcripts */}
-                <InputField
-                  icon={faFileAlt}
-                  type="file"
-                  name="academicTranscripts"
-                  label="Academic Transcripts"
-                  onChange={handleChange}
-                  accept="image/png, image/jpeg, .pdf"
-                  multiple
-                  required
-                />
+                <div>
+                  <InputField
+                    icon={faFileAlt}
+                    type="file"
+                    name="academicTranscripts"
+                    label="Academic Transcripts (Multiple Files Allowed)"
+                    onChange={handleChange}
+                    accept="image/png, image/jpeg, .pdf"
+                    multiple
+                    required
+                  />
+
+                  <div className="space-y-2">
+                    {formData.academicTranscripts?.map((file, index) => (
+                      <FilePreview
+                        key={index}
+                        file={file}
+                        onRemove={() => {
+                          const updatedFiles = [...formData.academicTranscripts];
+                          updatedFiles.splice(index, 1);
+                          setFormData(prev => ({ ...prev, academicTranscripts: updatedFiles }));
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
 
                 {/* Certificates */}
-                <InputField
-                  icon={faCertificate}
-                  type="file"
-                  name="certificates"
-                  label="Certificates"
-                  onChange={handleChange}
-                  accept="image/png, image/jpeg, .pdf"
-                  multiple
-                  required
-                />
+                <div>
+                  <InputField
+                    icon={faCertificate}
+                    type="file"
+                    name="certificates"
+                    label="Certificates (Multiple Files Allowed)"
+                    onChange={handleChange}
+                    accept="image/png, image/jpeg, .pdf"
+                    multiple
+                    required
+                  />
+
+                  <div className="space-y-2">
+                    {formData.certificates?.map((file, index) => (
+                      <FilePreview
+                        key={index}
+                        file={file}
+                        onRemove={() => {
+                          const updatedFiles = [...formData.certificates];
+                          updatedFiles.splice(index, 1);
+                          setFormData(prev => ({ ...prev, certificates: updatedFiles }));
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
 
                 {/* Other Supporting Documents */}
-                <InputField
-                  icon={faFolderOpen}
-                  type="file"
-                  name="supportingDocs"
-                  label="Other Supporting Documents"
-                  onChange={handleChange}
-                  accept="image/png, image/jpeg, .pdf"
-                  multiple
-                />
+                <div>
+                  <InputField
+                    icon={faFolderOpen}
+                    type="file"
+                    name="supportingDocs"
+                    label="Other Supporting Documents (Multiple Files Allowed)"
+                    onChange={handleChange}
+                    accept="image/png, image/jpeg, .pdf"
+                    multiple
+                  />
+
+                  <div className="space-y-2">
+                    {formData.supportingDocs?.map((file, index) => (
+                      <FilePreview
+                        key={index}
+                        file={file}
+                        onRemove={() => {
+                          const updatedFiles = [...formData.supportingDocs];
+                          updatedFiles.splice(index, 1);
+                          setFormData(prev => ({ ...prev, supportingDocs: updatedFiles }));
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
               </motion.div>
             )}
 
@@ -240,16 +542,27 @@ const ApplicantForm = () => {
 
           <div className="flex justify-between mt-8">
             {step > 1 && (
-              <button type="button" onClick={prevStep} className="px-4 py-2 text-(--primary-color) font-bold cursor-pointer">
+              <button 
+                type="button" // Explicitly set to button
+                onClick={prevStep} 
+                className="px-4 py-2 text-(--primary-color) font-bold cursor-pointer"
+              >
                 <FontAwesomeIcon icon="fa-solid fa-arrow-left" className="mr-2" /> Back
               </button>
             )}
-            {step < 5 ? (
-              <button type="button" onClick={nextStep} className="ml-auto px-4 py-2 bg-(--primary-color) text-white font-medium rounded hover:opacity-90 duration-200 cursor-pointer">
+            {step < steps.length ? (
+              <button 
+                type="button" // Explicitly set to button
+                onClick={nextStep} 
+                className="ml-auto px-4 py-2 bg-(--primary-color) text-white font-medium rounded hover:opacity-90 duration-200 cursor-pointer"
+              >
                 Next <FontAwesomeIcon icon="fa-solid fa-arrow-right" className="ml-2" />
               </button>
             ) : (
-              <button type="submit" className="ml-auto px-4 py-2 bg-(--primary-color) text-white rounded hover:opacity-90 cursor-pointer">
+              <button 
+                type="submit" // Only this button submits
+                className="ml-auto px-4 py-2 bg-(--primary-color) text-white rounded hover:opacity-90 cursor-pointer"
+              >
                 Submit <FontAwesomeIcon icon="fa-solid fa-paper-plane" className="ml-2" />
               </button>
             )}

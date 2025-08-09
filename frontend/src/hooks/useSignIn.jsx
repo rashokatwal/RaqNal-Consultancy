@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useAuthContext } from './useAuthContext';
-import authRequestHandler from '../helpers/authRequestHandler';
 import toast from 'react-hot-toast';
 import { useNavigation } from '../contexts/NavigationContext';
+import guestRequestHandler from '../helpers/guestRequestHandler';
 
 export const useSignin = () => {
     const [ error, setError ] = useState(null);
@@ -15,7 +15,7 @@ export const useSignin = () => {
         const toastId = toast.loading('Signing in...');
 
         const response = async () => {
-            let response = await authRequestHandler.post('/api/login',
+            let response = await guestRequestHandler.post('/api/login',
                 { email: email, password: password }
             )
             .then((response) => {

@@ -6,7 +6,7 @@ const authUserRequest = axios.create({
 
 authUserRequest.interceptors.request.use(
     (config) => {
-        // config.headers["token"] = JSON.parse(localStorage.getItem("user")).token;
+        config.headers["token"] = JSON.parse(localStorage.getItem("user")).token;
         return config;
     },
     (error) => Promise.reject(error)
