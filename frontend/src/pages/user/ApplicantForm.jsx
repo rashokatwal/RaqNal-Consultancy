@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser, faCalendar, faVenusMars, faEnvelope, faPhone, faMapMarkerAlt, faGraduationCap, faUniversity, faCalendarCheck, faGlobe, faBook, faClock, faCheckCircle, faImage, faPassport, faFile, faCertificate, faFolderOpen, faFileAlt } from '@fortawesome/free-solid-svg-icons';
+import { faUser, faCalendar, faVenusMars, faEnvelope, faPhone, faMapMarkerAlt, faGraduationCap, faUniversity, faCalendarCheck, faGlobe, faBook, faClock, faCheckCircle, faImage, faPassport, faFile, faCertificate, faFolderOpen, faFileAlt, faFolder } from '@fortawesome/free-solid-svg-icons';
 import { AnimatePresence, motion } from "framer-motion";
 import coverImage from '../../assets/coverImage.png'; // Add your cover image path here
 import PageWrapper from "../../comoponents/PageWrapper";
@@ -9,7 +9,7 @@ import toast from "react-hot-toast";
 
 const InputField = ({ icon, label, name, errors, touched, ...props }) => (
   <div>
-    <p className="mb-1 text-xs font-medium">{label}<span className="text-sm text-(--error-color)">*</span></p>
+    <p className="mb-1 text-xs font-medium">{label}{props.required ? <span className="text-sm text-(--error-color)">*</span> : ""}</p>
     <div className="relative">
       <FontAwesomeIcon 
         icon={icon} 
@@ -33,7 +33,7 @@ const InputField = ({ icon, label, name, errors, touched, ...props }) => (
 
 const TextAreaField = ({ icon, label, name, errors, touched, ...props }) => (
   <div>
-    <p className="mb-1 text-xs font-medium">{label}<span className="text-sm text-(--error-color)">*</span></p>
+    <p className="mb-1 text-xs font-medium">{label}{props.required ? <span className="text-sm text-(--error-color)">*</span> : null}</p>
     <div className="relative">
       <FontAwesomeIcon 
         icon={icon} 
@@ -76,7 +76,7 @@ const FilePreview = ({ file, onRemove }) => {
 };
 
 const ApplicantForm = () => {
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(5);
   const [formData, setFormData] = useState({
     fullName: "",
     dob: "",
@@ -98,6 +98,57 @@ const ApplicantForm = () => {
   });
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
+
+  const FileUploadField = ({ name, label, multiple, required, accept, icon }) => {
+    const fileInputRef = useRef(null);
+
+    return (
+      <div className="mb-6">
+        <p className="mb-1 text-xs font-medium">{label}{required ? <span className="text-sm text-(--error-color)">*</span> : ""}</p>
+        
+        <input
+          type="file"
+          name={name}
+          ref={fileInputRef}
+          multiple={multiple ? true : false}
+          onChange={handleChange}
+          accept={accept}
+          className="hidden"
+        />
+        
+        <button
+          type="button"
+          onClick={() => fileInputRef.current.click()}
+          className="w-full px-4 py-2 text-sm text-left border-2 border-gray-300 rounded-md cursor-pointer"
+        >
+          <FontAwesomeIcon 
+            icon={icon} 
+            className={`mr-3 text-md text-gray-400`} 
+          />{multiple ? "Choose Files" : "Choose File"}
+        </button>
+
+        {/* File previews */}
+        <div className="mt-2 space-y-2">
+          {multiple ? (
+            formData[name]?.map((file, index) => (
+              <FilePreview 
+                key={index}
+                file={file}
+                onRemove={() => handleRemoveFile(name, index)}
+              />
+            ))
+          ) : (
+            formData[name] && (
+              <FilePreview
+                file={formData[name]}
+                onRemove={() => handleRemoveFile(name)}
+              />
+            )
+          )}
+        </div>
+      </div>
+    );
+  };
 
   const validateField = (name, value) => {
     let error = '';
@@ -158,37 +209,64 @@ const ApplicantForm = () => {
   };
 
   const handleChange = (e) => {
-    const { name, type, files, value } = e.target;
+    const { name, type, files } = e.target;
+    const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
     if (type === "file") {
+      const resetInput = () => {
+        e.target.value = '';
+      };
+
       if (e.target.multiple) {
-        // Store multiple files as an array
-        const newFiles = Array.from(files);
-        setFormData((prev) => ({
+        const validFiles = Array.from(files).filter(file => 
+          file.size <= MAX_FILE_SIZE && 
+          ['image/jpeg', 'image/png', 'application/pdf'].includes(file.type)
+        );
+        
+        if (validFiles.length !== files.length) {
+          alert("Only JPG, PNG or PDF files under 5MB are allowed");
+        }
+        
+        setFormData(prev => ({
           ...prev,
-          [name]: [...(prev[name] || []), ...newFiles],
+          [name]: [...(prev[name] || []), ...validFiles]
         }));
       } else {
-        // Single file
-        setFormData((prev) => ({
-          ...prev,
-          [name]: files[0] || null,
-        }));
+        if (files[0]?.size > MAX_FILE_SIZE) {
+          alert("File is too large (max 5MB)");
+          resetInput();
+          handleRemoveFile(name);
+          return;
+        }
+        setFormData(prev => ({ ...prev, [name]: files[0] || null }));
       }
     } else {
-      // Text/number inputs
-      setFormData((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
-
-      if (touched[name]) {
-        setErrors(prev => ({
-          ...prev,
-          [name]: validateField(name, value),
-        }));
-      }
+      // Handle non-file inputs
+      setFormData(prev => ({ ...prev, [name]: value }));
     }
+  };
+
+  const handleRemoveFile = (fieldName, index = null) => {
+    // Get the file input element
+    const fileInput = document.querySelector(`input[name="${fieldName}"]`);
+    
+    // Reset the input value
+    if (fileInput) {
+      fileInput.value = '';
+    }
+
+    // Update form state
+    setFormData(prev => {
+      if (index !== null) {
+        // For array fields (multiple files)
+        const updatedFiles = [...prev[fieldName]];
+        updatedFiles.splice(index, 1);
+        return { ...prev, [fieldName]: updatedFiles };
+      } else {
+        // For single file fields
+        return { ...prev, [fieldName]: null };
+      }
+    });
   };
 
   const nextStep = (e) => {
@@ -224,7 +302,7 @@ const ApplicantForm = () => {
     }
     
     if (!allValid) {
-      alert('Please fill all required fields before submitting');
+      toast('Please fill all required fields before submitting');
       return;
     }
 
@@ -242,27 +320,27 @@ const ApplicantForm = () => {
       }
     });
 
-    console.log("Submitting data:", data);
-    alert("Application submitted successfully!");
+    // console.log("Submitting data:", data);
+    toast.loading('Submitting your application...');
 
-    // await guestRequestHandler.post('/api/apply', data)
-    //   .then((response) => {
-    //     toast.success('Application submitted successfully!');
-    //     setFormData({
-    //       fullName: "",
-    //       dob: "",
-    //       gender: "",
-    //       email: "",
-    //       phone: "",
-    //       address: "",
-    //       highestQualification: "",
-    //       institution: "",
-    //       yearOfPassing: "",
-    //       preferredCountry: "",
-    //       preferredCourse: "",
-    //       intake: ""
-    //     });
-    //   })
+    await guestRequestHandler.post('/api/apply', data)
+      .then((response) => {
+        toast.success('Application submitted successfully!');
+        setFormData({
+          fullName: "",
+          dob: "",
+          gender: "",
+          email: "",
+          phone: "",
+          address: "",
+          highestQualification: "",
+          institution: "",
+          yearOfPassing: "",
+          preferredCountry: "",
+          preferredCourse: "",
+          intake: ""
+        });
+      })
   };
 
   const stepVariants = {
@@ -409,37 +487,21 @@ const ApplicantForm = () => {
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="space-y-8"
+                className="space-y-6"
               >
                 <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Upload Required Documents</h2>
 
                 {/* Passport Sized Photo */}
-                <div>
-                  <InputField
-                    icon={faImage}
-                    type="file"
-                    name="passportPhoto"
-                    label="Passport Sized Photo"
-                    onChange={handleChange}
-                    accept="image/png, image/jpeg"
-                    required
-                  />
-
-                  {formData.passportPhoto && (
-                    <FilePreview 
-                      file={formData.passportPhoto} 
-                      onRemove={() => setFormData(prev => ({ ...prev, passportPhoto: null }))}
-                    />
-                  )}
-                </div>
+                <FileUploadField name={"passportPhoto"} label={"Passport Sized Photo"} icon={faImage} accept="image/png, image/jpeg" handleChange required/>
 
                 {/* Scanned Passport Copy */}
-                <div>
+                <FileUploadField name={"passportCopy"} label={"Scanned Passport Copy (or any valid ID)"} icon={faPassport} accept="image/png, image/jpeg, .pdf" handleChange required/>
+                {/* <div>
                   <InputField
                     icon={faPassport}
                     type="file"
                     name="passportCopy"
-                    label="Scanned Passport Copy"
+                    label="Scanned Passport Copy (or any valid ID)"
                     onChange={handleChange}
                     accept="image/png, image/jpeg, .pdf"
                     required
@@ -451,10 +513,11 @@ const ApplicantForm = () => {
                       onRemove={() => setFormData(prev => ({ ...prev, passportCopy: null }))}
                     />
                   )}
-                </div>
+                </div> */}
 
                 {/* Academic Transcripts */}
-                <div>
+                <FileUploadField name={"academicTranscripts"} label={"Academic Transcripts (Multiple Files Allowed)"} icon={faFileAlt} accept="image/png, image/jpeg, .pdf" multiple handleChange required/>
+                {/* <div>
                   <InputField
                     icon={faFileAlt}
                     type="file"
@@ -479,10 +542,11 @@ const ApplicantForm = () => {
                       />
                     ))}
                   </div>
-                </div>
+                </div> */}
 
                 {/* Certificates */}
-                <div>
+                <FileUploadField name={"certificates"} label={"Certificates (Multiple Files Allowed)"} icon={faCertificate} accept="image/png, image/jpeg, .pdf" multiple handleChange required/>
+                {/* <div>
                   <InputField
                     icon={faCertificate}
                     type="file"
@@ -507,10 +571,11 @@ const ApplicantForm = () => {
                       />
                     ))}
                   </div>
-                </div>
+                </div> */}
 
                 {/* Other Supporting Documents */}
-                <div>
+                <FileUploadField name={"supportingDocs"} label={"Other Supporting Documents (Multiple Files Allowed)"} icon={faFolderOpen} accept="image/png, image/jpeg, .pdf" multiple handleChange />
+                {/* <div>
                   <InputField
                     icon={faFolderOpen}
                     type="file"
@@ -534,7 +599,7 @@ const ApplicantForm = () => {
                       />
                     ))}
                   </div>
-                </div>
+                </div> */}
               </motion.div>
             )}
 

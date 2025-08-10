@@ -4,6 +4,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useAnimation } from "../../contexts/AnimationContext";
+import { useNavigation } from "../../contexts/NavigationContext";
 
 const PrevArrow = (props) => {
     const { onClick } = props;
@@ -42,10 +43,11 @@ const HomeHero = () => {
         nextArrow: <NextArrow />,
         prevArrow: <PrevArrow />
     };
+    const { navigate } = useNavigation();
     return (
         <div className="w-full h-full">
             <div className="absolute h-screen inset-0 bg-[url('../src/assets/Home/hero_image_1.png')] bg-cover bg-bottom opacity-50"></div>
-            <div className="flex flex-col items-center justify-start w-full z-10">
+            <div className="z-10 flex flex-col items-center justify-start w-full">
                 <div className="relative md:max-w-2xl sm:w-full text-center px-[20px] mt-20">
                     <Animated type="slide-from-bottom">
                         <h1 className="text-[2em]/10 md:text-[3em]/16 font-bold text-center text-(--primary-color)">
@@ -59,7 +61,7 @@ const HomeHero = () => {
                         </p>
                     </Animated>
                     <Animated type="slide-from-bottom" delay={0.6}>
-                        <button className="mt-10 bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-12 py-4 rounded-lg shadow-md hover:bg-(--primary-color) cursor-pointer hover:opacity-90 duration-200">
+                        <button className="mt-10 bg-(--primary-color) text-white text-[0.9em] md:text-[1.1em] px-12 py-4 rounded-lg shadow-md hover:bg-(--primary-color) cursor-pointer hover:opacity-90 duration-200" onClick={() => navigate("/apply")}>
                             Apply Now <FontAwesomeIcon icon="fa-solid fa-graduation-cap" className="ml-2" />
                         </button>
                     </Animated>
