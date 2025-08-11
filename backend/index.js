@@ -2,7 +2,9 @@ const express = require('express');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const authRoutes = require('./routes/auth');
+const applicationRoutes = require('./routes/applicationRoutes');
 const cors = require('cors')
+const path = require('path');
 
 dotenv.config();
 
@@ -12,6 +14,10 @@ app.use(express.json());
 
 // Routes
 app.use('/api', authRoutes);
+
+app.use('/api', applicationRoutes);
+
+app.use("/uploads/applicantDocs", express.static(path.join(process.cwd(), "/uploads/applicantDocs")));
 
 // Connect MongoDB and start server
 mongoose.connect(process.env.MONGO_URI)

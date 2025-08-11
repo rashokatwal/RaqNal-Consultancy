@@ -1,23 +1,49 @@
 const mongoose = require('mongoose');
-const bcrypt = require('bcryptjs');
+// const bcrypt = require('bcryptjs');
 
-const userSchema = new mongoose.Schema({
-  name: String,
+// fullName: "",
+//     dob: "",
+//     gender: "",
+//     email: "",
+//     phone: "",
+//     address: "",
+//     highestQualification: "",
+//     institution: "",
+//     yearOfPassing: "",
+//     preferredCountry: "",
+//     preferredCourse: "",
+//     intake: "",
+//     passportPhoto: null,
+//     passportCopy: null,
+//     academicTranscripts: [],
+//     certificates: [],
+//     supportingDocs: []
+
+const applicationSchema = new mongoose.Schema({
+  fullName: { type: String, required: true },
+  dob: { type: Date, required: true },
+  gender: { type: String, required: true },
   email: { type: String, required: true, unique: true },
-  password: { type: String, required: true },
-  role: { type: String, enum: ['admin', 'agent'], required: true }
-});
+  phone: { type: String, required: true },
+  address: { type: String, required: true },
+  highestQualification: { type: String, required: true },
+  institution: { type: String, required: true },
+  yearOfPassing: { type: String, required: true },
+  preferredCountry: { type: String, required: true },
+  preferredCourse: { type: String, required: true },
+  intake: { type: String, required: true },
+  passportPhoto: { type: String },
+  passportCopy: { type: String },
+  academicTranscripts: [{ type: String }],
+  certificates: [{ type: String }],
+  supportingDocs: [{ type: String }]
+}, {timestamps: true});
 
-// Hash password before saving
-userSchema.pre('save', async function(next) {
-  if (!this.isModified('password')) return next();
-  const salt = await bcrypt.genSalt(10);
-  this.password = await bcrypt.hash(this.password, salt);
-  next();
-});
+// applicationSchema.pre('save', async function(next) {
+//   if (!this.isModified('password')) return next();
+//   const salt = await bcrypt.genSalt(10);
+//   this.password = await bcrypt.hash(this.password, salt);
+//   next();
+// });
 
-userSchema.methods.comparePassword = function (enteredPassword) {
-  return bcrypt.compare(enteredPassword, this.password);
-};
-
-module.exports = mongoose.model('User', userSchema);
+module.exports = mongoose.model('Application', applicationSchema, 'applications');

@@ -12,6 +12,7 @@ lerna-debug.log*
 /backend/node_modules/
 *-assets
 *.pdf
+/backend/uploads/applicantDocs
 dist
 dist-ssr
 *.local

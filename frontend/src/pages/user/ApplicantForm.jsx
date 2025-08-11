@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser, faCalendar, faVenusMars, faEnvelope, faPhone, faMapMarkerAlt, faGraduationCap, faUniversity, faCalendarCheck, faGlobe, faBook, faClock, faCheckCircle, faImage, faPassport, faFile, faCertificate, faFolderOpen, faFileAlt, faFolder } from '@fortawesome/free-solid-svg-icons';
 import { AnimatePresence, motion } from "framer-motion";
-import coverImage from '../../assets/coverImage.png'; // Add your cover image path here
+import coverImage from '../../assets/coverImage.png';
 import PageWrapper from "../../comoponents/PageWrapper";
 import guestRequestHandler from "../../helpers/guestRequestHandler";
 import toast from "react-hot-toast";
@@ -76,7 +76,7 @@ const FilePreview = ({ file, onRemove }) => {
 };
 
 const ApplicantForm = () => {
-  const [step, setStep] = useState(5);
+  const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     fullName: "",
     dob: "",
@@ -209,7 +209,7 @@ const ApplicantForm = () => {
   };
 
   const handleChange = (e) => {
-    const { name, type, files } = e.target;
+    const { name, type, files, value } = e.target;
     const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
     if (type === "file") {
@@ -224,7 +224,7 @@ const ApplicantForm = () => {
         );
         
         if (validFiles.length !== files.length) {
-          alert("Only JPG, PNG or PDF files under 5MB are allowed");
+          toast("Only files under 5MB are allowed");
         }
         
         setFormData(prev => ({
@@ -233,7 +233,7 @@ const ApplicantForm = () => {
         }));
       } else {
         if (files[0]?.size > MAX_FILE_SIZE) {
-          alert("File is too large (max 5MB)");
+          toast("File is too large (max 5MB)");
           resetInput();
           handleRemoveFile(name);
           return;
@@ -289,58 +289,56 @@ const ApplicantForm = () => {
     }
     console.log("Current Step:", step)
   };
+  
   const prevStep = () => {setStep(step - 1); console.log("Current Step:", step);};
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form submitted at step:", step); // Debug log
 
+    // Validate all steps
     let allValid = true;
     for (let i = 1; i <= steps.length; i++) {
-      if (!validateStep(i)) {
-        allValid = false;
-      }
+      if (!validateStep(i)) allValid = false;
     }
-    
-    if (!allValid) {
-      toast('Please fill all required fields before submitting');
-      return;
-    }
+    if (!allValid) return toast('Please fill all required fields');
 
-    console.log("Proceeding with final submission");
     const data = new FormData();
-    Object.entries(formData).forEach(([key, value]) => {
-      if (key === 'passportPhoto' && value) {
-        data.append(key, value);
-      } 
-      else if (Array.isArray(value)) {
-        value.forEach(file => file && data.append(key, file));
-      }
-      else if (value !== null && typeof value !== 'object') {
-        data.append(key, value);
-      }
+    
+    // Append all regular fields
+    const regularFields = ['fullName', 'dob', 'gender', 'email', 'phone', 'address', 
+                          'highestQualification', 'institution', 'yearOfPassing', 
+                          'preferredCountry', 'preferredCourse', 'intake'];
+    
+    regularFields.forEach(field => {
+      if (formData[field]) data.append(field, formData[field]);
     });
 
-    // console.log("Submitting data:", data);
-    toast.loading('Submitting your application...');
+    // Append files
+    if (formData.passportPhoto) data.append('passportPhoto', formData.passportPhoto);
+    if (formData.passportCopy) data.append('passportCopy', formData.passportCopy);
+    
+    // Append arrays of files
+    formData.academicTranscripts.forEach(file => 
+      file && data.append('academicTranscripts', file));
+    formData.certificates.forEach(file => 
+      file && data.append('certificates', file));
+    formData.supportingDocs.forEach(file => 
+      file && data.append('supportingDocs', file));
 
-    await guestRequestHandler.post('/api/apply', data)
-      .then((response) => {
-        toast.success('Application submitted successfully!');
-        setFormData({
-          fullName: "",
-          dob: "",
-          gender: "",
-          email: "",
-          phone: "",
-          address: "",
-          highestQualification: "",
-          institution: "",
-          yearOfPassing: "",
-          preferredCountry: "",
-          preferredCourse: "",
-          intake: ""
-        });
-      })
+    try {
+      const toastId = toast.loading('Submitting...');
+      const response = await guestRequestHandler.post('/api/apply', data, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      });
+      
+      toast.success('Submitted successfully!', { id: toastId });
+      // Reset form...
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Submission failed');
+      console.error(error);
+    }
   };
 
   const stepVariants = {
