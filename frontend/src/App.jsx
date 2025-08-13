@@ -49,6 +49,7 @@ import { Toaster } from "react-hot-toast";
 import { useAuthContext } from "./hooks/useAuthContext";
 import ProtectedRoute from "./comoponents/ProtectedRoute";
 import PublicRoute from "./comoponents/PublicRoute";
+import ThankYou from "./pages/user/ThankYou";
 library.add(fab, fas, far);
 
 // Layouts
@@ -149,6 +150,7 @@ const MainLayout = () => {
 
             <Route element={<PublicRoute />}>
               <Route path="/login" element={<Login />} />
+              <Route path="/thank-you" element={<ThankYou />} />
             </Route>
 
             <Route path="/apply" element={<ApplicantForm />} />

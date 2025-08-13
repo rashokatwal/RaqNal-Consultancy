@@ -6,6 +6,7 @@ import coverImage from '../../assets/coverImage.png';
 import PageWrapper from "../../comoponents/PageWrapper";
 import guestRequestHandler from "../../helpers/guestRequestHandler";
 import toast from "react-hot-toast";
+import { useNavigation } from "../../contexts/NavigationContext";
 
 const InputField = ({ icon, label, name, errors, touched, ...props }) => (
   <div>
@@ -98,6 +99,7 @@ const ApplicantForm = () => {
   });
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
+  const { navigate } = useNavigation();
 
   const FileUploadField = ({ name, label, multiple, required, accept, icon }) => {
     const fileInputRef = useRef(null);
@@ -334,6 +336,26 @@ const ApplicantForm = () => {
       });
       
       toast.success('Submitted successfully!', { id: toastId });
+      setFormData({
+        fullName: "",
+        dob: "",
+        gender: "",
+        email: "",
+        phone: "",
+        address: "",
+        highestQualification: "",
+        institution: "",
+        yearOfPassing: "",
+        preferredCountry: "",
+        preferredCourse: "",
+        intake: "",
+        passportPhoto: null,
+        passportCopy: null,
+        academicTranscripts: [],
+        certificates: [],
+        supportingDocs: []
+      })
+      navigate('/');
       // Reset form...
     } catch (error) {
       toast.error(error.response?.data?.message || 'Submission failed');
