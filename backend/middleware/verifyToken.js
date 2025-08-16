@@ -2,8 +2,8 @@ const jwt = require('jsonwebtoken');
 
 const verifyToken = (req, res, next) => {
   const authHeader = req.headers["authorization"];
-  console.log("Auth Header:", authHeader);
-  
+  // console.log("Auth Header:", authHeader);
+
   if (!authHeader) {
     return res.status(401).json({ message: "No token provided" });
   }

@@ -1,16 +1,13 @@
-// utils/authRequestHandler.js
 import axios from "axios";
-const API_URL = import.meta.env.API_BASE_URL;
-// console.log(API_URL);
+import BASE_URL from "./config";
 
 const authRequestHandler = axios.create({
-  baseURL: "http://localhost:5000/api", // Adjust the base URL as needed
+  baseURL:`${BASE_URL}api`,
 });
 
-// Attach token automatically
 authRequestHandler.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem("token"); // adjust if stored differently
+    const token = localStorage.getItem("token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
