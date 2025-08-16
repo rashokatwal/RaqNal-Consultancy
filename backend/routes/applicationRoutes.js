@@ -1,6 +1,7 @@
 const express = require('express');
 const upload = require("../middleware/upload.js");
-const Application = require("../models/application.js");;
+const Application = require("../models/application.js");
+const verifyToken = require("../middleware/verifyToken.js");
 // const Application = require("../models/application.js");
 
 const router = express.Router();
@@ -28,5 +29,34 @@ router.post('/apply', upload, async (req, res) => {
     res.status(400).json({ error: error.message });
   }
 });
+
+router.get('/applications/all', verifyToken, async (req, res) => {
+  try {
+    let { page = 1, limit = 10 } = req.query;
+
+    console.log(req);
+
+    page = parseInt(page);
+    limit = parseInt(limit);
+
+    const skip = (page - 1) * limit;
+
+    const applications = await Application.find({}, "_id fullName email preferredCountry status createdAt passportPhoto")
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
+
+    const total = await Application.countDocuments();
+
+    res.json({
+      applications,
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Server error", error });
+  }
+})
 
 module.exports = router;

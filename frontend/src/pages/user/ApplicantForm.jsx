@@ -329,7 +329,7 @@ const ApplicantForm = () => {
 
     try {
       const toastId = toast.loading('Submitting...');
-      const response = await guestRequestHandler.post('/api/apply', data, {
+      const response = await guestRequestHandler.post('/apply', data, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }

@@ -61,38 +61,38 @@ const AdminDashboard = () => {
                         <SummaryCards key={index} data={item} />
                     ))}
                 </div>
-                <div className="flex mt-5 gap-6 w-full">
+                <div className="flex w-full gap-6 mt-5">
                     <BarGraph title={"Applications this week"} width={525} height={270} data={barGraphData} />
                     <LineGraph title={"Applications over the year"} width={600} height={270} data={lineGraphData} />
                 </div>
-                <div className="-w-full shadow-sm p-5 mt-5 h-full rounded-md bg-white">
+                <div className="h-full p-5 mt-5 bg-white rounded-md shadow-sm -w-full">
                     <h2 className="text-md font-semibold mb-5 text-(--secondary-color)">Recent Applications</h2>
                     <div className="overflow-y-auto max-h-100">
-                        <table className="w-full table-auto text-sm">
+                        <table className="w-full text-sm table-auto">
                             <thead className="sticky top-0 bg-white">
-                                <tr className="border-b border-gray-200 text-xs">
-                                    <th className="text-left py-2 px-4">APPLICATION ID</th>
-                                    <th className="text-left py-2 px-4">APPLICANT</th>
-                                    <th className="text-left py-2 px-4">COLLEGE</th>
-                                    <th className="text-center py-2 px-4">STATUS</th>
-                                    <th className="text-left py-2 px-4">DATE</th>
+                                <tr className="text-xs border-b border-gray-200">
+                                    <th className="px-4 py-2 text-left">APPLICATION ID</th>
+                                    <th className="px-4 py-2 text-left">APPLICANT</th>
+                                    <th className="px-4 py-2 text-left">COLLEGE</th>
+                                    <th className="px-4 py-2 text-center">STATUS</th>
+                                    <th className="px-4 py-2 text-left">DATE</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {/* Sample data, replace with actual data */}
                                 {Array.from({ length: 10 }).map((_, index) => (
                                     <tr key={index} className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200">
-                                        <td className="py-2 px-4">APP-{index + 1}</td>
-                                        <td className="p-4 flex items-center gap-3">
+                                        <td className="px-4 py-2">APP-{index + 1}</td>
+                                        <td className="flex items-center gap-3 p-4">
                                             <img src="..\src\assets\default-applicant.jpg" width={35} height={35} className="rounded-md" />
                                             <div>
                                                 <p className="text-(--secondary-color) font-semibold">Applicant {index + 1}</p>
-                                                <p className="text-gray-500 text-xs">applicant{index + 1}@abc.xyz</p>
+                                                <p className="text-xs text-gray-500">applicant{index + 1}@abc.xyz</p>
                                             </div>
                                         </td>
-                                        <td className="py-2 px-4">College {index + 1}</td>
-                                        <td className="py-2 px-4"><p className="py-1 px-2 text-[10px] bg-green-600 text-white text-center uppercase w-fit mx-auto rounded-sm">Approved</p></td>
-                                        <td className="py-2 px-4">2023-10-0{index + 1}</td>
+                                        <td className="px-4 py-2">College {index + 1}</td>
+                                        <td className="px-4 py-2"><p className="py-1 px-2 text-[10px] bg-green-600 text-white text-center uppercase w-fit mx-auto rounded-sm">Approved</p></td>
+                                        <td className="px-4 py-2">2023-10-0{index + 1}</td>
                                     </tr>
                                 ))}
                             </tbody>

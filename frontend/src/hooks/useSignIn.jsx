@@ -15,12 +15,12 @@ export const useSignin = () => {
         const toastId = toast.loading('Signing in...');
 
         const response = async () => {
-            let response = await guestRequestHandler.post('/api/login',
+            let response = await guestRequestHandler.post('/login',
                 { email: email, password: password }
             )
             .then((response) => {
                 localStorage.setItem('user', JSON.stringify(response.data.user));
-                localStorage.setItem('token', JSON.stringify(response.data.token));
+                localStorage.setItem('token', response.data.token);
                 dispatch({type: 'LOGIN', payload: response.data});
                 toast.success('Login successful', {id: toastId});
                 response.data.user.role == 'admin' ? navigate('/admin/dashboard') : navigate('/agent/dashboard');

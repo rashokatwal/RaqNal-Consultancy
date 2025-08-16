@@ -36,7 +36,8 @@ const applicationSchema = new mongoose.Schema({
   passportCopy: { type: String },
   academicTranscripts: [{ type: String }],
   certificates: [{ type: String }],
-  supportingDocs: [{ type: String }]
+  supportingDocs: [{ type: String }],
+  status: { type: String, default: "pending" }
 }, {timestamps: true});
 
 // applicationSchema.pre('save', async function(next) {
