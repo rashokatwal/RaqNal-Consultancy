@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import PageWrapper from "../../comoponents/PageWrapper";
 import PaginationSection from "../../comoponents/common/PaginationSection";
 import authUserRequest from "../../helpers/authRequestHandler";
-import BASE_URL from "../../helpers/config";
+import BASE_URL from "../../utils/config";
 
 const AdminAllApplications = () => {
     const data = [...Array(50).keys()]; // Example: 50 items
@@ -60,16 +60,17 @@ const AdminAllApplications = () => {
     useEffect(() => {
         // const controller = new AbortController();
 
-        fetchApplications();
-        console.log(BASE_URL);
+        setTimeout(() => {
+             fetchApplications();
+        }, 5000)
         // return () => controller.abort();
     }, [currentPage]);
 
-    if (loading) return <p>Loading...</p>;
-    if (error) return <p>{error}</p>;
+    // if (loading) return <p>Loading...</p>;
+    // if (error) return <p>{error}</p>;
     return (
         <PageWrapper className={"h-full"}>
-            <div className="overflow-y-auto min-h-[90%] max-h-100 min-w-full bg-white shadow-sm p-5 pt-0 rounded-md">
+            <div className="relative overflow-y-auto min-h-[90%] max-h-100 min-w-full bg-white shadow-sm p-5 pt-0 rounded-md">
                 <table className="w-full h-full max-h-full text-sm table-auto"> 
                     <thead className="sticky top-0 bg-white">
                         <tr className="text-xs border-b border-gray-200">
@@ -82,6 +83,8 @@ const AdminAllApplications = () => {
                         </tr>
                     </thead>
                     <tbody>
+                        {loading ? <div className="absolute top-[50%] left-[50%] translate-[-50%]">Loading...</div> : null}
+                        {error ? <div className="absolute top-[50%] left-[50%] translate-[-50%]">{error}</div> : null}
                         {applications.map((application, index) => (
                             <tr key={index} className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200">
                                 <td className="px-4 py-2">{application._id}</td>

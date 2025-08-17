@@ -2,9 +2,11 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
 const userSchema = new mongoose.Schema({
-  name: String,
+  firstName: String,
+  lastName: String,
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
+  phone: { type: String, unique: true },
   role: { type: String, enum: ['admin', 'agent'], required: true }
 });
 
