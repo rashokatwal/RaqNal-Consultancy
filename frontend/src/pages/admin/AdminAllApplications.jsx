@@ -60,9 +60,9 @@ const AdminAllApplications = () => {
     useEffect(() => {
         // const controller = new AbortController();
 
-        setTimeout(() => {
-             fetchApplications();
-        }, 5000)
+        // setTimeout(() => {
+        fetchApplications();
+        // }, 5000)
         // return () => controller.abort();
     }, [currentPage]);
 

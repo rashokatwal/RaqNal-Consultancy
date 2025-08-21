@@ -11,9 +11,9 @@ export default function ThankYou() {
     const interval = setInterval(() => {
       setProgress(((5 - timeLeft + 1) / 5) * 100);
       timeLeft--;
-      if (timeLeft < 0) {
+      if (timeLeft < 1) {
         clearInterval(interval);
-        // navigate("/");
+        navigate("/");
       }
     }, 1000);
     return () => clearInterval(interval);
@@ -65,15 +65,15 @@ export default function ThankYou() {
         </p>
 
         {/* Progress bar */}
-        {/* <div className="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+        <div className="w-full h-1 overflow-hidden bg-gray-200 rounded-full">
           <div
-            className="bg-blue-600 h-2.5 transition-all duration-1000 ease-linear"
+            className="bg-(--primary-color) h-2.5 transition-all duration-1000 ease-linear"
             style={{ width: `${progress}%` }}
           ></div>
         </div>
         <p className="mt-2 text-sm text-gray-500">
           Redirecting to home in {Math.ceil(5 - (progress / 100) * 5)}s...
-        </p> */}
+        </p>
       </div>
     </div>
   );

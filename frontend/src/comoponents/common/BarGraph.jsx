@@ -2,7 +2,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, CartesianGrid } from 'rec
 
 const BarGraph  = ({data, width, height, title}) => {
   return (
-    <div className='shadow-sm p-5 pl-0 rounded-md bg-white'>
+    <div className='p-5 pl-0 bg-white rounded-md shadow-sm'>
       <h2 className="text-md font-semibold mb-5 ml-5 text-(--secondary-color)">{title}</h2>
       <BarChart width={width} height={height} data={data}>
         <XAxis dataKey="name" stroke="" fontSize={10} />

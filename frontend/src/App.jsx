@@ -150,9 +150,9 @@ const MainLayout = () => {
 
             <Route element={<PublicRoute />}>
               <Route path="/login" element={<Login />} />
-              <Route path="/thank-you" element={<ThankYou />} />
             </Route>
 
+            <Route path="/thank-you" element={<ThankYou />} />
             <Route path="/apply" element={<ApplicantForm />} />
 
             {/* Catch-all route */}

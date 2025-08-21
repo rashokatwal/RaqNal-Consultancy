@@ -355,7 +355,7 @@ const ApplicantForm = () => {
         certificates: [],
         supportingDocs: []
       })
-      navigate('/');
+      navigate('/thank-you');
       // Reset form...
     } catch (error) {
       toast.error(error.response?.data?.message || 'Submission failed');
