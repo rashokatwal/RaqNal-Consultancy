@@ -4,14 +4,6 @@ import { useState } from "react";
 import { useAuthContext } from "../../hooks/useAuthContext";
 
 const ProfilePage = () => {
-    const userPersonalInfo = {
-        firstName: "Varney S.",
-        lastName: "Butler",
-        role: "Admin",
-        email: "varney@abc.xyz",
-        phone: "+91 12345 67890",
-        joined: "July 20, 2025",
-    }
 
     const userSecurityInfo = {
         password: "123456789"
@@ -48,19 +40,10 @@ const ProfilePage = () => {
                         {user && Object.entries(user).map(([key, value]) => (
                             <div key={key} className="space-y-1">
                                 <p className="text-xs font-bold text-gray-400 uppercase">{key.replace(/([A-Z])/g, ' $1')}</p>
-                                <p className="font-medium text-gray-600 text-md">{value}</p>
+                                <p className="font-medium text-gray-600 text-md">{key == "role" ? value == "admin" ? "Admin" : "Agent" : value}</p>
                             </div>
                         ))}
                     </div>
-
-                    {/* <div className="flex mt-6 space-x-4">
-                        <button className="px-4 py-2 text-white bg-blue-600 rounded hover:bg-blue-700">
-                            Edit Profile
-                        </button>
-                        <button className="px-4 py-2 text-gray-700 bg-gray-100 rounded hover:bg-gray-200">
-                            Change Password
-                        </button>
-                    </div> */}
                 </div>
                 <div className="px-10 py-5 bg-white rounded-lg shadow">
                     <div className="flex items-center justify-between mb-4">

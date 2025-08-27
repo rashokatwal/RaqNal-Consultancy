@@ -31,9 +31,7 @@ router.post('/apply', upload, async (req, res) => {
 
 router.get('/applications/all', verifyToken, async (req, res) => {
   try {
-    let { page = 1, limit = 10 } = req.query;
-
-    // console.log(req);
+    let { page, limit } = req.query;
 
     page = parseInt(page);
     limit = parseInt(limit);

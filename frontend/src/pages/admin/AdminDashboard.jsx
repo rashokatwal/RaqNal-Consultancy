@@ -24,17 +24,20 @@ const AdminDashboard = () => {
       try {
         setLoading(true);
 
-        const res = await authRequestHandler.get("/applications/all?page=1&limit=10");
+        const appRes = await authRequestHandler.get("/applications/all?page=1&limit=0");
 
-        const { applications, total } = res.data;
+        const { applications, total } = appRes.data;
         setApplications(applications);
+
+        const agentRes = await authRequestHandler.get("/agents?page=1&limit=0");
+        const totalAgents = agentRes.data.total;
 
         // summary
         const approvedCount = applications.filter(app => app.status === "Approved").length;
         setSummaryData([
           { icon: "fa-solid fa-file-lines", count: total, label: "Total Applications" },
           { icon: "fa-solid fa-check", count: approvedCount, label: "Applications Approved" },
-          { icon: "fa-solid fa-users", count: 5, label: "Total Agents" },
+          { icon: "fa-solid fa-users", count: totalAgents, label: "Total Agents" },
           { icon: "fa-solid fa-graduation-cap", count: 12, label: "Total Colleges" },
         ]);
 

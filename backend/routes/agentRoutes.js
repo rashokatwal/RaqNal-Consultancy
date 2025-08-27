@@ -19,7 +19,7 @@ router.get('/agents', verifyToken, async (req, res) => {
         .skip(skip)
         .limit(limit);
 
-        const total = await User.countDocuments();
+        const total = agents.length;
 
         res.json({
         agents,
