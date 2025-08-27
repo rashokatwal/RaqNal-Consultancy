@@ -2,7 +2,6 @@ const express = require('express');
 const upload = require("../middleware/upload.js");
 const Application = require("../models/application.js");
 const verifyToken = require("../middleware/verifyToken.js");
-// const Application = require("../models/application.js");
 
 const router = express.Router();
 

@@ -1,7 +1,8 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PageWrapper from "../../comoponents/PageWrapper";
 import PaginationSection from "../../comoponents/common/PaginationSection";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import authRequestHandler from "../../helpers/authRequestHandler";
 
 const AdminAgents = () => {
     const data = [...Array(50).keys()]; // Example: 50 items
@@ -11,39 +12,74 @@ const AdminAgents = () => {
     const offset = currentPage * itemsPerPage;
     const currentItems = data.slice(offset, offset + itemsPerPage);
 
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [agents, setAgents] = useState([]);
+
     const handlePageChange = ({ selected }) => {
         setCurrentPage(selected);
     };
+
+    const formatDate = (isoDate) => {
+        const date = new Date(isoDate);
+        return date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+        });
+    };
+
+    const fetchAgents = async () => {
+        try {
+            setLoading(true);
+            const res = await authRequestHandler.get(
+                "/agents?page=1&limit=15"
+            );
+            setAgents(res.data.agents);
+        } catch (err) {
+            console.error("Error fetching applications", err);
+            setError("Failed to fetch applications");
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    useEffect(() => {
+        fetchAgents();
+    }, []);
+    
     return (
         <PageWrapper className={"h-full"}>
             <div className="overflow-y-auto min-h-[90%] max-h-100 min-w-full bg-white shadow-sm p-5 pt-0 rounded-md">
-                <table className="w-full table-auto text-sm h-full max-h-full">
+                <table className="w-full h-full max-h-full text-sm table-auto">
                     <thead className="sticky top-0 bg-white">
-                        <tr className="border-b border-gray-200 text-xs">
-                            <th className="text-left py-5 px-4">AGENT ID</th>
-                            <th className="text-left py-5 px-4">AGENT</th>
-                            <th className="text-left py-5 px-4">POSITION</th>
-                            {/* <th className="text-center py-2 px-4">STATUS</th> */}
-                            <th className="text-left py-5 px-4">EMPLOYED</th>
-                            <th className="text-left py-2 px-4"></th>
+                        <tr className="text-xs border-b border-gray-200">
+                            <th className="px-4 py-5 text-left">AGENT ID</th>
+                            <th className="px-4 py-5 text-left">AGENT</th>
+                            <th className="px-4 py-5 text-left">POSITION</th>
+                            {/* <th className="px-4 py-2 text-center">STATUS</th> */}
+                            <th className="px-4 py-5 text-left">EMPLOYED</th>
+                            <th className="px-4 py-2 text-left"></th>
                         </tr>
                     </thead>
                     <tbody>
+                        {loading ? <div className="absolute top-[50%] left-[50%] translate-[-50%]">Loading...</div> : null}
+                        {error ? <div className="absolute top-[50%] left-[50%] translate-[-50%]">{error}</div> : null}
                         {/* Sample data, replace with actual data */}
-                        {Array.from({ length: 10 }).map((_, index) => (
+                        {agents.map((agent, index) => (
                             <tr key={index} className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200">
-                                <td className="py-2 px-4">AG-{index + 1}</td>
-                                <td className="p-4 flex items-center gap-3">
+                                <td className="px-4 py-2">{agent._id}</td>
+                                <td className="flex items-center gap-3 p-4">
                                     <img src="..\src\assets\default-applicant.jpg" width={35} height={35} className="rounded-md" />
                                     <div>
-                                        <p className="text-(--secondary-color) font-semibold">Agent {index + 1}</p>
-                                        <p className="text-gray-500 text-xs">agent{index + 1}@abc.xyz</p>
+                                        <p className="text-(--secondary-color) font-semibold">{`${agent.firstName} ${agent.lastName}`}</p>
+                                        <p className="text-xs text-gray-500">{agent.email}</p>
                                     </div>
                                 </td>
-                                <td className="py-2 px-4">Manager</td>
-                                {/* <td className="py-2 px-4"><p className="py-1 px-2 text-[10px] bg-green-600 text-white text-center uppercase w-fit mx-auto rounded-sm">Approved</p></td> */}
-                                <td className="py-2 px-4">2023-10-0{index + 1}</td>
-                                <td className="py-2 px-4"> Edit</td>
+                                <td className="px-4 py-2">{agent.position}</td>
+                                {/* <td className="px-4 py-2"><p className="py-1 px-2 text-[10px] bg-green-600 text-white text-center uppercase w-fit mx-auto rounded-sm">Approved</p></td> */}
+                                <td className="px-4 py-2">{formatDate(agent.createdAt)}</td>
+                                <td className="px-4 py-2"> Edit</td>
                             </tr>
                         ))}
                     </tbody>
@@ -51,7 +87,7 @@ const AdminAgents = () => {
                 <button className="px-5 py-3 bg-(--primary-color) text-white fixed bottom-25 right-20 rounded-md shadow-lg cursor-pointer flex gap-3 items-center justify-center text-sm"><FontAwesomeIcon icon={"fa-solid fa-plus"} /> Add Agent</button>
             </div>
             <PaginationSection
-                pageCount={Math.ceil(data.length / itemsPerPage)}
+                pageCount={Math.ceil(agents.length / itemsPerPage)}
                 onPageChange={handlePageChange}
                 forcePage={currentPage}
             />

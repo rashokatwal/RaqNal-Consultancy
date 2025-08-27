@@ -36,12 +36,6 @@ const AdminAllApplications = () => {
         });
     };
 
-    // Example usage:
-    const createdAt = "2025-08-17T15:43:12.345Z";
-    console.log(formatDate(createdAt)); 
-    // 👉 "Aug 17, 2025"
-
-
     const fetchApplications = async () => {
         try {
             setLoading(true);

@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useNavigation } from "../../contexts/NavigationContext";
 
 export default function ThankYou() {
-  const navigate = useNavigation();
+  const { navigate } = useNavigation();
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {

@@ -45,7 +45,7 @@ router.post('/login', async (req, res) => {
 
 router.post('/register', async (req, res) => {
   try {
-    const { email, password, name, role } = req.body;
+    const { email, password, firstName, role, lastName, position, phone } = req.body;
 
     // Check if user already exists
     const existingUser = await User.findOne({ email });
@@ -55,8 +55,11 @@ router.post('/register', async (req, res) => {
     const newUser = new User({
       email,
       password,
-      name,
-      role // should be either 'admin' or 'agent'
+      role,
+      firstName,
+      lastName,
+      position,
+      phone
     });
 
     await newUser.save();
@@ -68,5 +71,7 @@ router.post('/register', async (req, res) => {
     res.status(500).json({ message: 'Server error' });
   }
 });
+
+router
 
 module.exports = router;

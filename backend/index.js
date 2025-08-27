@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const authRoutes = require('./routes/auth');
 const applicationRoutes = require('./routes/applicationRoutes');
+const agentRoutes = require('./routes/agentRoutes');
 const cors = require('cors')
 const path = require('path');
 
@@ -16,6 +17,8 @@ app.use(express.json());
 app.use('/api', authRoutes);
 
 app.use('/api', applicationRoutes);
+
+app.use('/api', agentRoutes);
 
 app.use("/uploads/applicantDocs", express.static(path.join(process.cwd(), "/uploads/applicantDocs")));
 

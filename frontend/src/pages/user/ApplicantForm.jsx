@@ -334,6 +334,7 @@ const ApplicantForm = () => {
           'Content-Type': 'multipart/form-data'
         }
       });
+      console.log(response.data);
       
       toast.success('Submitted successfully!', { id: toastId });
       setFormData({

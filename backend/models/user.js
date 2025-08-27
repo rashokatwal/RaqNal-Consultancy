@@ -7,8 +7,9 @@ const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
   phone: { type: String, unique: true },
-  role: { type: String, enum: ['admin', 'agent'], required: true }
-});
+  role: { type: String, enum: ['admin', 'agent'], required: true },
+  position: { type: String }
+}, {timestamps: true});
 
 // Hash password before saving
 userSchema.pre('save', async function(next) {

@@ -24,34 +24,58 @@ const AdminDashboard = () => {
       try {
         setLoading(true);
 
-        // fetch applications list (latest 10 for table)
         const res = await authRequestHandler.get("/applications/all?page=1&limit=10");
 
         const { applications, total } = res.data;
         setApplications(applications);
 
-        // update summary data
+        // summary
         const approvedCount = applications.filter(app => app.status === "Approved").length;
         setSummaryData([
           { icon: "fa-solid fa-file-lines", count: total, label: "Total Applications" },
           { icon: "fa-solid fa-check", count: approvedCount, label: "Applications Approved" },
-          { icon: "fa-solid fa-users", count: 5, label: "Total Agents" }, // replace with real API later
-          { icon: "fa-solid fa-graduation-cap", count: 12, label: "Total Colleges" }, // replace with real API later
+          { icon: "fa-solid fa-users", count: 5, label: "Total Agents" },
+          { icon: "fa-solid fa-graduation-cap", count: 12, label: "Total Colleges" },
         ]);
 
-        // build line graph (applications per month)
+        // Get current year + week info
+        const now = new Date();
+        const currentYear = now.getFullYear();
+
+        const getWeekNumber = (date) => {
+          const firstJan = new Date(date.getFullYear(), 0, 1);
+          const pastDays = (date - firstJan) / 86400000;
+          return Math.ceil((pastDays + firstJan.getDay() + 1) / 7);
+        };
+        const currentWeek = getWeekNumber(now);
+
+        // filter for this year
+        const appsThisYear = applications.filter(app => {
+          return new Date(app.createdAt).getFullYear() === currentYear;
+        });
+
+        // filter for this week only
+        const appsThisWeek = applications.filter(app => {
+          const appDate = new Date(app.createdAt);
+          return (
+            appDate.getFullYear() === currentYear &&
+            getWeekNumber(appDate) === currentWeek
+          );
+        });
+
+        // line graph (monthly, this year only)
         const monthly = {};
-        applications.forEach(app => {
+        appsThisYear.forEach(app => {
           const month = new Date(app.createdAt).toLocaleString("default", { month: "short" });
           monthly[month] = (monthly[month] || 0) + 1;
         });
         const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
         setLineGraphData(months.map(m => ({ name: m, applicationsReceived: monthly[m] || 0 })));
 
-        // build bar graph (applications per weekday)
+        // bar graph (weekly, this week only)
         const weekdays = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
         const weekly = {};
-        applications.forEach(app => {
+        appsThisWeek.forEach(app => {
           const day = weekdays[new Date(app.createdAt).getDay()];
           weekly[day] = (weekly[day] || 0) + 1;
         });
@@ -66,6 +90,7 @@ const AdminDashboard = () => {
 
     fetchData();
   }, []);
+
 
   return (
     <PageWrapper className="w-full">
@@ -125,7 +150,7 @@ const AdminDashboard = () => {
                       <td className="px-4 py-2">{app.preferredCountry}</td>
                       <td className="px-4 py-2">
                         <p className={`py-1 px-2 text-[10px] text-white text-center uppercase w-fit mx-auto rounded-sm
-                          ${app.status === "Approved" ? "bg-green-600" : app.status === "Pending" ? "bg-yellow-500" : "bg-red-600"}`}>
+                          ${app.status === "approved" ? "bg-[#53AC57]" : app.status === "pending" ? "bg-[#57606E]" : "bg-red-400"}`}>
                           {app.status}
                         </p>
                       </td>
