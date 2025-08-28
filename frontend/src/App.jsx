@@ -50,6 +50,7 @@ import { useAuthContext } from "./hooks/useAuthContext";
 import ProtectedRoute from "./comoponents/ProtectedRoute";
 import PublicRoute from "./comoponents/PublicRoute";
 import ThankYou from "./pages/user/ThankYou";
+import ApplicationReview from "./pages/common/ApplicationReview";
 library.add(fab, fas, far);
 
 // Layouts
@@ -132,8 +133,8 @@ const MainLayout = () => {
                 <Route path="applications/all" element={<AdminAllApplications />} />
                 <Route path="applications/assigned" element={<AdminAssignedApplications />} />
                 <Route path="agents" element={<AdminAgents />} />
-                {/* <Route path="contact" element={<AdminDashboard />} /> */}
                 <Route path="profile" element={<ProfilePage />} />
+                <Route path="application/:id" element={<ApplicationReview />} />
                 <Route path="*" element={<Navigate to="/admin/dashboard" />} />
               </Route>
             </Route>
@@ -145,6 +146,7 @@ const MainLayout = () => {
                 <Route path="applications" element={<AgentApplications />} />
                 <Route path="tasks" element={<AgentTasks />} />
                 <Route path="profile" element={<ProfilePage />} />
+                <Route path="*" element={<Navigate to="/agent/dashboard" />} />
               </Route>
             </Route>
 

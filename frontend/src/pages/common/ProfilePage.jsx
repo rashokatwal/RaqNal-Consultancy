@@ -60,15 +60,6 @@ const ProfilePage = () => {
                             </div>
                         {/* ))} */}
                     </div>
-
-                    {/* <div className="flex mt-6 space-x-4">
-                        <button className="px-4 py-2 text-white bg-blue-600 rounded hover:bg-blue-700">
-                            Edit Profile
-                        </button>
-                        <button className="px-4 py-2 text-gray-700 bg-gray-100 rounded hover:bg-gray-200">
-                            Change Password
-                        </button>
-                    </div> */}
                 </div>
             </div>
         </PageWrapper>

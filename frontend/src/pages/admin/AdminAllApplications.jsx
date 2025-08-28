@@ -2,20 +2,21 @@ import { useEffect, useState } from "react";
 // import PaginatedItems from "../../comoponents/common/PaginationSection";
 import PageWrapper from "../../comoponents/PageWrapper";
 import PaginationSection from "../../comoponents/common/PaginationSection";
-import authUserRequest from "../../helpers/authRequestHandler";
 import BASE_URL from "../../utils/config";
+import { useNavigation } from "../../contexts/NavigationContext";
+import authRequestHandler from "../../helpers/authRequestHandler";
 
 const AdminAllApplications = () => {
-    const data = [...Array(50).keys()]; // Example: 50 items
+    const { navigate } = useNavigation();
     const itemsPerPage = 15;
     const [currentPage, setCurrentPage] = useState(0);
 
     const offset = currentPage * itemsPerPage;
-    const currentItems = data.slice(offset, offset + itemsPerPage);
     
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [applications, setApplications] = useState([]);
+    const currentItems = applications.slice(offset, offset + itemsPerPage);
 
     const statusColor = {
         "pending": "bg-[#57606E]",
@@ -39,7 +40,7 @@ const AdminAllApplications = () => {
     const fetchApplications = async () => {
         try {
             setLoading(true);
-            const res = await authUserRequest.get(
+            const res = await authRequestHandler.get(
                 "/applications/all?page=1&limit=15"
         );
             setApplications(res.data.applications);
@@ -77,10 +78,10 @@ const AdminAllApplications = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {loading ? <div className="absolute top-[50%] left-[50%] translate-[-50%]">Loading...</div> : null}
-                        {error ? <div className="absolute top-[50%] left-[50%] translate-[-50%]">{error}</div> : null}
-                        {applications.map((application, index) => (
-                            <tr key={index} className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200">
+                        {loading ? <tr><td className="absolute top-[50%] left-[50%] translate-[-50%]">Loading...</td></tr> : null}
+                        {error ? <tr><td className="absolute top-[50%] left-[50%] translate-[-50%]">{error}</td></tr> : null}
+                        {currentItems.map((application, index) => (
+                            <tr key={index} className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200" onClick={() => navigate(`/admin/application/${application._id}`)}>
                                 <td className="px-4 py-2">{application._id}</td>
                                 <td className="flex items-center gap-3 p-4">
                                     <img src={`${BASE_URL + application.passportPhoto}`} width={35} height={35} className="rounded-md" />
@@ -101,7 +102,7 @@ const AdminAllApplications = () => {
             <PaginationSection
                 pageCount={Math.ceil(applications.length / itemsPerPage)}
                 onPageChange={handlePageChange}
-                forcePage={currentPage}
+                forcePage={currentPage - 1}
             />
         </PageWrapper>
     )
