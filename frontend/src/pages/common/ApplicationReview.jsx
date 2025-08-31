@@ -146,21 +146,34 @@ const ApplicationReview = () => {
                     {/* Iframe Modal */}
                     {selectedFile && (
                         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-                            <div className="relative w-11/12 bg-white rounded-lg shadow-xl h-5/6">
-                                <button
-                                    onClick={() => setSelectedFile(null)}
-                                    className="absolute px-3 py-1 text-white bg-red-500 rounded-md cursor-pointer top-3 right-3"
-                                >
-                                    <FontAwesomeIcon icon="fa-solid fa-xmark" />
-                                </button>
+                            <div className="relative w-11/12 max-w-4xl bg-white rounded-lg shadow-xl h-5/6">
+                            {/* Close button */}
+                            <button
+                                onClick={() => setSelectedFile(null)}
+                                className="absolute px-3 py-1 text-white bg-red-500 rounded-md cursor-pointer top-3 right-5"
+                            >
+                                <FontAwesomeIcon icon="fa-solid fa-xmark" />
+                            </button>
+
+                            {selectedFile.match(/\.(jpeg|jpg|png|png|gif)$/i) ? (
+                                <div className="w-full h-full p-5 overflow-auto">
+                                    <img
+                                        src={selectedFile}
+                                        alt="Preview"
+                                        className="object-contain w-full h-auto overflow-scroll rounded-md"
+                                    />
+                                </div>
+                            ) : (
                                 <iframe
-                                    src={selectedFile}
-                                    className="w-full h-full mx-auto rounded-md"
-                                    title="Document Preview"
+                                src={selectedFile}
+                                className="w-full h-full mx-auto rounded-md"
+                                title="Document Preview"
                                 />
+                            )}
                             </div>
                         </div>
-                    )}
+                        )}
+
                 </div>
             )}
         </PageWrapper>
