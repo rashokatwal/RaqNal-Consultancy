@@ -44,6 +44,7 @@ const AdminAllApplications = () => {
                 "/applications/all?page=1&limit=15"
         );
             setApplications(res.data.applications);
+            console.log(res.data.applications)
         } catch (err) {
             console.error("Error fetching applications", err);
             setError("Failed to fetch applications");
@@ -84,7 +85,7 @@ const AdminAllApplications = () => {
                             <tr key={index} className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200" onClick={() => navigate(`/admin/application/${application._id}`)}>
                                 <td className="px-4 py-2">{application._id}</td>
                                 <td className="flex items-center gap-3 p-4">
-                                    <img src={`${BASE_URL + application.passportPhoto}`} width={35} height={35} className="rounded-md" />
+                                    <img src={`${BASE_URL + application.files.passportPhoto}`} width={35} height={35} className="rounded-md" />
                                     <div>
                                         <p className="text-(--secondary-color) font-semibold">{application.fullName}</p>
                                         <p className="text-xs text-gray-500">{application.email}</p>

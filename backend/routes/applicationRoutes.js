@@ -10,18 +10,22 @@ router.post('/apply', upload, async (req, res) => {
   try {
     const files = req.files;
     const body = req.body;
+    console.log(body);
     
     const application = await Application.findByIdAndUpdate(
       req.applicantId,
       {
-        passportPhoto: files?.passportPhoto?.[0]?.path,
-        passportCopy: files?.passportCopy?.[0]?.path,
-        academicTranscripts: files?.academicTranscripts?.map(f => f.path),
-        certificates: files?.certificates?.map(f => f.path),
-        supportingDocs: files?.supportingDocs?.map(f => f.path)
+        $set: {
+          "files.passportPhoto": files?.passportPhoto?.[0]?.path,
+          "files.passportCopy": files?.passportCopy?.[0]?.path,
+          "files.academicTranscripts": files?.academicTranscripts?.map(f => f.path),
+          "files.certificates": files?.certificates?.map(f => f.path),
+          "files.supportingDocs": files?.supportingDocs?.map(f => f.path)
+        }
       },
       { new: true }
     );
+
     
     res.status(200).json(application);
   } catch (error) {
@@ -38,7 +42,7 @@ router.get('/applications/all', verifyToken, async (req, res) => {
 
     const skip = (page - 1) * limit;
 
-    const applications = await Application.find({}, "_id fullName email preferredCountry status createdAt passportPhoto")
+    const applications = await Application.find({}, "_id fullName email preferredCountry status createdAt files.passportPhoto")
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);
@@ -64,7 +68,7 @@ router.get('/application/:id', verifyToken, async (req, res) => {
     );
 
     if (!application) return res.status(404).json({ error: "Application not found" });
-
+    
     res.json(application);
   } catch (err) {
     res.status(500).json({ error: "Server error" });

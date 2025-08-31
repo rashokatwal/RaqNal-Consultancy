@@ -24,7 +24,7 @@ const applicationSchema = new mongoose.Schema({
   dob: { type: Date, required: true },
   gender: { type: String, required: true },
   email: { type: String, required: true, unique: true },
-  phone: { type: String, required: true },
+  phone: { type: String, required: true, unique: true },
   address: { type: String, required: true },
   highestQualification: { type: String, required: true },
   institution: { type: String, required: true },
@@ -32,11 +32,13 @@ const applicationSchema = new mongoose.Schema({
   preferredCountry: { type: String, required: true },
   preferredCourse: { type: String, required: true },
   intake: { type: String, required: true },
-  passportPhoto: { type: String },
-  passportCopy: { type: String },
-  academicTranscripts: [{ type: String }],
-  certificates: [{ type: String }],
-  supportingDocs: [{ type: String }],
+  files: {
+    passportPhoto: { type: String, default: null },
+    passportCopy: { type: String, default: null },
+    academicTranscripts: [{ type: String }],
+    certificates: [{ type: String }],
+    supportingDocs: [{ type: String }],
+  },
   status: { type: String, default: "pending" }
 }, {timestamps: true});
 
