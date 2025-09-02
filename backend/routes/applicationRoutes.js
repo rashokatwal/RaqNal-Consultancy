@@ -75,4 +75,21 @@ router.get('/application/:id', verifyToken, async (req, res) => {
   }
 })
 
+
+router.put("/:id/assign", async (req, res) => {
+  try {
+    const { agentId } = req.body;
+    const updatedApp = await Application.findByIdAndUpdate(
+      req.params.id,
+      { assignedTo: agentId },
+      { new: true }
+    ).populate("assignedTo", "name email");
+
+    res.json(updatedApp);
+  } catch (err) {
+    res.status(500).json({ error: "Failed to assign agent" });
+  }
+});
+
+
 module.exports = router;

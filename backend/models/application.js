@@ -39,7 +39,12 @@ const applicationSchema = new mongoose.Schema({
     certificates: [{ type: String }],
     supportingDocs: [{ type: String }],
   },
-  status: { type: String, default: "pending" }
+  status: { type: String, default: "pending" },
+  assignedTo: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "users",
+    default: null
+  }
 }, {timestamps: true});
 
 // applicationSchema.pre('save', async function(next) {
