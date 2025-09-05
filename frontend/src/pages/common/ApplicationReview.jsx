@@ -110,7 +110,7 @@ const ApplicationReview = () => {
                                                     value.map((file, index) => (
                                                         <button
                                                             key={index}
-                                                            className="w-full p-2 text-sm text-left border rounded-md hover:bg-gray-100"
+                                                            className="w-full p-2 text-sm text-left border rounded-md cursor-pointer hover:bg-gray-100"
                                                             onClick={() =>
                                                                 setSelectedFile(BASE_URL + file)
                                                             }
@@ -125,7 +125,7 @@ const ApplicationReview = () => {
                                                 )
                                             ) : value ? (
                                                 <button
-                                                    className="w-full p-2 text-sm text-left border rounded-md hover:bg-gray-100"
+                                                    className="w-full p-2 text-sm text-left border rounded-md cursor-pointer hover:bg-gray-100"
                                                     onClick={() =>
                                                         setSelectedFile(BASE_URL + value)
                                                     }

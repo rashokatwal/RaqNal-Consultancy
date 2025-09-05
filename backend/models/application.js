@@ -42,7 +42,7 @@ const applicationSchema = new mongoose.Schema({
   status: { type: String, default: "pending" },
   assignedTo: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "users",
+    ref: "User",
     default: null
   }
 }, {timestamps: true});

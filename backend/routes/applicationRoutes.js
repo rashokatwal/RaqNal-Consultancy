@@ -42,7 +42,7 @@ router.get('/applications/all', verifyToken, async (req, res) => {
 
     const skip = (page - 1) * limit;
 
-    const applications = await Application.find({}, "_id fullName email preferredCountry status createdAt files.passportPhoto")
+    const applications = await Application.find({}, "_id fullName email preferredCountry status createdAt assignedTo files.passportPhoto")
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);
@@ -76,7 +76,8 @@ router.get('/application/:id', verifyToken, async (req, res) => {
 })
 
 
-router.put("/:id/assign", async (req, res) => {
+router.put("/application/:id/assign", async (req, res) => {
+  console.log(req.params.id, req.body);
   try {
     const { agentId } = req.body;
     const updatedApp = await Application.findByIdAndUpdate(
@@ -87,6 +88,7 @@ router.put("/:id/assign", async (req, res) => {
 
     res.json(updatedApp);
   } catch (err) {
+    console.log(err);
     res.status(500).json({ error: "Failed to assign agent" });
   }
 });

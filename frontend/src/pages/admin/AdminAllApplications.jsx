@@ -48,6 +48,7 @@ const AdminAllApplications = () => {
                 "/applications/all?page=1&limit=15"
             );
             setApplications(res.data.applications);
+            console.log(res.data.applications[0]);
         } catch (err) {
             console.error("Error fetching applications", err);
             setError("Failed to fetch applications");
@@ -69,7 +70,7 @@ const AdminAllApplications = () => {
         if (!selectedApplication || !selectedAgent) return;
         try {
             setAssigning(true);
-            await authRequestHandler.post(`/applications/${selectedApplication}/assign`, {
+            await authRequestHandler.put(`/application/${selectedApplication}/assign`, {
                 agentId: selectedAgent,
             });
             setSelectedApplication(null);
@@ -130,15 +131,15 @@ const AdminAllApplications = () => {
                                 </td>
                                 <td className="px-4 py-2">{formatDate(application.createdAt)}</td>
                                 <td className="px-4 py-2">
-                                    <button 
-                                        className="text-blue-600 hover:underline"
+                                    {application.assignedTo == null ? <button 
+                                        className="text-blue-600 cursor-pointer hover:underline"
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             setSelectedApplication(application._id);
                                         }}
                                     >
                                         Assign
-                                    </button>
+                                    </button> : <span className="text-gray-500">Assigned</span>}
                                 </td>
                             </tr>
                         ))}
