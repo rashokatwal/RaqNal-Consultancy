@@ -5,6 +5,8 @@ import LineGraph from "../../comoponents/common/LineGraph";
 import BarGraph from "../../comoponents/common/BarGraph";
 // import guestRequestHandler from "../../utils/guestRequestHandler"; // axios instance
 import authRequestHandler from "../../helpers/authRequestHandler";
+import BASE_URL from "../../utils/config";
+import { useNavigation } from "../../contexts/NavigationContext";
 
 const AdminDashboard = () => {
   const [applications, setApplications] = useState([]);
@@ -18,6 +20,7 @@ const AdminDashboard = () => {
 
   const [lineGraphData, setLineGraphData] = useState([]);
   const [barGraphData, setBarGraphData] = useState([]);
+  const { navigate } = useNavigation();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -28,6 +31,7 @@ const AdminDashboard = () => {
 
         const { applications, total } = appRes.data;
         setApplications(applications);
+        console.log("Fetched applications:", applications);
 
         const agentRes = await authRequestHandler.get("/agents?page=1&limit=0");
         const totalAgents = agentRes.data.total;
@@ -135,11 +139,12 @@ const AdminDashboard = () => {
                     <tr
                       key={index}
                       className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200"
+                      onClick={() => navigate(`/admin/application/${app._id}`)}
                     >
                       <td className="px-4 py-2">{app._id}</td>
                       <td className="flex items-center gap-3 p-4">
                         <img
-                          src={app.passportPhoto ? `http://localhost:5000/${app.passportPhoto}` : "../src/assets/default-applicant.jpg"}
+                          src={app.files.passportPhoto ? `${BASE_URL + app.files.passportPhoto}` : "../src/assets/default-applicant.jpg"}
                           width={35}
                           height={35}
                           className="rounded-md"

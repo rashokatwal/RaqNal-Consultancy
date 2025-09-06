@@ -4,6 +4,8 @@ import PaginationSection from "../../comoponents/common/PaginationSection";
 import BASE_URL from "../../utils/config";
 import { useNavigation } from "../../contexts/NavigationContext";
 import authRequestHandler from "../../helpers/authRequestHandler";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import toast from 'react-hot-toast';
 
 const AdminAllApplications = () => {
     const { navigate } = useNavigation();
@@ -76,8 +78,10 @@ const AdminAllApplications = () => {
             setSelectedApplication(null);
             setSelectedAgent("");
             fetchApplications(); // refresh list
+            toast.success("Application assigned successfully");
         } catch (err) {
             console.error("Error assigning application", err);
+            toast.error("Failed to assign application");
         } finally {
             setAssigning(false);
         }
@@ -99,7 +103,7 @@ const AdminAllApplications = () => {
                             <th className="px-4 py-5 text-left">COLLEGE</th>
                             <th className="px-4 py-5 text-center">STATUS</th>
                             <th className="px-4 py-5 text-left">DATE</th>
-                            <th className="px-4 py-5 text-left"></th>
+                            <th className="px-4 py-5 text-left">ASSIGNED TO</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -111,7 +115,7 @@ const AdminAllApplications = () => {
                         )}
                         {currentItems.map((application, index) => (
                             <tr 
-                                key={index} 
+                                key={index}
                                 className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200"
                                 onClick={() => navigate(`/admin/application/${application._id}`)}
                             >
@@ -139,7 +143,12 @@ const AdminAllApplications = () => {
                                         }}
                                     >
                                         Assign
-                                    </button> : <span className="text-gray-500">Assigned</span>}
+                                    </button> 
+                                    : 
+                                    <div>
+                                        <p className="text-(--secondary-color) font-semibold">{application.assignedTo.firstName + " " + application.assignedTo.lastName}</p>
+                                        <p className="text-xs text-gray-500">{application.assignedTo.email}</p>
+                                    </div>}
                                 </td>
                             </tr>
                         ))}
@@ -150,11 +159,18 @@ const AdminAllApplications = () => {
             {/* Assignment Dropdown/Modal */}
             {selectedApplication && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-                    <div className="bg-white p-6 rounded-lg shadow-md w-[300px]">
-                        <h3 className="mb-3 text-lg font-semibold">Assign to Agent</h3>
-                        
+                    <div className="bg-white p-8 rounded-lg shadow-md w-[430px]">
+                        <div className="flex flex-col items-center justify-center mb-5">
+                            <div className="w-15 h-15 flex items-center justify-center rounded-full bg-(--accent-color) mb-3">
+                                <FontAwesomeIcon icon="user-tie" className="text-(--primary-color) text-4xl" />
+                            </div>
+                            {/* <div className="flex flex-col justify-center"> */}
+                                <h3 className="text-xl font-semibold text-(--secondary-color) mb-2">Assign to Agent</h3>
+                                <p className="m-0 mb-3 text-sm">Assign this application to an agent as a task</p>
+                            {/* </div> */}
+                        </div>
                         <select 
-                            className="w-full p-2 mb-4 border rounded"
+                            className="w-full p-3 mb-4 border rounded"
                             value={selectedAgent}
                             onChange={(e) => setSelectedAgent(e.target.value)}
                             disabled={assigning}
@@ -169,7 +185,7 @@ const AdminAllApplications = () => {
                         
                         <div className="flex gap-2">
                             <button 
-                                className="flex-1 py-2 bg-gray-300 rounded hover:bg-gray-400"
+                                className="flex-1 py-2 text-(--primary-color) border-2 rounded cursor-pointer hover:bg-(--secondary-color) hover:text-white duration-200"
                                 onClick={() => {
                                     setSelectedApplication(null);
                                     setSelectedAgent("");
@@ -180,12 +196,12 @@ const AdminAllApplications = () => {
                             </button>
                             <button 
                                 className={`flex-1 py-2 rounded text-white ${
-                                    selectedAgent ? "bg-blue-600 hover:bg-blue-700" : "bg-gray-400 cursor-not-allowed"
+                                    selectedAgent ? "bg-(--primary-color) cursor-pointer hover:opacity-80 duration-200" : "bg-gray-400 cursor-not-allowed"
                                 }`}
                                 onClick={assignApplication}
                                 disabled={!selectedAgent || assigning}
                             >
-                                {assigning ? "Assigning..." : "Confirm"}
+                                {assigning ? "Assigning..." : "Assign"}
                             </button>
                         </div>
                     </div>

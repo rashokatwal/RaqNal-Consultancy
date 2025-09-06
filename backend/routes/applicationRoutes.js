@@ -2,6 +2,7 @@ const express = require('express');
 const upload = require("../middleware/upload.js");
 const Application = require("../models/application.js");
 const verifyToken = require("../middleware/verifyToken.js");
+const User = require('../models/user.js');
 
 const router = express.Router();
 
@@ -10,7 +11,6 @@ router.post('/apply', upload, async (req, res) => {
   try {
     const files = req.files;
     const body = req.body;
-    console.log(body);
     
     const application = await Application.findByIdAndUpdate(
       req.applicantId,
@@ -45,7 +45,9 @@ router.get('/applications/all', verifyToken, async (req, res) => {
     const applications = await Application.find({}, "_id fullName email preferredCountry status createdAt assignedTo files.passportPhoto")
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(limit);
+      .limit(limit)
+      .populate("assignedTo", "firstName lastName email")
+      ;
 
     const total = await Application.countDocuments();
 
@@ -77,18 +79,16 @@ router.get('/application/:id', verifyToken, async (req, res) => {
 
 
 router.put("/application/:id/assign", async (req, res) => {
-  console.log(req.params.id, req.body);
   try {
     const { agentId } = req.body;
     const updatedApp = await Application.findByIdAndUpdate(
       req.params.id,
       { assignedTo: agentId },
       { new: true }
-    ).populate("assignedTo", "name email");
+    ).populate("assignedTo", "firstName lastName email");
 
     res.json(updatedApp);
   } catch (err) {
-    console.log(err);
     res.status(500).json({ error: "Failed to assign agent" });
   }
 });
