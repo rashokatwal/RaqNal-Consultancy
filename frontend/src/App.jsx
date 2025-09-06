@@ -89,8 +89,6 @@ const AgentLayout = () => (
 const MainLayout = () => {
   const location = useLocation();
   const user = useAuthContext().user;
-  // const user = userDetails.user;
-  console.log("User", user);
 
   return (
     <AnimationProvider>

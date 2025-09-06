@@ -159,7 +159,7 @@ const AdminAllApplications = () => {
             {/* Assignment Dropdown/Modal */}
             {selectedApplication && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-                    <div className="bg-white p-8 rounded-lg shadow-md w-[430px]">
+                    <div className="bg-white p-5 rounded-lg shadow-md w-[430px]">
                         <div className="flex flex-col items-center justify-center mb-5">
                             <div className="w-15 h-15 flex items-center justify-center rounded-full bg-(--accent-color) mb-3">
                                 <FontAwesomeIcon icon="user-tie" className="text-(--primary-color) text-4xl" />
