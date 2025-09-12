@@ -289,10 +289,9 @@ const ApplicantForm = () => {
       }
       setTouched(newTouched);
     }
-    console.log("Current Step:", step)
   };
   
-  const prevStep = () => {setStep(step - 1); console.log("Current Step:", step);};
+  const prevStep = () => {setStep(step - 1)};
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -329,13 +328,11 @@ const ApplicantForm = () => {
 
     try {
       const toastId = toast.loading('Submitting...');
-      console.log(data.fullName);
       const response = await guestRequestHandler.post('/apply', data, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       });
-      console.log(response.data);
       
       toast.success('Submitted successfully!', { id: toastId });
       setFormData({
@@ -361,7 +358,6 @@ const ApplicantForm = () => {
       // Reset form...
     } catch (error) {
       toast.error(error.response?.data?.message || 'Submission failed');
-      console.error(error);
     }
   };
 

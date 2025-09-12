@@ -50,7 +50,6 @@ const AdminAllApplications = () => {
                 "/applications/all?page=1&limit=15"
             );
             setApplications(res.data.applications);
-            console.log(res.data.applications[0]);
         } catch (err) {
             console.error("Error fetching applications", err);
             setError("Failed to fetch applications");

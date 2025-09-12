@@ -44,8 +44,6 @@ const CollegeDetailBody = ({name}) => {
 
     // const images = generateImageObjects(college.campus.images);
 
-    // console.log(images);
-
     const [index, setIndex] = useState(-1);
     const [isImageLoaded, setIsImageLoaded] = useState(false);
   
@@ -89,7 +87,7 @@ const CollegeDetailBody = ({name}) => {
                       {college.campus.description ? <p className="text-(--text-color) font-medium mb-5">{college.campus.description}</p> : null}
                       <ul className="space-y-3 list-inside text-(--text-color)">
                       {college.campus.features.map((item, index) => (
-                          <li key={index} className="leading-relaxed font-medium">{item}</li>
+                          <li key={index} className="font-medium leading-relaxed">{item}</li>
                       ))}
                       </ul>
                   </Animated>
@@ -106,7 +104,7 @@ const CollegeDetailBody = ({name}) => {
                       {college.hostel.description ? <p className="text-(--text-color) font-medium mb-5">{college.hostel.description}</p> : null}
                       <ul className="space-y-3 list-inside text-(--text-color)">
                       {college.hostel.features.map((item, index) => (
-                          <li key={index} className="leading-relaxed font-medium">{item}</li>
+                          <li key={index} className="font-medium leading-relaxed">{item}</li>
                       ))}
                       </ul>
                   </Animated>

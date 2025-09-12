@@ -13,7 +13,6 @@ const CollegesList = ({collegeName, collegeLocation}) => {
     })
 
     useEffect(() => {
-        console.log(collegeLocation);
         collegeName != "" || collegeLocation != "" ? setFilteredColleges(
             collegeDetails.filter(college =>
               (collegeName ? college.name.toLowerCase().includes(collegeName.toLowerCase()) : true) &&

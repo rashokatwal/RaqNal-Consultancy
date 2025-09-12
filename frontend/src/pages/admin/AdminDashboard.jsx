@@ -31,7 +31,6 @@ const AdminDashboard = () => {
 
         const { applications, total } = appRes.data;
         setApplications(applications);
-        console.log("Fetched applications:", applications);
 
         const agentRes = await authRequestHandler.get("/agents?page=1&limit=0");
         const totalAgents = agentRes.data.total;
