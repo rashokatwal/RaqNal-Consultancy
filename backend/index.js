@@ -20,7 +20,7 @@ app.use('/api', applicationRoutes);
 
 app.use('/api', agentRoutes);
 
-app.use("/uploads/applicantDocs", express.static(path.join(process.cwd(), "/uploads/applicantDocs")));
+app.use("/uploads/applicantDocs", express.static(path.join(__dirname, "uploads/applicantDocs")));
 
 // Connect MongoDB and start server
 mongoose.connect(process.env.MONGO_URI)
