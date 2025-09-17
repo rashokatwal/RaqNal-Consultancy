@@ -3,6 +3,8 @@ const upload = require("../middleware/upload.js");
 const Application = require("../models/application.js");
 const verifyToken = require("../middleware/verifyToken.js");
 const User = require('../models/user.js');
+const fs = require("fs");
+const path = require('path');
 
 const router = express.Router();
 
@@ -16,11 +18,11 @@ router.post('/apply', upload, async (req, res) => {
       req.applicantId,
       {
         $set: {
-          "files.passportPhoto": files?.passportPhoto?.[0]?.path,
-          "files.passportCopy": files?.passportCopy?.[0]?.path,
-          "files.academicTranscripts": files?.academicTranscripts?.map(f => f.path),
-          "files.certificates": files?.certificates?.map(f => f.path),
-          "files.supportingDocs": files?.supportingDocs?.map(f => f.path)
+          "files.passportPhoto": files?.passportPhoto?.[0]?.filename,
+          "files.passportCopy": files?.passportCopy?.[0]?.filename,
+          "files.academicTranscripts": files?.academicTranscripts?.map(f => f.filename),
+          "files.certificates": files?.certificates?.map(f => f.filename),
+          "files.supportingDocs": files?.supportingDocs?.map(f => f.filename)
         }
       },
       { new: true }
@@ -90,6 +92,34 @@ router.put("/application/:id/assign", async (req, res) => {
     res.json(updatedApp);
   } catch (err) {
     res.status(500).json({ error: "Failed to assign agent" });
+  }
+});
+
+router.get("/files/:applicationId/:filename", verifyToken, async (req, res) => {
+  try {
+    // const user = req.user;
+    // if (user.role !== "admin") {
+    //   return res.status(403).json({ error: "Access denied" });
+    // }
+
+    const filePath = path.join(
+      __dirname,
+      "..",
+      "uploads/applicantDocs",
+      `${req.params.applicationId}_`,
+      req.params.filename
+    );
+    // console.log(filePath);
+
+
+    if (!fs.existsSync(filePath)) {
+      return res.status(404).json({ error: "File not found" });
+    }
+
+    res.sendFile(filePath);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Server error" });
   }
 });
 

@@ -7,22 +7,39 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const ApplicationReview = () => {
     const { id } = useParams();
-    const [loading, setLoading] = useState(true);
+    const [pageLoading, setPageLoading] = useState(true);
+    const [fileLoading, setFileLoading] = useState(false);
+    const [fileUrl, setFileUrl] = useState("");
     const [error, setError] = useState("");
     const [application, setApplication] = useState([]);
     const [selectedFile, setSelectedFile] = useState(null); // track clicked file
 
     const fetchApplicationDetails = async () => {
         try {
-            setLoading(true);
+            setPageLoading(true);
             const res = await authRequestHandler.get(`/application/${id}`);
             setApplication(res.data);
         } catch (err) {
             setError("Failed to fetch applications");
         } finally {
-            setLoading(false);
+            setPageLoading(false);
         }
     };
+
+    const fetchFile = async (fileName) => {
+        try {
+            setFileLoading(true);
+            const res = await authRequestHandler.get(`/files/${id}/${fileName}`, {
+                responseType: "blob",
+            });
+            setFileUrl(URL.createObjectURL(res.data));
+        } catch (err) {
+            console.error("Failed to fetch file", err);
+        }
+        finally {
+            setFileLoading(false);
+        }
+    }
 
     const formatDate = (isoDate) => {
         const date = new Date(isoDate);
@@ -39,7 +56,7 @@ const ApplicationReview = () => {
 
     return (
         <PageWrapper>
-            {!loading && (
+            {!pageLoading && (
                 <div className="w-full mx-auto">
                     {/* Profile Header */}
                     <div className="flex items-center px-10 py-5 mb-5 space-x-6 bg-white rounded-lg shadow">
@@ -112,7 +129,8 @@ const ApplicationReview = () => {
                                                             key={index}
                                                             className="w-full p-2 text-sm text-left border rounded-md cursor-pointer hover:bg-gray-100"
                                                             onClick={() =>
-                                                                setSelectedFile(BASE_URL + file)
+                                                                // setSelectedFile(BASE_URL + file)
+                                                                fetchFile(file)
                                                             }
                                                         >
                                                             📄 File {index + 1}
@@ -127,7 +145,8 @@ const ApplicationReview = () => {
                                                 <button
                                                     className="w-full p-2 text-sm text-left border rounded-md cursor-pointer hover:bg-gray-100"
                                                     onClick={() =>
-                                                        setSelectedFile(BASE_URL + value)
+                                                        // setSelectedFile(BASE_URL + value)
+                                                        fetchFile(value)
                                                     }
                                                 >
                                                     📄 View File
@@ -144,30 +163,33 @@ const ApplicationReview = () => {
                     </div>
 
                     {/* Iframe Modal */}
-                    {selectedFile && (
+                    {fileUrl && (
                         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
                             <div className="relative w-11/12 max-w-4xl bg-white rounded-lg shadow-xl h-5/6">
                             {/* Close button */}
                             <button
-                                onClick={() => setSelectedFile(null)}
+                                onClick={() => {
+                                    URL.revokeObjectURL(fileUrl);
+                                    setFileUrl("");
+                                }}
                                 className="absolute px-3 py-1 text-white bg-red-500 rounded-md cursor-pointer top-3 right-5"
                             >
                                 <FontAwesomeIcon icon="fa-solid fa-xmark" />
                             </button>
 
-                            {selectedFile.match(/\.(jpeg|jpg|png|png|gif)$/i) ? (
+                            {fileUrl.match(/\.(jpeg|jpg|png|png|gif)$/i) ? (
                                 <div className="w-full h-full p-5 overflow-auto">
                                     <img
-                                        src={selectedFile}
+                                        src={fileUrl}
                                         alt="Preview"
-                                        className="object-contain w-full h-auto overflow-scroll rounded-md"
+                                        className="object-contain w-full h-auto rounded-md"
                                     />
                                 </div>
                             ) : (
                                 <iframe
-                                src={selectedFile}
-                                className="w-full h-full mx-auto rounded-md"
-                                title="Document Preview"
+                                    src={fileUrl}
+                                    className="w-full h-full mx-auto rounded-md"
+                                    title="Document Preview"
                                 />
                             )}
                             </div>

@@ -25,7 +25,7 @@ const storage = multer.diskStorage({
         req.applicantId = savedApplication._id.toString();
       }
 
-      const folderName = `${req.applicantId}_${req.body.fullName?.replace(/\s+/g, "_")}`;
+      const folderName = `${req.applicantId}_`;
       const uploadPath = path.join("uploads", "applicantDocs", folderName);
       fs.mkdirSync(uploadPath, { recursive: true });
       cb(null, uploadPath);
@@ -44,7 +44,7 @@ const upload = multer({
   fileFilter: (req, file, cb) => {
     const allowedTypes = ['image/jpeg', 'image/png', 'application/pdf'];
     if (!allowedTypes.includes(file.mimetype)) {
-      return cb(new Error('Only JPEG, PNG, and PDF files are allowed'));
+      return cb(new Error('Only JPEG, PNG and PDF files are allowed'));
     }
     cb(null, true);
   }
