@@ -8,29 +8,98 @@ const path = require('path');
 
 const router = express.Router();
 
-// POST application with files
-router.post('/apply', upload, async (req, res) => {
+router.post('/create-application', async (req, res) => {
+  try {
+    const {
+      fullName,
+      dob,
+      gender,
+      email,
+      phone,
+      address,
+      highestQualification,
+      institution,
+      yearOfPassing,
+      preferredCountry,
+      preferredCourse,
+      intake
+    } = req.body;
+
+    // Check if application already exists with this email
+    const existingApplication = await Application.findOne({ email });
+    
+    if (existingApplication) {
+      return res.status(400).json({ 
+        error: 'An application with this email already exists',
+        applicantId: existingApplication._id // Return existing ID if needed
+      });
+    }
+
+    // Create new application
+    const newApplication = new Application({
+      fullName,
+      dob,
+      gender,
+      email,
+      phone,
+      address,
+      highestQualification,
+      institution,
+      yearOfPassing,
+      preferredCountry,
+      preferredCourse,
+      intake,
+      status: 'pending' // Add status field
+    });
+    
+    const savedApplication = await newApplication.save();
+    
+    res.status(201).json({ 
+      message: 'Application created successfully',
+      applicantId: savedApplication._id.toString(),
+      application: savedApplication
+    });
+  } catch (error) {
+    console.error('Create application error:', error);
+    res.status(400).json({ error: error.message });
+  }
+});
+
+// Upload files with applicantId
+router.post('/upload-docs/:applicantId', upload, async (req, res) => {
   try {
     const files = req.files;
-    const body = req.body;
+    const applicantId = req.params.applicantId;
     
-    const application = await Application.findByIdAndUpdate(
-      req.applicantId,
+    // Verify application exists
+    const application = await Application.findById(applicantId);
+    if (!application) {
+      return res.status(404).json({ error: 'Application not found' });
+    }
+
+    // Update application with file paths
+    const updatedApplication = await Application.findByIdAndUpdate(
+      applicantId,
       {
         $set: {
           "files.passportPhoto": files?.passportPhoto?.[0]?.filename,
           "files.passportCopy": files?.passportCopy?.[0]?.filename,
           "files.academicTranscripts": files?.academicTranscripts?.map(f => f.filename),
           "files.certificates": files?.certificates?.map(f => f.filename),
-          "files.supportingDocs": files?.supportingDocs?.map(f => f.filename)
+          "files.supportingDocs": files?.supportingDocs?.map(f => f.filename),
+          status: 'documents_uploaded', // Update status
+          updatedAt: new Date()
         }
       },
-      { new: true }
+      { new: true, runValidators: true }
     );
 
-    
-    res.status(200).json(application);
+    res.status(200).json({
+      message: 'Files uploaded successfully',
+      application: updatedApplication
+    });
   } catch (error) {
+    console.error('Upload docs error:', error);
     res.status(400).json({ error: error.message });
   }
 });

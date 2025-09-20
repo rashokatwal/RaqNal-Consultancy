@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser, faCalendar, faVenusMars, faEnvelope, faPhone, faMapMarkerAlt, faGraduationCap, faUniversity, faCalendarCheck, faGlobe, faBook, faClock, faCheckCircle, faImage, faPassport, faFile, faCertificate, faFolderOpen, faFileAlt, faFolder } from '@fortawesome/free-solid-svg-icons';
+import { faUser, faCalendar, faVenusMars, faEnvelope, faPhone, faMapMarkerAlt, faGraduationCap, faUniversity, faCalendarCheck, faGlobe, faBook, faClock, faCheckCircle, faImage, faPassport, faFile, faCertificate, faFolderOpen, faFileAlt, faFolder, faCheck, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { AnimatePresence, motion } from "framer-motion";
 import coverImage from '../../assets/coverImage.png';
 import PageWrapper from "../../comoponents/PageWrapper";
@@ -100,7 +100,8 @@ const ApplicantForm = () => {
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
   const { navigate } = useNavigation();
-
+  // const [isSubmitting, setIsSubmitting] = useState(false);
+  
   const FileUploadField = ({ name, label, multiple, required, accept, icon }) => {
     const fileInputRef = useRef(null);
 
@@ -293,6 +294,12 @@ const ApplicantForm = () => {
   
   const prevStep = () => {setStep(step - 1)};
 
+  const [submissionStatus, setSubmissionStatus] = useState({
+    isSubmitting: false,
+    step: '', // 'creating', 'uploading', 'success', 'error'
+    message: ''
+  });
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -303,61 +310,107 @@ const ApplicantForm = () => {
     }
     if (!allValid) return toast('Please fill all required fields');
 
-    const data = new FormData();
-    
-    // Append all regular fields
-    const regularFields = ['fullName', 'dob', 'gender', 'email', 'phone', 'address', 
-                          'highestQualification', 'institution', 'yearOfPassing', 
-                          'preferredCountry', 'preferredCourse', 'intake'];
-    
-    regularFields.forEach(field => {
-      if (formData[field]) data.append(field, formData[field]);
-    });
-
-    // Append files
-    if (formData.passportPhoto) data.append('passportPhoto', formData.passportPhoto);
-    if (formData.passportCopy) data.append('passportCopy', formData.passportCopy);
-    
-    // Append arrays of files
-    formData.academicTranscripts.forEach(file => 
-      file && data.append('academicTranscripts', file));
-    formData.certificates.forEach(file => 
-      file && data.append('certificates', file));
-    formData.supportingDocs.forEach(file => 
-      file && data.append('supportingDocs', file));
-
     try {
-      const toastId = toast.loading('Submitting...');
-      const response = await guestRequestHandler.post('/apply', data, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
+      setSubmissionStatus({
+        isSubmitting: true,
+        step: 'creating',
+        message: 'Creating your application...'
       });
+
+      // Step 1: Create application first (without files)
+      const applicationData = {
+        fullName: formData.fullName,
+        dob: formData.dob,
+        gender: formData.gender,
+        email: formData.email,
+        phone: formData.phone,
+        address: formData.address,
+        highestQualification: formData.highestQualification,
+        institution: formData.institution,
+        yearOfPassing: formData.yearOfPassing,
+        preferredCountry: formData.preferredCountry,
+        preferredCourse: formData.preferredCourse,
+        intake: formData.intake
+      };
+
+      // Create application
+      const applicationResponse = await guestRequestHandler.post(
+        '/create-application', 
+        applicationData
+      );
+
+      const applicantId = applicationResponse.data.applicantId;
       
-      toast.success('Submitted successfully!', { id: toastId });
-      setFormData({
-        fullName: "",
-        dob: "",
-        gender: "",
-        email: "",
-        phone: "",
-        address: "",
-        highestQualification: "",
-        institution: "",
-        yearOfPassing: "",
-        preferredCountry: "",
-        preferredCourse: "",
-        intake: "",
-        passportPhoto: null,
-        passportCopy: null,
-        academicTranscripts: [],
-        certificates: [],
-        supportingDocs: []
-      })
-      navigate('/thank-you');
-      // Reset form...
+      setSubmissionStatus({
+        isSubmitting: true,
+        step: 'uploading',
+        message: 'Uploading your documents...'
+      });
+
+      // Step 2: Upload files separately
+      const fileData = new FormData();
+      
+      // Append files
+      if (formData.passportPhoto) fileData.append('passportPhoto', formData.passportPhoto);
+      if (formData.passportCopy) fileData.append('passportCopy', formData.passportCopy);
+      
+      // Append arrays of files
+      formData.academicTranscripts.forEach(file => 
+        file && fileData.append('academicTranscripts', file));
+      formData.certificates.forEach(file => 
+        file && fileData.append('certificates', file));
+      formData.supportingDocs.forEach(file => 
+        file && fileData.append('supportingDocs', file));
+
+      // Upload files
+      await guestRequestHandler.post(
+        `/upload-docs/${applicantId}`,
+        fileData,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
+        }
+      );
+
+      setSubmissionStatus({
+        isSubmitting: false,
+        step: 'success',
+        message: 'Application submitted successfully!'
+      });
+
+      // Reset form and navigate after a short delay
+      setTimeout(() => {
+        setFormData({
+          fullName: "",
+          dob: "",
+          gender: "",
+          email: "",
+          phone: "",
+          address: "",
+          highestQualification: "",
+          institution: "",
+          yearOfPassing: "",
+          preferredCountry: "",
+          preferredCourse: "",
+          intake: "",
+          passportPhoto: null,
+          passportCopy: null,
+          academicTranscripts: [],
+          certificates: [],
+          supportingDocs: []
+        });
+        navigate('/thank-you');
+      }, 2000);
+      
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Submission failed');
+      setSubmissionStatus({
+        isSubmitting: false,
+        step: 'error',
+        message: error.response?.data?.error || 'Submission failed. Please try again.'
+      });
+
+      console.error('Submission error:', error);
     }
   };
 
@@ -514,110 +567,15 @@ const ApplicantForm = () => {
 
                 {/* Scanned Passport Copy */}
                 <FileUploadField name={"passportCopy"} label={"Scanned Passport Copy (or any valid ID)"} icon={faPassport} accept="image/png, image/jpeg, .pdf" handleChange required/>
-                {/* <div>
-                  <InputField
-                    icon={faPassport}
-                    type="file"
-                    name="passportCopy"
-                    label="Scanned Passport Copy (or any valid ID)"
-                    onChange={handleChange}
-                    accept="image/png, image/jpeg, .pdf"
-                    required
-                  />
-
-                  {formData.passportCopy && (
-                    <FilePreview 
-                      file={formData.passportCopy} 
-                      onRemove={() => setFormData(prev => ({ ...prev, passportCopy: null }))}
-                    />
-                  )}
-                </div> */}
 
                 {/* Academic Transcripts */}
                 <FileUploadField name={"academicTranscripts"} label={"Academic Transcripts (Multiple Files Allowed)"} icon={faFileAlt} accept="image/png, image/jpeg, .pdf" multiple handleChange required/>
-                {/* <div>
-                  <InputField
-                    icon={faFileAlt}
-                    type="file"
-                    name="academicTranscripts"
-                    label="Academic Transcripts (Multiple Files Allowed)"
-                    onChange={handleChange}
-                    accept="image/png, image/jpeg, .pdf"
-                    multiple
-                    required
-                  />
-
-                  <div className="space-y-2">
-                    {formData.academicTranscripts?.map((file, index) => (
-                      <FilePreview
-                        key={index}
-                        file={file}
-                        onRemove={() => {
-                          const updatedFiles = [...formData.academicTranscripts];
-                          updatedFiles.splice(index, 1);
-                          setFormData(prev => ({ ...prev, academicTranscripts: updatedFiles }));
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div> */}
 
                 {/* Certificates */}
                 <FileUploadField name={"certificates"} label={"Certificates (Multiple Files Allowed)"} icon={faCertificate} accept="image/png, image/jpeg, .pdf" multiple handleChange required/>
-                {/* <div>
-                  <InputField
-                    icon={faCertificate}
-                    type="file"
-                    name="certificates"
-                    label="Certificates (Multiple Files Allowed)"
-                    onChange={handleChange}
-                    accept="image/png, image/jpeg, .pdf"
-                    multiple
-                    required
-                  />
-
-                  <div className="space-y-2">
-                    {formData.certificates?.map((file, index) => (
-                      <FilePreview
-                        key={index}
-                        file={file}
-                        onRemove={() => {
-                          const updatedFiles = [...formData.certificates];
-                          updatedFiles.splice(index, 1);
-                          setFormData(prev => ({ ...prev, certificates: updatedFiles }));
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div> */}
 
                 {/* Other Supporting Documents */}
                 <FileUploadField name={"supportingDocs"} label={"Other Supporting Documents (Multiple Files Allowed)"} icon={faFolderOpen} accept="image/png, image/jpeg, .pdf" multiple handleChange />
-                {/* <div>
-                  <InputField
-                    icon={faFolderOpen}
-                    type="file"
-                    name="supportingDocs"
-                    label="Other Supporting Documents (Multiple Files Allowed)"
-                    onChange={handleChange}
-                    accept="image/png, image/jpeg, .pdf"
-                    multiple
-                  />
-
-                  <div className="space-y-2">
-                    {formData.supportingDocs?.map((file, index) => (
-                      <FilePreview
-                        key={index}
-                        file={file}
-                        onRemove={() => {
-                          const updatedFiles = [...formData.supportingDocs];
-                          updatedFiles.splice(index, 1);
-                          setFormData(prev => ({ ...prev, supportingDocs: updatedFiles }));
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div> */}
               </motion.div>
             )}
 
@@ -644,7 +602,8 @@ const ApplicantForm = () => {
             ) : (
               <button 
                 type="submit" // Only this button submits
-                className="ml-auto px-4 py-2 bg-(--primary-color) text-white rounded hover:opacity-90 cursor-pointer"
+                className="ml-auto px-4 py-2 bg-(--primary-color) text-white rounded hover:opacity-90 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled={submissionStatus.isSubmitting}
               >
                 Submit <FontAwesomeIcon icon="fa-solid fa-paper-plane" className="ml-2" />
               </button>
@@ -652,6 +611,54 @@ const ApplicantForm = () => {
           </div>
         </form>
       </div>
+      {submissionStatus.isSubmitting || submissionStatus.step === 'success' || submissionStatus.step === 'error' ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
+          <div className="relative w-11/12 max-w-md p-6 bg-white rounded-lg shadow-xl">
+            {/* Loading spinner for creating/uploading */}
+            {(submissionStatus.step === 'creating' || submissionStatus.step === 'uploading') && (
+              <div className="flex flex-col items-center">
+                <div className="w-12 h-12 mb-4 border-4 border-blue-200 rounded-full border-t-blue-600 animate-spin"></div>
+                <h3 className="mb-2 text-lg font-semibold text-gray-800">Processing</h3>
+                <p className="text-center text-gray-600">{submissionStatus.message}</p>
+              </div>
+            )}
+
+            {/* Success state */}
+            {submissionStatus.step === 'success' && (
+              <div className="flex flex-col items-center">
+                <div className="flex items-center justify-center w-12 h-12 mb-4 bg-green-100 rounded-full">
+                  {/* <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg> */}
+                  <FontAwesomeIcon icon={faCheck} className="text-green-600" />
+                </div>
+                <h3 className="mb-2 text-lg font-semibold text-gray-800">Success!</h3>
+                <p className="text-center text-gray-600">{submissionStatus.message}</p>
+              </div>
+            )}
+
+            {/* Error state */}
+            {submissionStatus.step === 'error' && (
+              <div className="flex flex-col items-center">
+                <div className="flex items-center justify-center w-12 h-12 mb-4 bg-red-100 rounded-full">
+                  {/* <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg> */}
+                  <FontAwesomeIcon icon={faXmark} className="text-red-600" />
+                </div>
+                <h3 className="mb-2 text-lg font-semibold text-gray-800">Error</h3>
+                <p className="mb-4 text-center text-gray-600">{submissionStatus.message}</p>
+                <button
+                  onClick={() => setSubmissionStatus({ isSubmitting: false, step: '', message: '' })}
+                  className="px-6 py-2 text-white transition-colors bg-(--primary-color) rounded-md hover:opacity-90 duration-200"
+                >
+                  Try Again
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : null}
     </PageWrapper>
   );
 };

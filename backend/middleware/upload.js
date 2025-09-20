@@ -1,31 +1,16 @@
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
-const Application = require("../models/application.js");
 
 const storage = multer.diskStorage({
-  destination: async function (req, file, cb) {
+  destination: function (req, file, cb) {
     try {
-      if (!req.applicantId) {
-        const newApplication = new Application({
-          fullName: req.body.fullName,
-          dob: req.body.dob,
-          gender: req.body.gender,
-          email: req.body.email,
-          phone: req.body.phone,
-          address: req.body.address,
-          highestQualification: req.body.highestQualification,
-          institution: req.body.institution,
-          yearOfPassing: req.body.yearOfPassing,
-          preferredCountry: req.body.preferredCountry,
-          preferredCourse: req.body.preferredCourse,
-          intake: req.body.intake
-        });
-        const savedApplication = await newApplication.save();
-        req.applicantId = savedApplication._id.toString();
+      const applicantId = req.params.applicantId;
+      if (!applicantId) {
+        return cb(new Error('Applicant ID is required'));
       }
 
-      const folderName = `${req.applicantId}_`;
+      const folderName = `${applicantId}_`;
       const uploadPath = path.join("uploads", "applicantDocs", folderName);
       fs.mkdirSync(uploadPath, { recursive: true });
       cb(null, uploadPath);
@@ -38,7 +23,6 @@ const storage = multer.diskStorage({
   }
 });
 
-// Define the specific files to accept
 const upload = multer({
   storage,
   fileFilter: (req, file, cb) => {
@@ -47,6 +31,9 @@ const upload = multer({
       return cb(new Error('Only JPEG, PNG and PDF files are allowed'));
     }
     cb(null, true);
+  },
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10MB limit per file
   }
 }).fields([
   { name: 'passportPhoto', maxCount: 1 },

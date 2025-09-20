@@ -12,7 +12,7 @@ const ApplicationReview = () => {
     const [fileUrl, setFileUrl] = useState("");
     const [error, setError] = useState("");
     const [application, setApplication] = useState([]);
-    const [selectedFile, setSelectedFile] = useState(null); // track clicked file
+    const [selectedFile, setSelectedFile] = useState(null);
 
     const fetchApplicationDetails = async () => {
         try {
@@ -194,8 +194,7 @@ const ApplicationReview = () => {
                             )}
                             </div>
                         </div>
-                        )}
-
+                    )}
                 </div>
             )}
         </PageWrapper>
