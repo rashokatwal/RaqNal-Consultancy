@@ -48,8 +48,7 @@ router.post('/create-application', async (req, res) => {
       yearOfPassing,
       preferredCountry,
       preferredCourse,
-      intake,
-      status: 'pending' // Add status field
+      intake
     });
     
     const savedApplication = await newApplication.save();
@@ -87,7 +86,6 @@ router.post('/upload-docs/:applicantId', upload, async (req, res) => {
           "files.academicTranscripts": files?.academicTranscripts?.map(f => f.filename),
           "files.certificates": files?.certificates?.map(f => f.filename),
           "files.supportingDocs": files?.supportingDocs?.map(f => f.filename),
-          status: 'documents_uploaded', // Update status
           updatedAt: new Date()
         }
       },
