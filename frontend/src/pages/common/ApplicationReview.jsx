@@ -12,7 +12,7 @@ const ApplicationReview = () => {
     const [fileUrl, setFileUrl] = useState("");
     const [error, setError] = useState("");
     const [application, setApplication] = useState([]);
-    const [selectedFile, setSelectedFile] = useState(null);
+    const [isModelOpen, setIsModelOpen] = useState(false);
 
     const fetchApplicationDetails = async () => {
         try {
@@ -37,7 +37,9 @@ const ApplicationReview = () => {
             console.error("Failed to fetch file", err);
         }
         finally {
-            setFileLoading(false);
+            setTimeout(() => {
+                setFileLoading(false);
+            }, 2000)
         }
     }
 
@@ -128,10 +130,11 @@ const ApplicationReview = () => {
                                                         <button
                                                             key={index}
                                                             className="w-full p-2 text-sm text-left border rounded-md cursor-pointer hover:bg-gray-100"
-                                                            onClick={() =>
+                                                            onClick={() =>{
                                                                 // setSelectedFile(BASE_URL + file)
-                                                                fetchFile(file)
-                                                            }
+                                                                setIsModelOpen(true);
+                                                                fetchFile(file);
+                                                            }}
                                                         >
                                                             📄 File {index + 1}
                                                         </button>
@@ -144,10 +147,11 @@ const ApplicationReview = () => {
                                             ) : value ? (
                                                 <button
                                                     className="w-full p-2 text-sm text-left border rounded-md cursor-pointer hover:bg-gray-100"
-                                                    onClick={() =>
+                                                    onClick={() =>{
                                                         // setSelectedFile(BASE_URL + value)
+                                                        setIsModelOpen(true);
                                                         fetchFile(value)
-                                                    }
+                                                    }}
                                                 >
                                                     📄 View File
                                                 </button>
@@ -163,35 +167,39 @@ const ApplicationReview = () => {
                     </div>
 
                     {/* Iframe Modal */}
-                    {fileUrl && (
+                    {isModelOpen && (
                         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-                            <div className="relative w-11/12 max-w-4xl bg-white rounded-lg shadow-xl h-5/6">
-                            {/* Close button */}
-                            <button
-                                onClick={() => {
-                                    URL.revokeObjectURL(fileUrl);
-                                    setFileUrl("");
-                                }}
-                                className="absolute px-3 py-1 text-white bg-red-500 rounded-md cursor-pointer top-3 right-5"
-                            >
-                                <FontAwesomeIcon icon="fa-solid fa-xmark" />
-                            </button>
+                            <div className="relative w-11/12 max-w-4xl bg-white shadow-xl rounded-2xl h-5/6">
+                                {/* Close button */}
+                                <button
+                                    onClick={() => {
+                                        URL.revokeObjectURL(fileUrl);
+                                        setFileUrl("");
+                                        setIsModelOpen(false);
+                                    }}
+                                    className="absolute px-3 py-1 text-white bg-red-500 rounded-md cursor-pointer top-3 right-5"
+                                >
+                                    <FontAwesomeIcon icon="fa-solid fa-xmark" />
+                                </button>
 
-                            {fileUrl.match(/\.(jpeg|jpg|png|png|gif)$/i) ? (
-                                <div className="w-full h-full p-5 overflow-auto">
-                                    <img
+                                {!fileLoading ? fileUrl.match(/\.(jpeg|jpg|png|png|gif)$/i) ? (
+                                    <div className="w-full h-full p-5 overflow-auto">
+                                        <img
+                                            src={fileUrl}
+                                            alt="Preview"
+                                            className="object-contain w-full h-auto rounded-md"
+                                        />
+                                    </div>
+                                ) : (
+                                    <iframe
                                         src={fileUrl}
-                                        alt="Preview"
-                                        className="object-contain w-full h-auto rounded-md"
+                                        className="w-full h-full mx-auto rounded-md"
+                                        title="Document Preview"
                                     />
-                                </div>
-                            ) : (
-                                <iframe
-                                    src={fileUrl}
-                                    className="w-full h-full mx-auto rounded-md"
-                                    title="Document Preview"
-                                />
-                            )}
+                                ) : 
+                                <div className="flex flex-col items-center justify-center h-full">
+                                    <div className="w-12 h-12 mb-4 border-4 border-(--primary-color) rounded-full border-t-white animate-spin"></div>
+                                </div>}
                             </div>
                         </div>
                     )}

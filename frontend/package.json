@@ -26,6 +26,7 @@
     "react-grid-gallery": "^1.0.1",
     "react-hot-toast": "^2.5.2",
     "react-image-lightbox": "^5.1.4",
+    "react-loading-skeleton": "^3.5.0",
     "react-paginate": "^8.3.0",
     "react-slick": "^0.30.3",
     "recharts": "^3.0.0",

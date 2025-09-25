@@ -6,6 +6,9 @@ import { useNavigation } from "../../contexts/NavigationContext";
 import authRequestHandler from "../../helpers/authRequestHandler";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import toast from 'react-hot-toast';
+import Skeleton from 'react-loading-skeleton'
+import 'react-loading-skeleton/dist/skeleton.css'
+import ApplicationsSkeleton from "../../comoponents/common/ApplicationsSkeleton";
 
 const AdminAllApplications = () => {
     const { navigate } = useNavigation();
@@ -87,7 +90,9 @@ const AdminAllApplications = () => {
     };
 
     useEffect(() => {
-        fetchApplications();
+        setTimeout(() => {
+            fetchApplications();
+        }, 5000);
         fetchAgents();
     }, [currentPage]);
 
@@ -95,7 +100,7 @@ const AdminAllApplications = () => {
         <PageWrapper className={"h-full"}>
             <div className="relative overflow-y-auto min-h-[90%] max-h-100 min-w-full bg-white shadow-sm p-5 pt-0 rounded-md">
                 <table className="w-full h-full max-h-full text-sm table-auto"> 
-                    <thead className="sticky top-0 bg-white">
+                    <thead className="sticky top-0 z-20 bg-white">
                         <tr className="text-xs border-b border-gray-200">
                             <th className="px-4 py-5 text-left">APPLICATION ID</th>
                             <th className="px-4 py-5 text-left">APPLICANT</th>
@@ -106,9 +111,10 @@ const AdminAllApplications = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {loading && (
-                            <tr><td className="absolute top-[50%] left-[50%] translate-[-50%]">Loading...</td></tr>
-                        )}
+                        {loading && Array.from({ length: 10 }).map((_, index) => (
+                            <ApplicationsSkeleton key={index} />
+                          )) 
+                        }
                         {error && (
                             <tr><td className="absolute top-[50%] left-[50%] translate-[-50%]">{error}</td></tr>
                         )}
