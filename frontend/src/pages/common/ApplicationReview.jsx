@@ -37,9 +37,7 @@ const ApplicationReview = () => {
             console.error("Failed to fetch file", err);
         }
         finally {
-            setTimeout(() => {
-                setFileLoading(false);
-            }, 2000)
+            setFileLoading(false);
         }
     }
 

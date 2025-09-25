@@ -131,6 +131,35 @@ router.get('/applications/all', verifyToken, async (req, res) => {
   }
 })
 
+router.get('/applications/assigned', verifyToken, async (req, res) => {
+  try {
+    let { page, limit } = req.query;
+
+    page = parseInt(page);
+    limit = parseInt(limit);
+
+    const skip = (page - 1) * limit;
+
+    const applications = await Application.find({assignedTo: { $ne: null }}, "_id fullName email preferredCountry status createdAt assignedTo files.passportPhoto")
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .populate("assignedTo", "firstName lastName email")
+      ;
+
+    const total = await Application.countDocuments();
+
+    res.json({
+      applications,
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Server error", error });
+  }
+})
+
 router.get('/application/:id', verifyToken, async (req, res) => {
   try {
 

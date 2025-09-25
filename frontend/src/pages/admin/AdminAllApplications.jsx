@@ -90,9 +90,7 @@ const AdminAllApplications = () => {
     };
 
     useEffect(() => {
-        setTimeout(() => {
-            fetchApplications();
-        }, 5000);
+        fetchApplications();
         fetchAgents();
     }, [currentPage]);
 
