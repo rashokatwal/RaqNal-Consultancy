@@ -373,36 +373,33 @@ const ApplicantForm = () => {
         }
       );
 
-      setSubmissionStatus({
-        isSubmitting: false,
-        step: 'success',
-        message: 'Application submitted successfully!'
-      });
+      // setSubmissionStatus({
+      //   isSubmitting: false,
+      //   step: 'success',
+      //   message: 'Application submitted successfully!'
+      // });
 
-      // Reset form and navigate after a short delay
-      setTimeout(() => {
-        setFormData({
-          fullName: "",
-          dob: "",
-          gender: "",
-          email: "",
-          phone: "",
-          address: "",
-          highestQualification: "",
-          institution: "",
-          yearOfPassing: "",
-          preferredCountry: "",
-          preferredCourse: "",
-          intake: "",
-          passportPhoto: null,
-          passportCopy: null,
-          academicTranscripts: [],
-          certificates: [],
-          supportingDocs: []
-        });
-        navigate('/thank-you');
-      }, 2000);
-      
+      setFormData({
+        fullName: "",
+        dob: "",
+        gender: "",
+        email: "",
+        phone: "",
+        address: "",
+        highestQualification: "",
+        institution: "",
+        yearOfPassing: "",
+        preferredCountry: "",
+        preferredCourse: "",
+        intake: "",
+        passportPhoto: null,
+        passportCopy: null,
+        academicTranscripts: [],
+        certificates: [],
+        supportingDocs: []
+      });
+      navigate('/thank-you');
+    
     } catch (error) {
       setSubmissionStatus({
         isSubmitting: false,
@@ -624,18 +621,15 @@ const ApplicantForm = () => {
             )}
 
             {/* Success state */}
-            {submissionStatus.step === 'success' && (
+            {/* {submissionStatus.step === 'success' && (
               <div className="flex flex-col items-center">
                 <div className="flex items-center justify-center w-12 h-12 mb-4 bg-green-100 rounded-full">
-                  {/* <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg> */}
                   <FontAwesomeIcon icon={faCheck} className="text-green-600" />
                 </div>
                 <h3 className="mb-2 text-lg font-semibold text-gray-800">Success!</h3>
                 <p className="text-center text-gray-600">{submissionStatus.message}</p>
               </div>
-            )}
+            )} */}
 
             {/* Error state */}
             {submissionStatus.step === 'error' && (

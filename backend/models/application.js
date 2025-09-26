@@ -34,6 +34,7 @@ const applicationSchema = new mongoose.Schema({
   intake: { type: String, required: true },
   files: {
     passportPhoto: { type: String, default: null },
+    passportPhotoThumbnail: { type: String, default: null },
     passportCopy: { type: String, default: null },
     academicTranscripts: [{ type: String }],
     certificates: [{ type: String }],

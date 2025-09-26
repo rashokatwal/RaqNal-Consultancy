@@ -13,12 +13,15 @@ const ApplicationReview = () => {
     const [error, setError] = useState("");
     const [application, setApplication] = useState([]);
     const [isModelOpen, setIsModelOpen] = useState(false);
+    const [thumbnailUrl, setThumbnailUrl] = useState("");
 
     const fetchApplicationDetails = async () => {
         try {
             setPageLoading(true);
             const res = await authRequestHandler.get(`/application/${id}`);
             setApplication(res.data);
+            console.log(res.data);
+            setThumbnailUrl(await fetchFile(res.data.files.passportPhotoThumbnail));
         } catch (err) {
             setError("Failed to fetch applications");
         } finally {
@@ -32,7 +35,8 @@ const ApplicationReview = () => {
             const res = await authRequestHandler.get(`/files/${id}/${fileName}`, {
                 responseType: "blob",
             });
-            setFileUrl(URL.createObjectURL(res.data));
+            console.log(res.data);
+            return(URL.createObjectURL(res.data));
         } catch (err) {
             console.error("Failed to fetch file", err);
         }
@@ -61,7 +65,7 @@ const ApplicationReview = () => {
                     {/* Profile Header */}
                     <div className="flex items-center px-10 py-5 mb-5 space-x-6 bg-white rounded-lg shadow">
                         <img
-                            src={`${BASE_URL + application.files.passportPhoto}`}
+                            src={thumbnailUrl}
                             alt="Profile"
                             className="w-24 h-24 rounded-full shadow-md"
                         />
@@ -128,10 +132,10 @@ const ApplicationReview = () => {
                                                         <button
                                                             key={index}
                                                             className="w-full p-2 text-sm text-left border rounded-md cursor-pointer hover:bg-gray-100"
-                                                            onClick={() =>{
+                                                            onClick={async () =>{
                                                                 // setSelectedFile(BASE_URL + file)
                                                                 setIsModelOpen(true);
-                                                                fetchFile(file);
+                                                                setFileUrl(await fetchFile(file));
                                                             }}
                                                         >
                                                             📄 File {index + 1}
@@ -145,10 +149,10 @@ const ApplicationReview = () => {
                                             ) : value ? (
                                                 <button
                                                     className="w-full p-2 text-sm text-left border rounded-md cursor-pointer hover:bg-gray-100"
-                                                    onClick={() =>{
+                                                    onClick={async () =>{
                                                         // setSelectedFile(BASE_URL + value)
                                                         setIsModelOpen(true);
-                                                        fetchFile(value)
+                                                        setFileUrl(await fetchFile(value));
                                                     }}
                                                 >
                                                     📄 View File

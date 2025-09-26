@@ -69,38 +69,110 @@ router.post('/upload-docs/:applicantId', upload, async (req, res) => {
   try {
     const files = req.files;
     const applicantId = req.params.applicantId;
-    
+
+    // Verify files were uploaded
+    if (!files || Object.keys(files).length === 0) {
+      return res.status(400).json({ error: 'No files uploaded' });
+    }
+
     // Verify application exists
     const application = await Application.findById(applicantId);
     if (!application) {
+      // Clean up uploaded files if application not found
+      if (files) {
+        await cleanupUploadedFiles(files, applicantId);
+      }
       return res.status(404).json({ error: 'Application not found' });
+    }
+
+    // Wait a bit for thumbnail processing to complete
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    // Build update object - store only filenames, not full paths
+    const updateData = {
+      updatedAt: new Date()
+    };
+
+    // Helper function to get just the filename from path
+    const getFilename = (filePath) => filePath ? path.basename(filePath) : undefined;
+
+    // Only update fields that actually have files
+    if (files.passportPhoto) {
+      updateData["files.passportPhoto"] = files.passportPhoto[0].filename;
+      
+      // Handle thumbnail - use filename only
+      if (req.passportPhotoThumbnail) {
+        updateData["files.passportPhotoThumbnail"] = getFilename(req.passportPhotoThumbnail);
+      }
+    }
+
+    if (files.passportCopy) {
+      updateData["files.passportCopy"] = files.passportCopy[0].filename;
+    }
+
+    if (files.academicTranscripts) {
+      updateData["files.academicTranscripts"] = files.academicTranscripts.map(f => f.filename);
+    }
+
+    if (files.certificates) {
+      updateData["files.certificates"] = files.certificates.map(f => f.filename);
+    }
+
+    if (files.supportingDocs) {
+      updateData["files.supportingDocs"] = files.supportingDocs.map(f => f.filename);
     }
 
     // Update application with file paths
     const updatedApplication = await Application.findByIdAndUpdate(
       applicantId,
-      {
-        $set: {
-          "files.passportPhoto": files?.passportPhoto?.[0]?.filename,
-          "files.passportCopy": files?.passportCopy?.[0]?.filename,
-          "files.academicTranscripts": files?.academicTranscripts?.map(f => f.filename),
-          "files.certificates": files?.certificates?.map(f => f.filename),
-          "files.supportingDocs": files?.supportingDocs?.map(f => f.filename),
-          updatedAt: new Date()
-        }
-      },
+      { $set: updateData },
       { new: true, runValidators: true }
     );
 
     res.status(200).json({
       message: 'Files uploaded successfully',
-      application: updatedApplication
+      application: updatedApplication,
+      thumbnailGenerated: !!req.passportPhotoThumbnail
     });
+
   } catch (error) {
     console.error('Upload docs error:', error);
+    
+    // Clean up files on error
+    if (req.files) {
+      await cleanupUploadedFiles(req.files, req.params.applicantId);
+    }
+    
     res.status(400).json({ error: error.message });
   }
 });
+
+// Helper function to clean up uploaded files on error
+async function cleanupUploadedFiles(files, applicantId) {
+  try {
+    const folderName = `${applicantId}_`;
+    const uploadPath = path.join("uploads", "applicantDocs", folderName);
+
+    for (const fieldName in files) {
+      for (const file of files[fieldName]) {
+        const filePath = path.join(uploadPath, file.filename);
+        if (fs.existsSync(filePath)) {
+          fs.unlinkSync(filePath);
+        }
+        
+        // Also clean up thumbnail if it exists
+        if (fieldName === 'passportPhoto') {
+          const thumbPath = path.join(uploadPath, `thumb_${file.filename}`);
+          if (fs.existsSync(thumbPath)) {
+            fs.unlinkSync(thumbPath);
+          }
+        }
+      }
+    }
+  } catch (cleanupError) {
+    console.error('Error cleaning up files:', cleanupError);
+  }
+}
 
 router.get('/applications/all', verifyToken, async (req, res) => {
   try {
