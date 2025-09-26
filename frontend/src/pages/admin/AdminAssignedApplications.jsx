@@ -5,6 +5,7 @@ import authRequestHandler from "../../helpers/authRequestHandler";
 import { useNavigation } from "../../contexts/NavigationContext";
 import ApplicationsSkeleton from "../../comoponents/common/ApplicationsSkeleton";
 import BASE_URL from "../../utils/config";
+import ThumbnailImage from "../../comoponents/common/ThumbnailImage";
 
 const AdminAssignedApplications = () => {
     const { navigate } = useNavigation();
@@ -87,7 +88,11 @@ const AdminAssignedApplications = () => {
                             >
                                 <td className="px-4 py-2">{application._id}</td>
                                 <td className="flex items-center gap-3 p-4">
-                                    <img src={`${BASE_URL + application.files.passportPhoto}`} width={35} height={35} className="rounded-md" />
+                                    {/* <img src={`${BASE_URL + application.files.passportPhoto}`} width={35} height={35} className="rounded-md" /> */}
+                                    <ThumbnailImage 
+                                        filename={application.files?.passportPhotoThumbnail} 
+                                        applicantId={application._id} 
+                                    />
                                     <div>
                                         <p className="text-(--secondary-color) font-semibold">{application.fullName}</p>
                                         <p className="text-xs text-gray-500">{application.email}</p>

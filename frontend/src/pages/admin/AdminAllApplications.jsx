@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
 import PageWrapper from "../../comoponents/PageWrapper";
 import PaginationSection from "../../comoponents/common/PaginationSection";
-import BASE_URL from "../../utils/config";
 import { useNavigation } from "../../contexts/NavigationContext";
 import authRequestHandler from "../../helpers/authRequestHandler";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import toast from 'react-hot-toast';
-import Skeleton from 'react-loading-skeleton'
-import 'react-loading-skeleton/dist/skeleton.css'
 import ApplicationsSkeleton from "../../comoponents/common/ApplicationsSkeleton";
+import ThumbnailImage from "../../comoponents/common/ThumbnailImage";
 
 const AdminAllApplications = () => {
     const { navigate } = useNavigation();
@@ -124,7 +122,11 @@ const AdminAllApplications = () => {
                             >
                                 <td className="px-4 py-2">{application._id}</td>
                                 <td className="flex items-center gap-3 p-4">
-                                    <img src={`${BASE_URL + application.files.passportPhoto}`} width={35} height={35} className="rounded-md" />
+                                    {/* <img src={fetchFile(application.files.passportPhotoThumbnail, application._id)} width={35} height={35} className="rounded-md" /> */}
+                                    <ThumbnailImage 
+                                        filename={application.files?.passportPhotoThumbnail} 
+                                        applicantId={application._id} 
+                                    />
                                     <div>
                                         <p className="text-(--secondary-color) font-semibold">{application.fullName}</p>
                                         <p className="text-xs text-gray-500">{application.email}</p>

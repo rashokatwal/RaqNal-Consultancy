@@ -183,7 +183,7 @@ router.get('/applications/all', verifyToken, async (req, res) => {
 
     const skip = (page - 1) * limit;
 
-    const applications = await Application.find({}, "_id fullName email preferredCountry status createdAt assignedTo files.passportPhoto")
+    const applications = await Application.find({}, "_id fullName email preferredCountry status createdAt assignedTo files.passportPhotoThumbnail")
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
@@ -212,7 +212,7 @@ router.get('/applications/assigned', verifyToken, async (req, res) => {
 
     const skip = (page - 1) * limit;
 
-    const applications = await Application.find({assignedTo: { $ne: null }}, "_id fullName email preferredCountry status createdAt assignedTo files.passportPhoto")
+    const applications = await Application.find({assignedTo: { $ne: null }}, "_id fullName email preferredCountry status createdAt assignedTo files.passportPhotoThumbnail")
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
