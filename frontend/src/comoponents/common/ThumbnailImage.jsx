@@ -64,7 +64,7 @@ const ThumbnailImage = ({ filename, applicantId }) => {
             src={imageUrl} 
             width={35} 
             height={35} 
-            className="rounded-md"
+            className="rounded-full"
             alt="Applicant thumbnail"
             onError={() => setError(true)}
         />

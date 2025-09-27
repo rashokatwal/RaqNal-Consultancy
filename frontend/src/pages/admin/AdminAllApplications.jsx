@@ -120,35 +120,62 @@ const AdminAllApplications = () => {
                                 className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200"
                                 onClick={() => navigate(`/admin/application/${application._id}`)}
                             >
-                                <td className="px-4 py-2">{application._id}</td>
+                                <td className="px-4 py-2">
+                                    <code className="px-2 py-1 text-xs text-gray-500" onClick={(e) => {
+                                        e.stopPropagation();
+                                        navigator.clipboard.writeText(application._id);
+                                        toast.success("Application ID copied to clipboard");
+                                    }}>
+                                        {application._id}
+                                    </code>
+                                </td>
                                 <td className="flex items-center gap-3 p-4">
                                     {/* <img src={fetchFile(application.files.passportPhotoThumbnail, application._id)} width={35} height={35} className="rounded-md" /> */}
-                                    <ThumbnailImage 
-                                        filename={application.files?.passportPhotoThumbnail} 
-                                        applicantId={application._id} 
-                                    />
-                                    <div>
-                                        <p className="text-(--secondary-color) font-semibold">{application.fullName}</p>
-                                        <p className="text-xs text-gray-500">{application.email}</p>
+                                    <div className="flex items-center gap-3">
+                                        <ThumbnailImage 
+                                            filename={application.files?.passportPhotoThumbnail} 
+                                            applicantId={application._id} 
+                                        />
+                                        <div className="min-w-0">
+                                            <p className="font-semibold text-gray-900 truncate max-w-[150px]">
+                                                {application.fullName}
+                                            </p>
+                                            <p className="text-xs text-gray-500 truncate max-w-[150px]">
+                                                {application.email}
+                                            </p>
+                                        </div>
                                     </div>
                                 </td>
-                                <td className="px-4 py-2">{application.preferredCountry}</td>
                                 <td className="px-4 py-2">
-                                    <p className={`py-1 px-2 text-[10px] ${statusColor[application.status]} text-white text-center uppercase w-fit mx-auto rounded-sm`}>
-                                        {application.status}
-                                    </p>
+                                    <span className="font-medium text-gray-700">
+                                        {application.preferredCountry}
+                                    </span>
                                 </td>
-                                <td className="px-4 py-2">{formatDate(application.createdAt)}</td>
                                 <td className="px-4 py-2">
-                                    {application.assignedTo == null ? <button 
-                                        className="text-blue-600 cursor-pointer hover:underline"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setSelectedApplication(application._id);
-                                        }}
-                                    >
-                                        Assign
-                                    </button> 
+                                    <div className="flex justify-center">
+                                        <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] text-white font-medium uppercase tracking-wide ${statusColor[application.status]}`}>
+                                            {application.status}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td className="px-4 py-2">
+                                    <span className="text-gray-600 whitespace-nowrap">
+                                        {formatDate(application.createdAt)}
+                                    </span>
+                                </td>
+                                <td className="px-4 py-2">
+                                    {application.assignedTo == null ? (
+                                        <button 
+                                            className="text-xs font-medium cursor-pointer rounded-sm text-(--primary-color) transition-all duration-200 hover:opacity-70 hover:scale-105"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setSelectedApplication(application._id);
+                                            }}
+                                        >
+                                            <FontAwesomeIcon icon="fa-solid fa-user-plus" className="mr-1" />
+                                            Assign
+                                        </button>
+                                    )
                                     : 
                                     <div>
                                         <p className="text-(--secondary-color) font-semibold">{application.assignedTo.firstName + " " + application.assignedTo.lastName}</p>

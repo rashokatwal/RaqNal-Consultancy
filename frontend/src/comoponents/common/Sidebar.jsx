@@ -39,7 +39,7 @@ const Sidebar = () => {
         <div className="h-full px-3 py-10 bg-white rounded-lg shadow-md" >
             <div>
               <img src={homeAssets.logo} alt="Logo" className="mb-10 ml-5 rounded-lg w-30"/>
-              <button className="cursor-pointer whitespace-nowrap px-5 py-3 bg-(--primary-color) m-5 mb-3 rounded-md text-sm flex items-center gap-5">New Application <FontAwesomeIcon icon="fa-solid fa-plus" /></button>
+              <button className="cursor-pointer whitespace-nowrap px-5 py-3 bg-(--primary-color) m-5 mb-3 rounded-md text-sm flex items-center gap-5 border-2 hover:bg-(--accent-color) hover:text-(--secondary-color) hover:font-normal transition-all duration-250 hover:border-(--primary-color) hover:translate-y-[-2px] active:translate-y-0 group">New Application <FontAwesomeIcon icon="fa-solid fa-plus" /></button>
               <ul className="px-2 py-4 mx-5 space-y-8 text-sm font-medium text-gray-400">
                   {navItems.map((item) => (
                       <div key={item.name}>

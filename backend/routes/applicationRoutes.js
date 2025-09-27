@@ -235,9 +235,11 @@ router.get('/applications/assigned', verifyToken, async (req, res) => {
 router.get('/application/:id', verifyToken, async (req, res) => {
   try {
 
-    const application = await Application.findById(
-      req.params.id
-    );
+    const application = await Application.findById(req.params.id);
+
+    if (application?.assignedTo) {
+      await application.populate("assignedTo", "firstName lastName email _id");
+    }
 
     if (!application) return res.status(404).json({ error: "Application not found" });
     

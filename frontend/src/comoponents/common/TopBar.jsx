@@ -14,7 +14,7 @@ const TopBar = () => {
                 <h1 className="text-xl font-bold mb-5 text-(--secondary-color)">{formattedParts[1]}</h1>
             </div>
             <div>
-                <input type="text" placeholder="Search Applicant" className="py-2 px-5 bg-white border-1 w-60 border-gray-300 rounded-lg mr-3 text-sm focus:outline-(--primary-color)" />
+                <input type="text" placeholder="Search Applicant" className="py-2 px-5 bg-white border-1 w-60 border-gray-300 rounded-md mr-3 text-sm focus:outline-(--primary-color)" />
                 <button className="text-sm cursor-pointer hover:text-(--primary-color) duration-200"><FontAwesomeIcon icon="fa-solid fa-magnifying-glass" /></button>
             </div>
         </div>

@@ -4,9 +4,11 @@ import authRequestHandler from "../../helpers/authRequestHandler";
 import { useEffect, useState } from "react";
 import BASE_URL from "../../utils/config";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useNavigation } from "../../contexts/NavigationContext";
 
 const ApplicationReview = () => {
     const { id } = useParams();
+    const { navigate } = useNavigation();
     const [pageLoading, setPageLoading] = useState(true);
     const [fileLoading, setFileLoading] = useState(false);
     const [fileUrl, setFileUrl] = useState("");
@@ -35,13 +37,14 @@ const ApplicationReview = () => {
             const res = await authRequestHandler.get(`/files/${id}/${fileName}`, {
                 responseType: "blob",
             });
-            console.log(res.data);
             return(URL.createObjectURL(res.data));
         } catch (err) {
             console.error("Failed to fetch file", err);
         }
         finally {
-            setFileLoading(false);
+            setTimeout(() => {
+                setFileLoading(false);
+            }, 5000)
         }
     }
 
@@ -61,24 +64,34 @@ const ApplicationReview = () => {
     return (
         <PageWrapper>
             {!pageLoading && (
-                <div className="w-full mx-auto">
+                <div className="relative w-full mx-auto">
                     {/* Profile Header */}
-                    <div className="flex items-center px-10 py-5 mb-5 space-x-6 bg-white rounded-lg shadow">
-                        <img
-                            src={thumbnailUrl}
-                            alt="Profile"
-                            className="w-24 h-24 rounded-full shadow-md"
-                        />
-                        <div>
-                            <h2 className="text-xl text-(--secondary-color) font-bold mb-1">
-                                {application.fullName}
-                            </h2>
-                            <p className="mb-1 text-sm font-medium text-gray-500">
-                                {application.email}
-                            </p>
-                            <p className="text-sm text-gray-500">
-                                {application.address}
-                            </p>
+                    <div className="flex items-center justify-between px-10 py-5 mb-5 space-x-6 bg-white rounded-lg shadow">
+                        <div className="flex items-center space-x-6">
+                            <img
+                                src={thumbnailUrl}
+                                alt="Profile"
+                                className="w-24 h-24 rounded-full"
+                            />
+                            <div>
+                                <h2 className="text-xl text-(--secondary-color) font-bold mb-1">
+                                    {application.fullName}
+                                </h2>
+                                <p className="mb-1 text-sm font-medium text-gray-500">
+                                    {application.email}
+                                </p>
+                                <p className="text-sm text-gray-500">
+                                    {application.address}
+                                </p>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-4">
+                            <button className="relative text-(--secondary-color) bg-(--accent-color) cursor-pointer rounded-full h-12 w-12 hover:opacity-90 duration-250 before:content-['Assignment_Details'] before:text-black before:absolute before:-top-10 before:left-1/2 before:-translate-x-1/2 before:bg-white before:px-2 before:py-1 before:rounded before:text-xs before:whitespace-nowrap before:opacity-0 before:transition-opacity before:duration-200 before:shadow-md before:z-10 hover:bg-(--primary-color) hover:text-white hover:before:opacity-100">
+                                <FontAwesomeIcon icon={"fa-solid fa-user-tie"} size="lg" />
+                            </button>
+                            <button className="relative text-(--secondary-color) bg-(--accent-color) cursor-pointer rounded-full h-12 w-12 hover:opacity-90 duration-250 before:content-['Download_Zip_File'] before:text-black before:absolute before:-top-10 before:left-1/2 before:-translate-x-1/2 before:bg-white before:px-2 before:py-1 before:rounded before:text-xs before:whitespace-nowrap before:opacity-0 before:transition-opacity before:duration-200 before:shadow-md before:z-10 hover:bg-(--primary-color) hover:text-white hover:before:opacity-100">
+                                <FontAwesomeIcon icon={"fa-solid fa-download"} size="lg" />
+                            </button>
                         </div>
                     </div>
 
@@ -90,21 +103,22 @@ const ApplicationReview = () => {
                         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
                             {application &&
                                 Object.entries(application).map(([key, value]) =>
-                                    key !== "files" ? (
+                                    key !== "files" && key !== "updatedAt" && key !== "__v" && key !== "assignedTo" ? (
                                         <div key={key} className="space-y-1">
                                             <p className="text-xs font-bold text-gray-400 uppercase">
                                                 {key === "createdAt"
                                                     ? "Submitted On"
-                                                    : key.replace(/([A-Z])/g, " $1")}
+                                                    : key.replace(/([A-Z])|_/g, " $1")}
                                             </p>
-                                            <p className="font-medium text-gray-600 text-md">
-                                                {key === "createdAt"
+                                            <p className={`font-medium text-gray-600 text-md`} >
+                                                {key === "createdAt" || key === "dob"
                                                     ? formatDate(value)
                                                     : value}
                                             </p>
                                         </div>
                                     ) : null
-                                )}
+                                )
+                            }
                         </div>
                     </div>
 
@@ -131,14 +145,26 @@ const ApplicationReview = () => {
                                                     value.map((file, index) => (
                                                         <button
                                                             key={index}
-                                                            className="w-full p-2 text-sm text-left border rounded-md cursor-pointer hover:bg-gray-100"
-                                                            onClick={async () =>{
-                                                                // setSelectedFile(BASE_URL + file)
+                                                            className="flex items-center w-full px-4 py-4 text-left bg-white border border-gray-200 rounded-xl cursor-pointer transition-all duration-250 hover:border-(--primary-color) hover:translate-y-[-2px] active:translate-y-0 group"
+                                                            onClick={async () => {
                                                                 setIsModelOpen(true);
                                                                 setFileUrl(await fetchFile(file));
                                                             }}
                                                         >
-                                                            📄 File {index + 1}
+                                                            <div className="flex items-center justify-center w-10 h-10 mr-4 bg-(--accent-color) rounded-lg group-hover:bg-(--primary-color) group-hover:text-white transition-colors duration-250">
+                                                                <FontAwesomeIcon 
+                                                                    icon={"fa-solid fa-file"} 
+                                                                    className="text-(--secondary-color) group-hover:text-white transition-colors duration-250" 
+                                                                />
+                                                            </div>
+                                                            <div className="flex-1 min-w-0">
+                                                                <div className="font-semibold text-gray-800 truncate">File {index + 1}</div>
+                                                                <div className="mt-1 text-xs text-gray-500">Click to view</div>
+                                                            </div>
+                                                            <FontAwesomeIcon 
+                                                                icon={"fa-solid fa-chevron-right"} 
+                                                                className="text-gray-400 group-hover:text-(--primary-color) group-hover:translate-x-1 transition-all duration-250" 
+                                                            />
                                                         </button>
                                                     ))
                                                 ) : (
@@ -148,14 +174,27 @@ const ApplicationReview = () => {
                                                 )
                                             ) : value ? (
                                                 <button
-                                                    className="w-full p-2 text-sm text-left border rounded-md cursor-pointer hover:bg-gray-100"
-                                                    onClick={async () =>{
-                                                        // setSelectedFile(BASE_URL + value)
+                                                    // key={index}
+                                                    className="flex items-center w-full px-4 py-4 text-left bg-white border border-gray-200 rounded-xl cursor-pointer transition-all duration-250 hover:border-(--primary-color) hover:translate-y-[-2px] active:translate-y-0 group"
+                                                    onClick={async () => {
                                                         setIsModelOpen(true);
                                                         setFileUrl(await fetchFile(value));
                                                     }}
                                                 >
-                                                    📄 View File
+                                                    <div className="flex items-center justify-center w-10 h-10 mr-4 bg-(--accent-color) rounded-lg group-hover:bg-(--primary-color) group-hover:text-white transition-colors duration-250">
+                                                        <FontAwesomeIcon 
+                                                            icon={"fa-solid fa-file"} 
+                                                            className="text-(--secondary-color) group-hover:text-white transition-colors duration-250" 
+                                                        />
+                                                    </div>
+                                                    <div className="flex-1 min-w-0">
+                                                        <div className="font-semibold text-gray-800 truncate">Preview File</div>
+                                                        <div className="mt-1 text-xs text-gray-500">Click to view</div>
+                                                    </div>
+                                                    <FontAwesomeIcon 
+                                                        icon={"fa-solid fa-chevron-right"} 
+                                                        className="text-gray-400 group-hover:text-(--primary-color) group-hover:translate-x-1 transition-all duration-250" 
+                                                    />
                                                 </button>
                                             ) : (
                                                 <p className="text-xs italic text-gray-400">
@@ -170,38 +209,71 @@ const ApplicationReview = () => {
 
                     {/* Iframe Modal */}
                     {isModelOpen && (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-                            <div className="relative w-11/12 max-w-4xl bg-white shadow-xl rounded-2xl h-5/6">
-                                {/* Close button */}
-                                <button
-                                    onClick={() => {
-                                        URL.revokeObjectURL(fileUrl);
-                                        setFileUrl("");
-                                        setIsModelOpen(false);
-                                    }}
-                                    className="absolute px-3 py-1 text-white bg-red-500 rounded-md cursor-pointer top-3 right-5"
-                                >
-                                    <FontAwesomeIcon icon="fa-solid fa-xmark" />
-                                </button>
+                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+                            <div className="relative flex flex-col w-11/12 max-w-4xl bg-white shadow-2xl rounded-2xl h-11/12">
+                                {/* Header with close button */}
+                                <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                                    <h3 className="text-lg font-semibold text-(--secondary-color)">File Preview</h3>
+                                    <button
+                                        onClick={() => {
+                                            URL.revokeObjectURL(fileUrl);
+                                            setFileUrl("");
+                                            setIsModelOpen(false);
+                                        }}
+                                        className="flex items-center justify-center w-10 h-10 text-(--secondary-color) transition-all duration-200 bg-(--accent-color) rounded-full cursor-pointer hover:bg-red-500 hover:text-white hover:scale-110"
+                                    >
+                                        <FontAwesomeIcon icon="fa-solid fa-xmark" size="lg" />
+                                    </button>
+                                </div>
 
-                                {!fileLoading ? fileUrl.match(/\.(jpeg|jpg|png|png|gif)$/i) ? (
-                                    <div className="w-full h-full p-5 overflow-auto">
-                                        <img
-                                            src={fileUrl}
-                                            alt="Preview"
-                                            className="object-contain w-full h-auto rounded-md"
-                                        />
+                                {/* Content area */}
+                                <div className="flex-1 overflow-hidden">
+                                    {!fileLoading ? (
+                                        fileUrl.match(/\.(jpeg|jpg|png|gif|webp|svg)$/i) ? (
+                                            <div className="flex items-center justify-center w-full h-full p-6">
+                                                <img
+                                                    src={fileUrl}
+                                                    alt="Preview"
+                                                    className="object-contain max-w-full max-h-full rounded-lg shadow-md"
+                                                />
+                                            </div>
+                                        ) : (
+                                            <div className="w-full h-full">
+                                                <iframe
+                                                    src={fileUrl}
+                                                    className="w-full h-full border-0"
+                                                    title="Document Preview"
+                                                    loading="lazy"
+                                                />
+                                            </div>
+                                        )
+                                    ) : (
+                                        <div className="flex flex-col items-center justify-center h-full space-y-4">
+                                            <div className="w-12 h-12 border-4 border-(--primary-color) border-t-transparent rounded-full animate-spin" style={{animationDuration: "0.8s"}}></div>
+                                            <p className="text-gray-600">Loading preview...</p>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Footer with additional actions */}
+                                <div className="flex items-center justify-between px-6 py-4 border-t border-gray-200 bg-gray-50 rounded-b-2xl">
+                                    <span className="text-sm text-gray-500">
+                                        {fileUrl.match(/\.(jpeg|jpg|png|gif|webp|svg)$/i) ? 'Image' : 'Document'} Preview
+                                    </span>
+                                    <div className="flex space-x-3">
+                                        <button
+                                            onClick={() => {
+                                                const link = document.createElement('a');
+                                                link.href = fileUrl;
+                                                link.download = 'download';
+                                                link.click();
+                                            }}
+                                            className="px-4 py-2 text-sm font-medium text-white bg-(--primary-color) rounded-sm hover:bg-(--accent-color) hover:text-(--secondary-color) duration-200 cursor-pointer"
+                                        >
+                                            Download
+                                        </button>
                                     </div>
-                                ) : (
-                                    <iframe
-                                        src={fileUrl}
-                                        className="w-full h-full mx-auto rounded-md"
-                                        title="Document Preview"
-                                    />
-                                ) : 
-                                <div className="flex flex-col items-center justify-center h-full">
-                                    <div className="w-12 h-12 mb-4 border-4 border-(--primary-color) rounded-full border-t-white animate-spin"></div>
-                                </div>}
+                                </div>
                             </div>
                         </div>
                     )}
