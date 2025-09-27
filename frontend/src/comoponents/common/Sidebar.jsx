@@ -36,7 +36,7 @@ const Sidebar = () => {
 
   return (
     <aside className="fixed left-0 h-full p-5 pr-2 text-center text-white min-w-fit 2xl:relative z-9 rounded-2xl">
-        <div className="h-full px-3 py-10 bg-white rounded-lg shadow-md" >
+        <div className="h-full px-3 py-10 bg-gradient-to-tr from-(--accent-color) via-white to-white rounded-lg shadow-md" >
             <div>
               <img src={homeAssets.logo} alt="Logo" className="mb-10 ml-5 rounded-lg w-30"/>
               <button className="cursor-pointer whitespace-nowrap px-5 py-3 bg-(--primary-color) m-5 mb-3 rounded-md text-sm flex items-center gap-5 border-2 hover:bg-(--accent-color) hover:text-(--secondary-color) hover:font-normal transition-all duration-250 hover:border-(--primary-color) hover:translate-y-[-2px] active:translate-y-0 group">New Application <FontAwesomeIcon icon="fa-solid fa-plus" /></button>

@@ -190,51 +190,76 @@ const AdminAllApplications = () => {
 
             {/* Assignment Dropdown/Modal */}
             {selectedApplication && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-                    <div className="bg-white p-5 rounded-lg shadow-md w-[430px]">
-                        <div className="flex flex-col items-center justify-center mb-5">
-                            <div className="w-15 h-15 flex items-center justify-center rounded-full bg-(--accent-color) mb-3">
-                                <FontAwesomeIcon icon="user-tie" className="text-(--primary-color) text-4xl" />
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+                    <div className="w-full max-w-md overflow-hidden bg-white shadow-xl rounded-2xl">
+                        {/* Header Section */}
+                        <div className="px-6 py-8 text-center bg-gradient-to-t from-white to-(--accent-color)">
+                            <div className="flex justify-center mb-4">
+                                <div className="flex items-center justify-center w-16 h-16 bg-white border-4 border-blue-100 rounded-full shadow-sm">
+                                    <FontAwesomeIcon 
+                                        icon="fa-solid fa-user-tie" 
+                                        className="text-2xl text-(--primary-color)" 
+                                    />
+                                </div>
                             </div>
-                            {/* <div className="flex flex-col justify-center"> */}
-                                <h3 className="text-xl font-semibold text-(--secondary-color) mb-2">Assign to Agent</h3>
-                                <p className="m-0 mb-3 text-sm">Assign this application to an agent as a task</p>
-                            {/* </div> */}
+                            <h3 className="mb-2 text-2xl font-bold text-gray-900">Assign to Agent</h3>
+                            <p className="text-sm leading-relaxed text-gray-600">
+                                Assign this application to an agent as a task
+                            </p>
                         </div>
-                        <select 
-                            className="w-full p-3 mb-4 border rounded"
-                            value={selectedAgent}
-                            onChange={(e) => setSelectedAgent(e.target.value)}
-                            disabled={assigning}
-                        >
-                            <option value="">Select agent</option>
-                            {agents.map((agent) => (
-                                <option key={agent._id} value={agent._id}>
-                                    {agent.firstName + ' ' + agent.lastName} ({agent.email})
-                                </option>
-                            ))}
-                        </select>
-                        
-                        <div className="flex gap-2">
-                            <button 
-                                className="flex-1 py-2 text-(--primary-color) border-2 rounded cursor-pointer hover:bg-(--secondary-color) hover:text-white duration-200"
-                                onClick={() => {
-                                    setSelectedApplication(null);
-                                    setSelectedAgent("");
-                                }}
-                                disabled={assigning}
-                            >
-                                Cancel
-                            </button>
-                            <button 
-                                className={`flex-1 py-2 rounded text-white ${
-                                    selectedAgent ? "bg-(--primary-color) cursor-pointer hover:opacity-80 duration-200" : "bg-gray-400 cursor-not-allowed"
-                                }`}
-                                onClick={assignApplication}
-                                disabled={!selectedAgent || assigning}
-                            >
-                                {assigning ? "Assigning..." : "Assign"}
-                            </button>
+
+                        {/* Content Section */}
+                        <div className="px-6 py-6">
+                            <div className="mb-6">
+                                <label className="block mb-2 text-sm font-medium text-gray-700">
+                                    Select Agent
+                                </label>
+                                <select 
+                                    className="w-full px-4 py-3 transition-all duration-200 bg-white border border-gray-300 rounded-lg appearance-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                    value={selectedAgent}
+                                    onChange={(e) => setSelectedAgent(e.target.value)}
+                                    disabled={assigning}
+                                >
+                                    <option value="">Choose an agent...</option>
+                                    {agents.map((agent) => (
+                                        <option key={agent._id} value={agent._id}>
+                                            {agent.firstName} {agent.lastName} • {agent.email}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            
+                            {/* Action Buttons */}
+                            <div className="flex gap-3">
+                                <button 
+                                    className="flex-1 px-4 py-3 font-medium text-gray-700 transition-all duration-200 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    onClick={() => {
+                                        setSelectedApplication(null);
+                                        setSelectedAgent("");
+                                    }}
+                                    disabled={assigning}
+                                >
+                                    Cancel
+                                </button>
+                                <button 
+                                    className={`flex-1 px-4 py-3 text-white font-medium rounded-lg transition-all duration-200 ${
+                                        selectedAgent && !assigning 
+                                            ? "bg-(--primary-color) cursor-pointer hover:opacity-80 active:scale-95" 
+                                            : "bg-gray-300 cursor-not-allowed"
+                                    }`}
+                                    onClick={assignApplication}
+                                    disabled={!selectedAgent || assigning}
+                                >
+                                    {assigning ? (
+                                        <span className="flex items-center justify-center gap-2">
+                                            <div className="w-4 h-4 border-2 border-white rounded-full border-t-transparent animate-spin"></div>
+                                            Assigning...
+                                        </span>
+                                    ) : (
+                                        "Assign"
+                                    )}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
