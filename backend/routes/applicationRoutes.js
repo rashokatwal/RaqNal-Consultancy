@@ -279,7 +279,6 @@ router.get("/files/:applicationId/:filename", verifyToken, async (req, res) => {
       `${req.params.applicationId}_`,
       req.params.filename
     );
-    // console.log(filePath);
 
 
     if (!fs.existsSync(filePath)) {

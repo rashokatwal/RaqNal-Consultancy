@@ -25,7 +25,6 @@ const storage = multer.diskStorage({
       cb(null, fileName);
 
       // ✅ Generate thumbnail only for passportPhoto
-      console.log(file.fieldname, file.mimetype);
       if (file.fieldname === "passportPhoto" && ["image/jpeg", "image/png"].includes(file.mimetype)) {
         const folderName = `${req.params.applicantId}_`;
         const uploadPath = path.join("uploads", "applicantDocs", folderName);
@@ -37,7 +36,6 @@ const storage = multer.diskStorage({
         setTimeout(() => {
           this.generateThumbnailWithRetry(originalPath, thumbPath, req)
             .then(() => {
-              console.log(`✅ Thumbnail created: ${thumbPath}`);
               if (!req.passportPhotoThumbnail) req.passportPhotoThumbnail = thumbFileName;
             })
             .catch(err => {

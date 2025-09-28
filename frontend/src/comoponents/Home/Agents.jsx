@@ -51,7 +51,7 @@ const Agents = () => {
                     <div className="flex items-center justify-start gap-5 px-6 py-5">
                         <div className="w-full text-center">
                             <h3 className="text-(--secondary-color) font-bold mb-1">
-                                James Butler
+                                Lomax W. Sirleaf
                             </h3>
                             <p className="text-[0.9em]">
                                 Agents Coordinator
