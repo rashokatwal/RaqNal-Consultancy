@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
+const User = require('../models/user');
 
-const verifyToken = (req, res, next) => {
+const verifyToken = async (req, res, next) => {
   const authHeader = req.headers["authorization"];
 
   if (!authHeader) {
@@ -15,7 +16,14 @@ const verifyToken = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded; // attach user payload to request
+
+    // ✅ fetch the user from DB and attach to req.user
+    const user = await User.findById(decoded.id).select("-password"); // exclude password for security
+    if (!user) {
+      return res.status(401).json({ message: "User not found" });
+    }
+
+    req.user = user; // attach full user document (with role)
     next();
   } catch (error) {
     return res.status(403).json({ message: "Invalid or expired token" });

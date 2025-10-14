@@ -144,6 +144,7 @@ const MainLayout = () => {
                 <Route path="applications" element={<AgentApplications />} />
                 <Route path="tasks" element={<AgentTasks />} />
                 <Route path="profile" element={<ProfilePage />} />
+                <Route path="application/:id" element={<ApplicationReview />} />
                 <Route path="*" element={<Navigate to="/agent/dashboard" />} />
               </Route>
             </Route>

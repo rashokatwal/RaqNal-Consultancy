@@ -5,6 +5,7 @@ const verifyToken = require("../middleware/verifyToken.js");
 const User = require('../models/user.js');
 const fs = require("fs");
 const path = require('path');
+const { requireAdmin, requireAgent, checkApplicationAccess } = require("../middleware/authorization.js");
 
 const router = express.Router();
 
@@ -177,18 +178,24 @@ async function cleanupUploadedFiles(files, applicantId) {
 router.get('/applications/all', verifyToken, async (req, res) => {
   try {
     let { page, limit } = req.query;
+    const user = req.user;
 
     page = parseInt(page);
     limit = parseInt(limit);
 
     const skip = (page - 1) * limit;
 
-    const applications = await Application.find({}, "_id fullName email preferredCountry status createdAt assignedTo files.passportPhotoThumbnail")
+    const filter = user.role === "admin" ? {} : { assignedTo: user._id };
+
+    const applications = await Application.find(
+      filter,
+      "_id fullName email preferredCountry status createdAt assignedTo files.passportPhotoThumbnail"
+    )
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
-      .populate("assignedTo", "firstName lastName email")
-      ;
+      .populate("assignedTo", "firstName lastName email");
+
 
     const total = await Application.countDocuments();
 
@@ -203,7 +210,7 @@ router.get('/applications/all', verifyToken, async (req, res) => {
   }
 })
 
-router.get('/applications/assigned', verifyToken, async (req, res) => {
+router.get('/applications/assigned', verifyToken, requireAdmin, async (req, res) => {
   try {
     let { page, limit } = req.query;
 
@@ -232,7 +239,37 @@ router.get('/applications/assigned', verifyToken, async (req, res) => {
   }
 })
 
-router.get('/application/:id', verifyToken, async (req, res) => {
+router.get('/applications', verifyToken, async (req, res) => {
+  try {
+    let { page, limit } = req.query;
+    const id = req.params.id;
+
+    page = parseInt(page);
+    limit = parseInt(limit);
+
+    const skip = (page - 1) * limit;
+
+    const applications = await Application.find({assignedTo: id}, "_id fullName email preferredCountry status createdAt assignedTo files.passportPhotoThumbnail")
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .populate("assignedTo", "firstName lastName email")
+      ;
+
+    const total = await Application.countDocuments();
+
+    res.json({
+      applications,
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Server error", error });
+  }
+})
+
+router.get('/application/:id', verifyToken, checkApplicationAccess, async (req, res) => {
   try {
 
     const application = await Application.findById(req.params.id);
@@ -250,7 +287,7 @@ router.get('/application/:id', verifyToken, async (req, res) => {
 })
 
 
-router.put("/application/:id/assign", async (req, res) => {
+router.put("/application/:id/assign", verifyToken, requireAdmin, async (req, res) => {
   try {
     const { agentId } = req.body;
     const updatedApp = await Application.findByIdAndUpdate(
@@ -265,7 +302,7 @@ router.put("/application/:id/assign", async (req, res) => {
   }
 });
 
-router.get("/files/:applicationId/:filename", verifyToken, async (req, res) => {
+router.get("/files/:id/:filename", verifyToken, checkApplicationAccess, async (req, res) => {
   try {
     // const user = req.user;
     // if (user.role !== "admin") {
@@ -276,7 +313,7 @@ router.get("/files/:applicationId/:filename", verifyToken, async (req, res) => {
       __dirname,
       "..",
       "uploads/applicantDocs",
-      `${req.params.applicationId}_`,
+      `${req.params.id}_`,
       req.params.filename
     );
 
