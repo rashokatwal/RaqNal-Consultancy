@@ -11,7 +11,6 @@ const ThumbnailImage = ({ filename, applicantId }) => {
             const res = await authRequestHandler.get(`/files/${id}/${fileName}`, {
                 responseType: "blob",
             });
-            console.log(res.data);
             return(URL.createObjectURL(res.data));
         } catch (err) {
             console.error("Failed to fetch file", err);
