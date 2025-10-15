@@ -18,7 +18,6 @@ const checkApplicationAccess = async (req, res, next) => {
   try {
     const user = req.user;
     const appId = req.params.id; // assuming the route has /applications/:id
-    console.log("Checking access for user:", user._id, "to application:", appId);
 
     // Admins can access everything
     if (user.role === "admin") {
