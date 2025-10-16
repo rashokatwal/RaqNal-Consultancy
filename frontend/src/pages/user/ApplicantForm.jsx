@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser, faCalendar, faVenusMars, faEnvelope, faPhone, faMapMarkerAlt, faGraduationCap, faUniversity, faCalendarCheck, faGlobe, faBook, faClock, faCheckCircle, faImage, faPassport, faFile, faCertificate, faFolderOpen, faFileAlt, faFolder, faCheck, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faUser, faCalendar, faVenusMars, faEnvelope, faPhone, faMapMarkerAlt, faGraduationCap, faUniversity, faCalendarCheck, faGlobe, faBook, faClock, faCheckCircle, faImage, faPassport, faFile, faCertificate, faFolderOpen, faFileAlt, faFolder, faCheck, faXmark, faExclamationCircle } from '@fortawesome/free-solid-svg-icons';
 import { AnimatePresence, motion } from "framer-motion";
 import coverImage from '../../assets/coverImage.png';
 import PageWrapper from "../../comoponents/PageWrapper";
@@ -15,18 +15,21 @@ const InputField = ({ icon, label, name, errors, touched, ...props }) => (
       <FontAwesomeIcon 
         icon={icon} 
         className={`absolute transform -translate-y-1/2 left-3 top-1/2 ${
-          errors?.[name] ? 'text-(--error-color) -translate-y-4' : 'text-gray-400'
+          errors?.[name] ? 'text-(--error-color) -translate-y-5.5' : 'text-gray-400'
         }`} 
       />
       <input 
         name={name}
-        className={`w-full pl-10 px-5 py-2 border-2 rounded-md focus:border-(--secondary-color) duration-200 ${
-          errors?.[name] ? 'border-(--error-color)' : 'border-gray-300'
-        }`}
+        className={`w-full pl-12 pr-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-(--secondary-color) focus:border-(--secondary-color) transition-all duration-200 ${
+          errors?.[name] ? 'border-red-300 bg-red-50' : 'border-gray-300 hover:border-gray-400'
+        }`} 
         {...props}
       />
       {touched?.[name] && errors?.[name] && (
-        <p className="mt-1 text-xs text-(--error-color)">{errors[name]}</p>
+        <p className="mt-3 text-xs text-(--error-color) flex items-start gap-2">
+          <FontAwesomeIcon icon={faExclamationCircle} className="text-sm" />
+          {errors[name]}
+        </p>
       )}
     </div>
   </div>
@@ -50,7 +53,10 @@ const TextAreaField = ({ icon, label, name, errors, touched, ...props }) => (
         {...props}
       />
       {touched?.[name] && errors?.[name] && (
-        <p className="mt-1 text-xs text-(--error-color)">{errors[name]}</p>
+        <p className="mt-2 text-xs text-(--error-color) flex items-start gap-2">
+          <FontAwesomeIcon icon={faExclamationCircle} className="text-sm" />
+          {errors[name]}
+        </p>
       )}
     </div>
   </div>
@@ -421,60 +427,127 @@ const ApplicantForm = () => {
 
   return (
     <PageWrapper>
-      <div className="max-w-3xl p-6 mx-auto my-10 bg-white rounded-md sm:shadow-md">
-        <img src={coverImage} alt="Study Abroad" className="object-cover w-full h-48 mb-6 rounded-md" />
+      <div className="max-w-4xl p-8 mx-auto my-12 bg-white border border-gray-100 shadow-lg rounded-xl">
+  <div className="mb-8 text-center">
+    <img src={coverImage} alt="Study Abroad" className="object-cover w-full h-56 mb-8 rounded-lg shadow-md" />
+    <h1 className="mb-2 text-3xl font-bold text-gray-800">Study Abroad Application</h1>
+    <p className="text-lg text-gray-600">Complete your application in simple steps</p>
+  </div>
 
-        {/* Step Progress Bar */}
-        <div className="flex items-center justify-between mb-8">
-          {steps.map((label, index) => {
-            const current = index + 1;
-            const isActive = step === current;
-            const isCompleted = step > current;
-            return (
-              <div key={label} className="relative flex flex-col flex-1 text-center">
-                <div className={`mx-auto h-8 w-8 flex items-center justify-center rounded-full border-2 text-sm font-semibold z-10 ${
-                  isActive ? 'bg-(--secondary-color) text-white border-(--secondary-color)' : isCompleted ? 'bg-(--primary-color) text-white border-(--primary-color)' : 'text-gray-400 border-gray-300 bg-white'
+  {/* Enhanced Step Progress Bar */}
+  <div className="relative mb-12">
+    <div className="flex items-center justify-between">
+      {steps.map((label, index) => {
+        const current = index + 1;
+        const isActive = step === current;
+        const isCompleted = step > current;
+        const isUpcoming = step < current;
+        
+        return (
+          <div key={label} className="relative flex flex-col items-center flex-1">
+            {/* Connection Line */}
+            {index < steps.length - 1 && (
+              <div className={`absolute top-4 left-1/2 w-full h-1 z-0 ${
+                isCompleted ? 'bg-gradient-to-r from-(--primary-color) to-(--secondary-color)' : 
+                isActive ? 'bg-gradient-to-r from-(--primary-color) to-gray-300' : 
+                'bg-gray-200'
+              }`} />
+            )}
+            
+            {/* Step Circle */}
+            <div className={`relative z-10 flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300 ${
+              isActive 
+                ? 'bg-(--secondary-color) border-(--secondary-color) shadow-lg scale-110' 
+                : isCompleted 
+                ? 'bg-(--primary-color) border-(--primary-color) shadow-md' 
+                : 'bg-white border-gray-300'
+            }`}>
+              {isCompleted ? (
+                <FontAwesomeIcon icon={faCheckCircle} className="text-sm text-white" />
+              ) : (
+                <span className={`text-sm font-semibold ${
+                  isActive ? 'text-white' : 'text-gray-500'
                 }`}>
-                  {isCompleted ? <FontAwesomeIcon icon={faCheckCircle} /> : current}
-                </div>
-                <p className={`mt-2 text-xs font-medium ${isActive ? 'text-(--secondary-color)' : 'text-gray-400'}`}>{label}</p>
-                {index < steps.length - 1 && (
-                  <div className={`absolute top-4 left-1/2 right-0 h-0.5 ${step > current ? 'bg-(--primary-color)' : 'bg-gray-300'} z-0`} style={{ width: '100%' }} />
-                )}
-              </div>
-            );
-          })}
-        </div>
+                  {current}
+                </span>
+              )}
+            </div>
+            
+            {/* Step Label */}
+            <p className={`mt-3 text-sm font-medium transition-colors duration-200 ${
+              isActive ? 'text-(--secondary-color) font-semibold' : 
+              isCompleted ? 'text-(--primary-color)' : 
+              'text-gray-400'
+            }`}>
+              {label}
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
 
-        <form 
-          onSubmit={handleSubmit} 
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && step < steps.length) {
-              e.preventDefault();
-              nextStep();
-            }
-          }}
+  <form 
+    onSubmit={handleSubmit} 
+    onKeyDown={(e) => {
+      if (e.key === 'Enter' && step < steps.length) {
+        e.preventDefault();
+        nextStep();
+      }
+    }}
+    className="p-8 border border-gray-200 rounded-lg bg-gray-50"
+  >
+    <AnimatePresence mode="wait">
+      {step === 1 && (
+        <motion.div
+          key="step1"
+          variants={stepVariants}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          className="space-y-6"
         >
-          <AnimatePresence mode="wait">
-            {step === 1 && (
-              <motion.div
-                key="step1"
-                variants={stepVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="space-y-5"
-              >
-                <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Personal Information</h2>
-                <InputField icon={faUser} type="text" name="fullName" label={"Full Name"} placeholder="Full Name" value={formData.fullName} onChange={handleChange} onBlur={() => setTouched({...touched, fullName: true})} errors={errors} touched={touched} required />
-                <InputField icon={faCalendar} type="date" name="dob" label={"Date of Birth"} value={formData.dob} onChange={handleChange} onBlur={() => setTouched({...touched, dob: true})} errors={errors} touched={touched} required />
-                <div>
-                  <p className="mb-1 text-xs font-medium">Gender<span className="text-sm text-(--error-color)">*</span></p>
-                  <div className="relative">
+          <div className="mb-8">
+            <h2 className="mb-3 text-2xl font-bold text-gray-800">Personal Information</h2>
+            <p className="text-gray-600">Please provide your basic personal details</p>
+          </div>
+          
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <InputField 
+              icon={faUser} 
+              type="text" 
+              name="fullName" 
+              label="Full Name" 
+              placeholder="Enter your full name" 
+              value={formData.fullName} 
+              onChange={handleChange} 
+              onBlur={() => setTouched({...touched, fullName: true})} 
+              errors={errors} 
+              touched={touched} 
+              required 
+            />
+            
+            <InputField 
+              icon={faCalendar} 
+              type="date" 
+              name="dob" 
+              label="Date of Birth" 
+              value={formData.dob} 
+              onChange={handleChange} 
+              onBlur={() => setTouched({...touched, dob: true})} 
+              errors={errors} 
+              touched={touched} 
+              required 
+            />
+          </div>
+          
+          <div className="max-w-md">
+            <p className="mb-1 text-xs font-medium">Gender<span className="ml-1 text-red-500">*</span></p>
+            <div className="relative">
                     <FontAwesomeIcon 
                       icon={faVenusMars} 
                       className={`absolute transform -translate-y-1/2 left-3 top-1/2 ${
-                        errors.gender ? 'text-(--error-color) -translate-y-4' : 'text-gray-400'
+                        errors.gender ? 'text-(--error-color) -translate-y-5.5' : 'text-gray-400'
                       }`} 
                     />
                     <select 
@@ -482,9 +555,9 @@ const ApplicantForm = () => {
                       value={formData.gender} 
                       onChange={handleChange}
                       onBlur={() => setTouched({...touched, gender: true})}
-                      className={`w-full pl-10 p-3 px-5 py-2 border-2 rounded-md focus:border-(--secondary-color) duration-200 ${
-                        errors.gender ? 'border-(--error-color)' : 'border-gray-300'
-                      }`} 
+                      className={`w-full pl-12 pr-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-(--secondary-color) focus:border-(--secondary-color) transition-all duration-200 ${
+                  errors.gender ? 'border-red-300 bg-red-50' : 'border-gray-300 hover:border-gray-400'
+                }`} 
                       required
                     >
                       <option value="">Select Gender</option>
@@ -493,166 +566,347 @@ const ApplicantForm = () => {
                       <option value="Other">Other</option>
                     </select>
                     {touched.gender && errors.gender && (
-                      <p className="mt-1 text-xs text-(--error-color)">{errors.gender}</p>
+                      <p className="mt-3 text-xs text-(--error-color) flex items-start gap-2">
+                        <FontAwesomeIcon icon={faExclamationCircle} className="text-sm" />
+                        {errors.gender}
+                      </p>
                     )}
                   </div>
-                </div>
-              </motion.div>
-            )}
-
-            {step === 2 && (
-              <motion.div
-                key="step2"
-                variants={stepVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="space-y-5"
-              >
-                <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Contact Details</h2>
-                <InputField icon={faEnvelope} type="email" name="email" label={"Email"} placeholder="Email" value={formData.email} onChange={handleChange} onBlur={() => setTouched({...touched, email: true})} errors={errors} touched={touched} required />
-                <InputField icon={faPhone} type="text" name="phone" label="Phone" placeholder="Phone Number" value={formData.phone} onChange={handleChange} onBlur={() => setTouched({...touched, phone: true})} errors={errors} touched={touched} required />
-                <TextAreaField icon={faMapMarkerAlt} name="address" label="Address" placeholder="Address" value={formData.address} onChange={handleChange} onBlur={() => setTouched({...touched, address: true})} errors={errors} touched={touched} required />
-              </motion.div>
-            )}
-
-            {step === 3 && (
-              <motion.div
-                key="step3"
-                variants={stepVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="space-y-5"
-              >
-                <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Academic Background</h2>
-                <InputField icon={faGraduationCap} type="text" name="highestQualification" label={"Highest Qualification"} placeholder="Highest Qualification" value={formData.highestQualification} onChange={handleChange} onBlur={() => setTouched({...touched, highestQualification: true})} errors={errors} touched={touched} required />
-                <InputField icon={faUniversity} type="text" name="institution" label={"Institution Name"} placeholder="Institution Name" value={formData.institution} onChange={handleChange} onBlur={() => setTouched({...touched, institution: true})} errors={errors} touched={touched} required />
-                <InputField icon={faCalendarCheck} type="text" name="yearOfPassing" label={"Year of Passing"} placeholder="Year of Passing" value={formData.yearOfPassing} onChange={handleChange} onBlur={() => setTouched({...touched, yearOfPassing: true})} errors={errors} touched={touched} required />
-              </motion.div>
-            )}
-
-            {step === 4 && (
-              <motion.div
-                key="step4"
-                variants={stepVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="space-y-5"
-              >
-                <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Course Preferences</h2>
-                <InputField icon={faGlobe} type="text" name="preferredCountry" label={"Preferred Country"} placeholder="Preferred Country" value={formData.preferredCountry} onChange={handleChange} onBlur={() => setTouched({...touched, preferredCountry: true})} errors={errors} touched={touched} required />
-                <InputField icon={faBook} type="text" name="preferredCourse" label={"Preferred Course"} placeholder="Preferred Course" value={formData.preferredCourse} onChange={handleChange} onBlur={() => setTouched({...touched, preferredCourse: true})} errors={errors} touched={touched} required />
-                <InputField icon={faClock} type="text" name="intake" label={"Intake"} placeholder="Intake Month/Year" value={formData.intake} onChange={handleChange} onBlur={() => setTouched({...touched, intake: true})} errors={errors} touched={touched} required />
-              </motion.div>
-            )}
-
-            {step === 5 && (
-              <motion.div
-                key="step5"
-                variants={stepVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="space-y-6"
-              >
-                <h2 className="text-2xl font-bold mb-6 text-(--secondary-color)">Upload Required Documents</h2>
-
-                {/* Passport Sized Photo */}
-                <FileUploadField name={"passportPhoto"} label={"Passport Sized Photo"} icon={faImage} accept="image/png, image/jpeg" handleChange required/>
-
-                {/* Scanned Passport Copy */}
-                <FileUploadField name={"passportCopy"} label={"Scanned Passport Copy (or any valid ID)"} icon={faPassport} accept="image/png, image/jpeg, .pdf" handleChange required/>
-
-                {/* Academic Transcripts */}
-                <FileUploadField name={"academicTranscripts"} label={"Academic Transcripts (Multiple Files Allowed)"} icon={faFileAlt} accept="image/png, image/jpeg, .pdf" multiple handleChange required/>
-
-                {/* Certificates */}
-                <FileUploadField name={"certificates"} label={"Certificates (Multiple Files Allowed)"} icon={faCertificate} accept="image/png, image/jpeg, .pdf" multiple handleChange required/>
-
-                {/* Other Supporting Documents */}
-                <FileUploadField name={"supportingDocs"} label={"Other Supporting Documents (Multiple Files Allowed)"} icon={faFolderOpen} accept="image/png, image/jpeg, .pdf" multiple handleChange />
-              </motion.div>
-            )}
-
-          </AnimatePresence>
-
-          <div className="flex justify-between mt-8">
-            {step > 1 && (
-              <button 
-                type="button" // Explicitly set to button
-                onClick={prevStep} 
-                className="px-4 py-2 text-(--primary-color) font-bold cursor-pointer"
-              >
-                <FontAwesomeIcon icon="fa-solid fa-arrow-left" className="mr-2" /> Back
-              </button>
-            )}
-            {step < steps.length ? (
-              <button 
-                type="button" // Explicitly set to button
-                onClick={nextStep} 
-                className="ml-auto px-4 py-2 bg-(--primary-color) text-white font-medium rounded hover:opacity-90 duration-200 cursor-pointer"
-              >
-                Next <FontAwesomeIcon icon="fa-solid fa-arrow-right" className="ml-2" />
-              </button>
-            ) : (
-              <button 
-                type="submit" // Only this button submits
-                className="ml-auto px-4 py-2 bg-(--primary-color) text-white rounded hover:opacity-90 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                disabled={submissionStatus.isSubmitting}
-              >
-                Submit <FontAwesomeIcon icon="fa-solid fa-paper-plane" className="ml-2" />
-              </button>
-            )}
           </div>
-        </form>
+        </motion.div>
+      )}
+
+      {step === 2 && (
+        <motion.div
+          key="step2"
+          variants={stepVariants}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          className="space-y-6"
+        >
+          <div className="mb-8">
+            <h2 className="mb-3 text-2xl font-bold text-gray-800">Contact Details</h2>
+            <p className="text-gray-600">How can we reach you?</p>
+          </div>
+          
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <InputField 
+              icon={faEnvelope} 
+              type="email" 
+              name="email" 
+              label="Email Address" 
+              placeholder="your.email@example.com" 
+              value={formData.email} 
+              onChange={handleChange} 
+              onBlur={() => setTouched({...touched, email: true})} 
+              errors={errors} 
+              touched={touched} 
+              required 
+            />
+            
+            <InputField 
+              icon={faPhone} 
+              type="text" 
+              name="phone" 
+              label="Phone Number" 
+              placeholder="+1 (555) 123-4567" 
+              value={formData.phone} 
+              onChange={handleChange} 
+              onBlur={() => setTouched({...touched, phone: true})} 
+              errors={errors} 
+              touched={touched} 
+              required 
+            />
+          </div>
+          
+          <TextAreaField 
+            icon={faMapMarkerAlt} 
+            name="address" 
+            label="Complete Address" 
+            placeholder="Enter your full residential address" 
+            value={formData.address} 
+            onChange={handleChange} 
+            onBlur={() => setTouched({...touched, address: true})} 
+            errors={errors} 
+            touched={touched} 
+            required 
+          />
+        </motion.div>
+      )}
+
+      {step === 3 && (
+        <motion.div
+          key="step3"
+          variants={stepVariants}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          className="space-y-6"
+        >
+          <div className="mb-8">
+            <h2 className="mb-3 text-2xl font-bold text-gray-800">Academic Background</h2>
+            <p className="text-gray-600">Tell us about your educational qualifications</p>
+          </div>
+          
+          <div className="grid grid-cols-1 gap-6">
+            <InputField 
+              icon={faGraduationCap} 
+              type="text" 
+              name="highestQualification" 
+              label="Highest Qualification" 
+              placeholder="e.g., Bachelor of Science, High School Diploma" 
+              value={formData.highestQualification} 
+              onChange={handleChange} 
+              onBlur={() => setTouched({...touched, highestQualification: true})} 
+              errors={errors} 
+              touched={touched} 
+              required 
+            />
+            
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <InputField 
+                icon={faUniversity} 
+                type="text" 
+                name="institution" 
+                label="Institution Name" 
+                placeholder="Name of your school/university" 
+                value={formData.institution} 
+                onChange={handleChange} 
+                onBlur={() => setTouched({...touched, institution: true})} 
+                errors={errors} 
+                touched={touched} 
+                required 
+              />
+              
+              <InputField 
+                icon={faCalendarCheck} 
+                type="text" 
+                name="yearOfPassing" 
+                label="Year of Passing" 
+                placeholder="e.g., 2023" 
+                value={formData.yearOfPassing} 
+                onChange={handleChange} 
+                onBlur={() => setTouched({...touched, yearOfPassing: true})} 
+                errors={errors} 
+                touched={touched} 
+                required 
+              />
+            </div>
+          </div>
+        </motion.div>
+      )}
+
+      {step === 4 && (
+        <motion.div
+          key="step4"
+          variants={stepVariants}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          className="space-y-6"
+        >
+          <div className="mb-8">
+            <h2 className="mb-3 text-2xl font-bold text-gray-800">Course Preferences</h2>
+            <p className="text-gray-600">Where and what would you like to study?</p>
+          </div>
+          
+          <div className="grid grid-cols-1 gap-6">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <InputField 
+                icon={faGlobe} 
+                type="text" 
+                name="preferredCountry" 
+                label="Preferred Country" 
+                placeholder="e.g., United States, Canada, UK" 
+                value={formData.preferredCountry} 
+                onChange={handleChange} 
+                onBlur={() => setTouched({...touched, preferredCountry: true})} 
+                errors={errors} 
+                touched={touched} 
+                required 
+              />
+              
+              <InputField 
+                icon={faBook} 
+                type="text" 
+                name="preferredCourse" 
+                label="Preferred Course" 
+                placeholder="e.g., Computer Science, Business Administration" 
+                value={formData.preferredCourse} 
+                onChange={handleChange} 
+                onBlur={() => setTouched({...touched, preferredCourse: true})} 
+                errors={errors} 
+                touched={touched} 
+                required 
+              />
+            </div>
+            
+            <InputField 
+              icon={faClock} 
+              type="text" 
+              name="intake" 
+              label="Preferred Intake" 
+              placeholder="e.g., Fall 2024, Spring 2025" 
+              value={formData.intake} 
+              onChange={handleChange} 
+              onBlur={() => setTouched({...touched, intake: true})} 
+              errors={errors} 
+              touched={touched} 
+              required 
+            />
+          </div>
+        </motion.div>
+      )}
+
+      {step === 5 && (
+        <motion.div
+          key="step5"
+          variants={stepVariants}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          className="space-y-8"
+        >
+          <div className="mb-8">
+            <h2 className="mb-3 text-2xl font-bold text-gray-800">Required Documents</h2>
+            <p className="text-gray-600">Upload all necessary documents for your application</p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-0">
+            <FileUploadField 
+              name="passportPhoto" 
+              label="Passport Sized Photo" 
+              description="Recent color photograph with white background" 
+              icon={faImage} 
+              accept="image/png, image/jpeg" 
+              handleChange 
+              required 
+            />
+
+            <FileUploadField 
+              name="passportCopy" 
+              label="Scanned Passport Copy" 
+              description="Clear copy of your passport or valid government ID" 
+              icon={faPassport} 
+              accept="image/png, image/jpeg, .pdf" 
+              handleChange 
+              required 
+            />
+
+            <FileUploadField 
+              name="academicTranscripts" 
+              label="Academic Transcripts" 
+              description="Official transcripts from all institutions attended" 
+              icon={faFileAlt} 
+              accept="image/png, image/jpeg, .pdf" 
+              multiple 
+              handleChange 
+              required 
+            />
+
+            <FileUploadField 
+              name="certificates" 
+              label="Certificates & Diplomas" 
+              description="Degree certificates, diplomas, and other qualifications" 
+              icon={faCertificate} 
+              accept="image/png, image/jpeg, .pdf" 
+              multiple 
+              handleChange 
+              required 
+            />
+
+            <FileUploadField 
+              name="supportingDocs" 
+              label="Additional Supporting Documents" 
+              description="Any other relevant documents (recommendation letters, test scores, etc.)" 
+              icon={faFolderOpen} 
+              accept="image/png, image/jpeg, .pdf" 
+              multiple 
+              handleChange 
+            />
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+
+    {/* Enhanced Navigation Buttons */}
+    <div className="flex items-center justify-between pt-8 mt-8 border-t border-gray-200">
+      {step > 1 && (
+        <button 
+          type="button"
+          onClick={prevStep} 
+          className="flex items-center gap-3 px-6 py-3 font-semibold text-(--primary-color) bg-white border border-(--primary-color) rounded-lg hover:bg-(--primary-color) hover:text-white transition-all duration-200 cursor-pointer shadow-sm"
+        >
+          <FontAwesomeIcon icon="fa-solid fa-arrow-left" />
+          Previous
+        </button>
+      )}
+      
+      {step < steps.length ? (
+        <button 
+          type="button"
+          onClick={nextStep} 
+          className="ml-auto flex items-center gap-3 px-8 py-3 bg-(--primary-color) text-white font-semibold rounded-lg hover:bg-(--secondary-color) transition-all duration-200 cursor-pointer shadow-lg shadow-(--primary-color)/25"
+        >
+          Continue
+          <FontAwesomeIcon icon="fa-solid fa-arrow-right" />
+        </button>
+      ) : (
+        <button 
+          type="submit"
+          className="flex items-center gap-3 px-8 py-3 ml-auto font-semibold text-white transition-all duration-200 bg-green-600 rounded-lg shadow-lg cursor-pointer hover:bg-green-700 shadow-green-600/25 disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled={submissionStatus.isSubmitting}
+        >
+          {submissionStatus.isSubmitting ? (
+            <>
+              <div className="w-4 h-4 border-2 border-white rounded-full border-t-transparent animate-spin"></div>
+              Submitting...
+            </>
+          ) : (
+            <>
+              Submit Application
+              <FontAwesomeIcon icon="fa-solid fa-paper-plane" />
+            </>
+          )}
+        </button>
+      )}
+    </div>
+  </form>
+
+  {/* Enhanced Modal */}
+  {submissionStatus.isSubmitting || submissionStatus.step === 'success' || submissionStatus.step === 'error' ? (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+      <div className="relative w-11/12 max-w-md p-8 bg-white border border-gray-200 shadow-2xl rounded-2xl">
+        {/* Loading spinner for creating/uploading */}
+        {(submissionStatus.step === 'creating' || submissionStatus.step === 'uploading') && (
+          <div className="flex flex-col items-center text-center">
+            <div className="w-16 h-16 mb-6 border-4 border-blue-100 rounded-full border-t-blue-600 animate-spin"></div>
+            <h3 className="mb-3 text-xl font-semibold text-gray-800">Processing Your Application</h3>
+            <p className="leading-relaxed text-gray-600">{submissionStatus.message}</p>
+          </div>
+        )}
+
+        {/* Error state */}
+        {submissionStatus.step === 'error' && (
+          <div className="flex flex-col items-center text-center">
+            <div className="flex items-center justify-center w-16 h-16 mb-6 bg-red-100 rounded-full">
+              <FontAwesomeIcon icon={faXmark} className="text-2xl text-red-600" />
+            </div>
+            <h3 className="mb-3 text-xl font-semibold text-gray-800">Submission Error</h3>
+            <p className="mb-6 leading-relaxed text-gray-600">{submissionStatus.message}</p>
+            <button
+              onClick={() => setSubmissionStatus({ isSubmitting: false, step: '', message: '' })}
+              className="px-8 py-3 text-white bg-(--primary-color) rounded-lg hover:bg-(--secondary-color) transition-colors duration-200 font-semibold"
+            >
+              Try Again
+            </button>
+          </div>
+        )}
       </div>
-      {submissionStatus.isSubmitting || submissionStatus.step === 'success' || submissionStatus.step === 'error' ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-          <div className="relative w-11/12 max-w-md p-6 bg-white rounded-lg shadow-xl">
-            {/* Loading spinner for creating/uploading */}
-            {(submissionStatus.step === 'creating' || submissionStatus.step === 'uploading') && (
-              <div className="flex flex-col items-center">
-                <div className="w-12 h-12 mb-4 border-4 border-blue-200 rounded-full border-t-blue-600 animate-spin"></div>
-                <h3 className="mb-2 text-lg font-semibold text-gray-800">Processing</h3>
-                <p className="text-center text-gray-600">{submissionStatus.message}</p>
-              </div>
-            )}
-
-            {/* Success state */}
-            {/* {submissionStatus.step === 'success' && (
-              <div className="flex flex-col items-center">
-                <div className="flex items-center justify-center w-12 h-12 mb-4 bg-green-100 rounded-full">
-                  <FontAwesomeIcon icon={faCheck} className="text-green-600" />
-                </div>
-                <h3 className="mb-2 text-lg font-semibold text-gray-800">Success!</h3>
-                <p className="text-center text-gray-600">{submissionStatus.message}</p>
-              </div>
-            )} */}
-
-            {/* Error state */}
-            {submissionStatus.step === 'error' && (
-              <div className="flex flex-col items-center">
-                <div className="flex items-center justify-center w-12 h-12 mb-4 bg-red-100 rounded-full">
-                  {/* <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg> */}
-                  <FontAwesomeIcon icon={faXmark} className="text-red-600" />
-                </div>
-                <h3 className="mb-2 text-lg font-semibold text-gray-800">Error</h3>
-                <p className="mb-4 text-center text-gray-600">{submissionStatus.message}</p>
-                <button
-                  onClick={() => setSubmissionStatus({ isSubmitting: false, step: '', message: '' })}
-                  className="px-6 py-2 text-white transition-colors bg-(--primary-color) rounded-md hover:opacity-90 duration-200"
-                >
-                  Try Again
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      ) : null}
+    </div>
+  ) : null}
+</div>
     </PageWrapper>
   );
 };

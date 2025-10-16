@@ -29,10 +29,21 @@ const AdminAllApplications = () => {
 
     const currentItems = applications.slice(offset, offset + itemsPerPage);
 
-    const statusColor = {
-        "pending": "bg-[#57606E]",
-        "approved": "bg-[#53AC57]",
-        "rejected": "bg-red-400"
+    const getStatusBadge = (status) => {
+        const statusConfig = {
+            pending: { color: "bg-yellow-100 text-yellow-800 border-yellow-200", icon: "fa-regular fa-clock" },
+            rejected: { color: "bg-red-100 text-red-800 border-red-200", icon: "fa-solid fa-xmark" },
+            approved: { color: "bg-green-100 text-green-800 border-green-200", icon: "fa-solid fa-check" }
+        };
+        
+        const config = statusConfig[status] || statusConfig.pending;
+        
+        return (
+            <span className={`inline-flex items-center\ gap-1 px-3 py-1 text-xs font-medium rounded-full border ${config.color}`}>
+                <FontAwesomeIcon icon={config.icon} className="text-xs" />
+                {status.charAt(0).toUpperCase() + status.slice(1).replace('-', ' ')}
+            </span>
+        );
     };
 
     const handlePageChange = ({ selected }) => {
@@ -128,7 +139,7 @@ const AdminAllApplications = () => {
                             <th className="px-4 py-5 text-left">APPLICANT</th>
                             <th className="px-4 py-5 text-left">COLLEGE</th>
                             <th className="px-4 py-5 text-center">STATUS</th>
-                            <th className="px-4 py-5 text-left">DATE</th>
+                            <th className="px-4 py-5 text-left">CREATED</th>
                             <th className="px-4 py-5 text-left">ASSIGNED TO</th>
                         </tr>
                     </thead>
@@ -173,15 +184,16 @@ const AdminAllApplications = () => {
                                     </div>
                                 </td>
                                 <td className="px-4 py-2">
-                                    <span className="font-medium text-gray-700">
+                                    <span className="font-normal text-gray-600">
                                         {application.preferredCountry}
                                     </span>
                                 </td>
                                 <td className="px-4 py-2">
                                     <div className="flex justify-center">
-                                        <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] text-white font-medium uppercase tracking-wide ${statusColor[application.status]}`}>
+                                        {/* <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] text-white font-medium uppercase tracking-wide ${statusColor[application.status]}`}>
                                             {application.status}
-                                        </span>
+                                        </span> */}
+                                        {getStatusBadge(application.status)}
                                     </div>
                                 </td>
                                 <td className="px-4 py-2">
@@ -219,7 +231,7 @@ const AdminAllApplications = () => {
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
                     <div className="w-full max-w-lg overflow-hidden bg-white shadow-xl rounded-2xl">
                         {/* Header Section */}
-                        <div className="px-6 py-6 text-center bg-gradient-to-t from-white to-(--accent-color)">
+                        <div className="px-6 py-6 text-center">
                             <div className="flex justify-center mb-4">
                                 <div className="flex items-center justify-center bg-white border-2 border-blue-200 rounded-full shadow-sm w-15 h-15">
                                     <FontAwesomeIcon 
@@ -235,7 +247,7 @@ const AdminAllApplications = () => {
                         </div>
 
                         {/* Content Section */}
-                        <div className="px-6 pt-6 max-h-[55vh] overflow-y-auto">
+                        <div className="px-6 pt-6 max-h-[55vh] overflow-y-auto [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:bg-(--primary-color) [&::-webkit-scrollbar-track]:bg-(--accent-color) [&::-webkit-scrollbar-thumb]:rounded-full">
                             {/* Task Title */}
                             <div className="mb-4">
                                 <label className="block mb-2 text-sm font-bold text-(--secondary-color)">
