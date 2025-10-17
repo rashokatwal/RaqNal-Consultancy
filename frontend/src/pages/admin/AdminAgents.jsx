@@ -63,10 +63,33 @@ const AdminAgents = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {loading ? <div className="absolute top-[50%] left-[50%] translate-[-50%]">Loading...</div> : null}
-                        {error ? <div className="absolute top-[50%] left-[50%] translate-[-50%]">{error}</div> : null}
+                        {loading ? 
+                            <tr>
+                                <td  className="absolute top-[50%] left-[50%] translate-[-50%]" colSpan="6">Loading...</td>
+                            </tr>
+                        : 
+                            null
+                        }
+                        {error ? 
+                            <tr>
+                                <td  className="absolute top-[50%] left-[50%] translate-[-50%]" colSpan="6">{error}</td>
+                            </tr>
+                        : 
+                            null
+                        }
                         {/* Sample data, replace with actual data */}
-                        {agents.map((agent, index) => (
+                        {agents.length === 0 ?
+                            <tr>
+                                <td colSpan="6" className="px-4 py-8 absolute top-[50%] left-[50%] translate-[-50%] text-center">
+                                    <FontAwesomeIcon icon="fa-solid fa-user-tie" className="mb-3 text-3xl text-gray-400" />
+                                    <p className="mb-1 text-gray-500">No agents found</p>
+                                    <p className="text-sm text-gray-400">
+                                        No agents have been formed yet.
+                                    </p>
+                                </td>
+                            </tr>
+                        :
+                        agents.map((agent, index) => (
                             <tr key={index} className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200">
                                 <td className="px-4 py-2">{agent._id}</td>
                                 <td className="flex items-center gap-3 p-4">

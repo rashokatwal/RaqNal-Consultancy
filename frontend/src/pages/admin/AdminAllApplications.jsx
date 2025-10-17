@@ -148,10 +148,25 @@ const AdminAllApplications = () => {
                             <ApplicationsSkeleton key={index} />
                           )) 
                         }
-                        {error && (
-                            <tr><td className="absolute top-[50%] left-[50%] translate-[-50%]">{error}</td></tr>
-                        )}
-                        {currentItems.map((application, index) => (
+                        {error ? 
+                            <tr>
+                                <td  className="absolute top-[50%] left-[50%] translate-[-50%]" colSpan="6">{error}</td>
+                            </tr>
+                        : 
+                            null
+                        }
+                        {currentItems.length === 0 ?
+                            <tr>
+                                <td colSpan="6" className="px-4 py-8 absolute top-[50%] left-[50%] translate-[-50%] text-center">
+                                    <FontAwesomeIcon icon="fa-solid fa-inbox" className="mb-3 text-3xl text-gray-400" />
+                                    <p className="mb-1 text-gray-500">No applications found</p>
+                                    <p className="text-sm text-gray-400">
+                                        No applications have been submitted yet.
+                                    </p>
+                                </td>
+                            </tr>
+                        :
+                        currentItems.map((application, index) => (
                             <tr 
                                 key={index}
                                 className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200"
