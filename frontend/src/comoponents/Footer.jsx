@@ -73,7 +73,7 @@ const Footer = () => {
             <h3 className="mb-4 text-sm font-semibold text-white md:mb-6">Get In Touch</h3>
             <div className="space-y-3 md:space-y-4">
                 {contactItems.map((item, index) => (
-                    <div key={index} className="flex items-start gap-3 text-sm font-normal">
+                    <div key={index} className="flex items-start gap-3 text-sm">
                         <FontAwesomeIcon icon={item.icon} aria-hidden="true" className="text-(--primary-color) text-sm mt-0.5 flex-shrink-0" />
                         {item.content}
                     </div>
@@ -90,7 +90,7 @@ const Footer = () => {
                     <ul className="space-y-2 md:space-y-3">
                         {items.map((item, index) => (
                             <li key={index}>
-                                <a href={item.url} className="text-sm font-normal text-gray-200 hover:text-(--primary-color) transition-colors duration-300 hover:underline inline-block py-1">
+                                <a href={item.url} className="text-sm text-gray-200 hover:text-(--primary-color) transition-colors duration-300 hover:underline inline-block py-1">
                                     {item.name}
                                 </a>
                             </li>
@@ -100,7 +100,7 @@ const Footer = () => {
             ) : (
                 <ul className="space-y-2 md:space-y-3">
                     {items.map((item, index) => (
-                        <li key={index} className="py-1 text-sm font-normal text-gray-200">
+                        <li key={index} className="py-1 text-sm text-gray-200">
                             {item}
                         </li>
                     ))}
