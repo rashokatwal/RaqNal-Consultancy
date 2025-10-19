@@ -40,10 +40,10 @@ const Footer = () => {
     ];
 
     const legalLinks = [
-        { name: "Privacy Policy", url: "/privacy-policy" },
-        { name: "Terms of Service", url: "/terms" },
-        { name: "Sitemap", url: "/sitemap" },
-        { name: "Accessibility", url: "/accessibility" }
+        { name: "Privacy Policy", url: "/" },
+        { name: "Terms of Service", url: "/" },
+        { name: "Sitemap", url: "/" },
+        { name: "Accessibility", url: "/" }
     ];
 
     // Contact information items
@@ -147,7 +147,7 @@ const Footer = () => {
 
     return (
         <Animated className="bg-(--secondary-color) text-(--background-color) py-8 px-4 border-t-0 border-[#9c9c9c] mt-16 md:py-12 md:px-6 md:mt-20" role="contentinfo">
-            <div className="mx-auto max-w-7xl">
+            <div className="mx-auto mt-10 max-w-7xl">
                 {/* Top Section - Logo & Description */}
                 <div className="mb-12 text-center md:mb-16">
                     <img 
