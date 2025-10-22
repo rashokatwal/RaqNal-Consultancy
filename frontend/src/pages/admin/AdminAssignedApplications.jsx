@@ -99,7 +99,7 @@ const AdminAssignedApplications = () => {
                         {currentItems.length === 0 ?
                             <tr>
                                 <td colSpan="6" className="px-4 py-8 absolute top-[50%] left-[50%] translate-[-50%] text-center">
-                                    <FontAwesomeIcon icon="fa-solid fa-inbox" className="mb-3 text-3xl text-gray-400" />
+                                    <FontAwesomeIcon icon="fa-regular fa-folder-open" className="mb-3 text-3xl text-gray-400" />
                                     <p className="mb-1 text-gray-500">No applications found</p>
                                     <p className="text-sm text-gray-400">
                                         No applications have been assigned yet.

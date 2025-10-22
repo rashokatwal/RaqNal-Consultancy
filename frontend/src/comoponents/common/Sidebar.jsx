@@ -42,6 +42,7 @@ const Sidebar = () => {
     { name: "Applications", path: "/admin/application", icon: "fa-solid fa-file-lines", subItems: [{name: "All", path: "/admin/applications/all", icon: "fa-solid fa-folder"}, {name: "Assigned", path: "/admin/applications/assigned", icon: "fa-solid fa-user-check"}] },
     { name: "Agents", path: "/admin/agents", icon: "fa-solid fa-user-tie", subItems: null },
     { name: "Tasks", path: "/admin/tasks", icon: "fa-solid fa-bars-progress", subItems: null },
+    { name: "Inbox", path: "/admin/inbox", icon: "fa-solid fa-inbox", subItems: null },
   ];
 
   const agentNavItems = [
