@@ -49,10 +49,10 @@ router.get('/tasks', verifyToken, async (req, res) => {
     try {
         let tasks;
         if (req.user.role === 'admin') {
-            tasks = await Task.find().populate('assignedTo', 'firstName lastName email').populate('relatedApplication', 'status fullName email').populate('createdBy', 'firstName lastName email');
+            tasks = await Task.find().populate('assignedTo', 'firstName lastName email').populate('relatedApplication', 'status fullName email preferredCountry preferredCourse').populate('createdBy', 'firstName lastName email');
         }
         else if (req.user.role === 'agent') {
-            tasks = await Task.find({ assignedTo: req.user.id }).populate('assignedTo', 'firstName lastName email').populate('relatedApplication', 'status fullName email').populate('createdBy', 'firstName lastName email');
+            tasks = await Task.find({ assignedTo: req.user.id }).populate('assignedTo', 'firstName lastName email').populate('relatedApplication', 'status fullName email preferredCountry preferredCourse').populate('createdBy', 'firstName lastName email');
         }
         else {
             return res.status(403).json({ message: 'Access denied' });

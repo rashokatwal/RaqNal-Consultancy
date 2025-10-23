@@ -12,6 +12,7 @@ const AgentTasks = () => {
     const [filters, setFilters] = useState({
         status: ""
     });
+    const [selectedTask, setSelectedTask] = useState(null); // For task preview popup
 
     // Fetch tasks assigned to the current agent
     const fetchTasks = async () => {
@@ -103,86 +104,9 @@ const AgentTasks = () => {
         );
     }
 
-    // if (error) {
-    //     return (
-    //         <PageWrapper>
-    //             <div className="flex items-center justify-center min-h-64">
-    //                 <div className="text-center">
-    //                     <FontAwesomeIcon icon="fa-solid fa-triangle-exclamation" className="mb-4 text-2xl text-red-500" />
-    //                     <p className="mb-4 text-red-600">{error}</p>
-    //                     <button 
-    //                         onClick={fetchTasks}
-    //                         className="px-4 py-2 bg-(--primary-color) text-white rounded-lg hover:opacity-90 transition-opacity"
-    //                     >
-    //                         Try Again
-    //                     </button>
-    //                 </div>
-    //             </div>
-    //         </PageWrapper>
-    //     );
-    // }
-
     return (
         <PageWrapper>
             <div className="">
-                {/* Header Section */}
-                {/* <div className="flex flex-col gap-4 mb-8 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                        <h1 className="text-3xl font-bold text-gray-900">My Tasks</h1>
-                        <p className="mt-2 text-gray-600">Manage and update your assigned tasks</p>
-                    </div>
-                    <button 
-                        onClick={fetchTasks}
-                        className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
-                    >
-                        <FontAwesomeIcon icon="fa-solid fa-rotate" />
-                        Refresh
-                    </button>
-                </div> */}
-
-                {/* Stats Cards */}
-                {/* <div className="grid grid-cols-1 gap-4 mb-5 sm:grid-cols-3">
-                    <div className="p-6 bg-white rounded-lg shadow-sm">
-                        <div className="flex items-center gap-3">
-                            <div className="p-2 bg-blue-100 rounded-lg">
-                                <FontAwesomeIcon icon="fa-solid fa-list-check" className="text-blue-600" />
-                            </div>
-                            <div>
-                                <p className="text-sm font-medium text-gray-600">Total Tasks</p>
-                                <p className="text-2xl font-bold text-gray-900">{tasks.length}</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div className="p-6 bg-white rounded-lg shadow-sm">
-                        <div className="flex items-center gap-3">
-                            <div className="p-2 bg-yellow-100 rounded-lg">
-                                <FontAwesomeIcon icon="fa-regular fa-clock" className="text-yellow-600" />
-                            </div>
-                            <div>
-                                <p className="text-sm font-medium text-gray-600">Pending</p>
-                                <p className="text-2xl font-bold text-gray-900">
-                                    {tasks.filter(task => task.status === 'pending').length}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div className="p-6 bg-white rounded-lg shadow-sm">
-                        <div className="flex items-center gap-3">
-                            <div className="p-2 bg-green-100 rounded-lg">
-                                <FontAwesomeIcon icon="fa-solid fa-check" className="text-green-600" />
-                            </div>
-                            <div>
-                                <p className="text-sm font-medium text-gray-600">Completed</p>
-                                <p className="text-2xl font-bold text-gray-900">
-                                    {tasks.filter(task => task.status === 'completed').length}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div> */}
-
                 {/* Filters */}
                 <div className="p-4 mb-5 bg-white rounded-lg shadow-sm sm:p-6">
                     <div className="flex flex-col gap-4 sm:flex-row">
@@ -239,6 +163,7 @@ const AgentTasks = () => {
                                     <tr 
                                         key={task._id}
                                         className="border-b border-gray-200 hover:bg-(--accent-color) cursor-pointer transition-colors duration-200"
+                                        onClick={() => setSelectedTask(task)} // Open preview on row click
                                     >
                                         <td className="px-3 py-4 sm:px-4">
                                             <div className="min-w-0">
@@ -293,7 +218,10 @@ const AgentTasks = () => {
                                                     <>
                                                         {task.status === "pending" && (
                                                             <button
-                                                                onClick={() => updateTaskStatus(task._id, "in-progress")}
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation(); // Prevent row click
+                                                                    updateTaskStatus(task._id, "in-progress");
+                                                                }}
                                                                 className="px-3 py-1 text-xs font-medium text-white duration-200 border border-blue-200 rounded cursor-pointer bg-(--primary-color) hover:bg-(--secondary-color)"
                                                             >
                                                                 Start
@@ -301,7 +229,10 @@ const AgentTasks = () => {
                                                         )}
                                                         {task.status === "in-progress" && (
                                                             <button
-                                                                onClick={() => updateTaskStatus(task._id, "completed")}
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation(); // Prevent row click
+                                                                    updateTaskStatus(task._id, "completed");
+                                                                }}
                                                                 className="px-3 py-1 text-xs font-medium text-green-600 transition-colors border border-green-200 rounded cursor-pointer bg-green-50 hover:bg-green-100"
                                                             >
                                                                 Complete
@@ -310,7 +241,8 @@ const AgentTasks = () => {
                                                     </>
                                                 )}
                                                 <button
-                                                    onClick={() => {
+                                                    onClick={(e) => {
+                                                        e.stopPropagation(); // Prevent row click
                                                         // Navigate to application details
                                                         if (task.relatedApplication) {
                                                             navigate(`/agent/application/${task.relatedApplication._id}`);
@@ -328,6 +260,133 @@ const AgentTasks = () => {
                         </tbody>
                     </table>
                 </div>
+
+                {/* Task Preview Popup */}
+                {selectedTask && (
+                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+                        <div className="w-full max-w-2xl bg-white border border-gray-200 shadow-2xl rounded-2xl">
+                            {/* Header */}
+                            <div className="px-8 py-6 border-b border-gray-200">
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-4">
+                                        <div className="flex items-center justify-center w-12 h-12 bg-(--accent-color) rounded-xl">
+                                            <FontAwesomeIcon icon="fa-solid fa-tasks" className="text-xl text-(--primary-color)" />
+                                        </div>
+                                        <div>
+                                            <h3 className="text-xl font-bold text-gray-800">Task Details</h3>
+                                            <p className="mt-1 text-sm text-gray-600">Complete task information</p>
+                                        </div>
+                                    </div>
+                                    <button 
+                                        onClick={() => setSelectedTask(null)}
+                                        className="p-2 text-gray-400 transition-colors duration-200 cursor-pointer hover:text-gray-600"
+                                    >
+                                        <FontAwesomeIcon icon="fa-solid fa-xmark" className="text-lg" />
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Content */}
+                            <div className="px-8 py-6 max-h-[60vh] overflow-y-auto">
+                                <div className="space-y-6">
+                                    {/* Task Title & Description */}
+                                    <div>
+                                        <h4 className="mb-2 text-lg font-semibold text-gray-800">{selectedTask.title}</h4>
+                                        <p className="leading-relaxed text-gray-600">{selectedTask.description}</p>
+                                    </div>
+
+                                    {/* Task Details Grid */}
+                                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                        {/* Status */}
+                                        <div>
+                                            <label className="block mb-1 text-sm font-medium text-gray-700">Status</label>
+                                            <div className="flex justify-start">
+                                                {getStatusBadge(selectedTask.status)}
+                                            </div>
+                                        </div>
+
+                                        {/* Deadline */}
+                                        <div>
+                                            <label className="block mb-1 text-sm font-medium text-gray-700">Deadline</label>
+                                            <div className="flex items-center gap-2">
+                                                <FontAwesomeIcon 
+                                                    icon="fa-regular fa-calendar" 
+                                                    className={`text-sm ${
+                                                        isOverdue(selectedTask.deadline) ? "text-red-500" : "text-gray-400"
+                                                    }`} 
+                                                />
+                                                <span className={`text-gray-600 ${
+                                                    isOverdue(selectedTask.deadline) ? "text-red-600 font-medium" : ""
+                                                }`}>
+                                                    {formatDate(selectedTask.deadline)}
+                                                    {isOverdue(selectedTask.deadline) && (
+                                                        <span className="ml-1 text-xs text-red-500">(Overdue)</span>
+                                                    )}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        {/* Created Date */}
+                                        <div>
+                                            <label className="block mb-1 text-sm font-medium text-gray-700">Created</label>
+                                            <div className="flex items-center gap-2">
+                                                <FontAwesomeIcon icon="fa-regular fa-calendar-plus" className="text-sm text-gray-400" />
+                                                <span className="text-gray-600">{formatDate(selectedTask.createdAt)}</span>
+                                            </div>
+                                        </div>
+
+                                        {/* Last Updated */}
+                                        <div>
+                                            <label className="block mb-1 text-sm font-medium text-gray-700">Last Updated</label>
+                                            <div className="flex items-center gap-2">
+                                                <FontAwesomeIcon icon="fa-regular fa-calendar-check" className="text-sm text-gray-400" />
+                                                <span className="text-gray-600">{formatDate(selectedTask.updatedAt)}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Related Application */}
+                                    {selectedTask.relatedApplication && (
+                                        <div>
+                                            <label className="block mb-2 text-sm font-medium text-gray-700">Related Application</label>
+                                            <div className="p-4 border border-gray-200 rounded-lg bg-gray-50">
+                                                <p className="font-semibold text-gray-800">{selectedTask.relatedApplication.fullName || "N/A"}</p>
+                                                <p className="mt-1 text-sm text-gray-600">{selectedTask.relatedApplication.email || "N/A"}</p>
+                                                <p className="mt-1 text-sm text-gray-500">
+                                                    Preferred Country: {selectedTask.relatedApplication.preferredCountry || "N/A"}
+                                                </p>
+                                                <p className="text-sm text-gray-500">
+                                                    Course: {selectedTask.relatedApplication.preferredCourse || "N/A"}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+
+                            {/* Actions */}
+                            <div className="flex gap-3 px-8 py-6 border-t border-gray-200 bg-gray-50 rounded-b-xl">
+                                <button 
+                                    className="flex-1 px-4 py-3 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50"
+                                    onClick={() => setSelectedTask(null)}
+                                >
+                                    Close
+                                </button>
+                                {selectedTask.relatedApplication && (
+                                    <button 
+                                        className="flex-1 px-4 py-3 text-sm font-medium text-white bg-(--primary-color) rounded-lg hover:bg-(--secondary-color) cursor-pointer transition-colors"
+                                        onClick={() => {
+                                            navigate(`/agent/application/${selectedTask.relatedApplication._id}`);
+                                            setSelectedTask(null);
+                                        }}
+                                    >
+                                        View Full Application
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                )}
             </div>
         </PageWrapper>
     );

@@ -218,7 +218,7 @@ const ApplicationReview = () => {
                                             setFileUrl("");
                                             setIsModelOpen(false);
                                         }}
-                                        className="flex items-center justify-center w-10 h-10 text-(--secondary-color) transition-all duration-200 bg-(--accent-color) rounded-full cursor-pointer hover:bg-red-500 hover:text-white hover:scale-110"
+                                        className="p-2 text-gray-400 transition-colors duration-200 cursor-pointer hover:text-gray-600"
                                     >
                                         <FontAwesomeIcon icon="fa-solid fa-xmark" size="lg" />
                                     </button>

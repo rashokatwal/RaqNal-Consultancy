@@ -4,6 +4,8 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/user');
 const router = express.Router();
 const dotenv = require('dotenv');
+const verifyToken = require('../middleware/verifyToken');
+const { requireAdmin } = require('../middleware/authorization');
 
 dotenv.config();
 
@@ -43,9 +45,10 @@ router.post('/login', async (req, res) => {
   }
 });
 
-router.post('/register', async (req, res) => {
+router.post('/create-agent', verifyToken, requireAdmin, async (req, res) => {
   try {
-    const { email, password, firstName, role, lastName, position, phone } = req.body;
+    const { email, password, firstName, lastName, position, phone } = req.body;
+    const role = 'agent';
 
     // Check if user already exists
     const existingUser = await User.findOne({ email });
