@@ -207,70 +207,87 @@ const ApplicationReview = () => {
 
                     {/* Iframe Modal */}
                     {isModelOpen && (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                            <div className="relative flex flex-col w-11/12 max-w-4xl bg-white shadow-2xl rounded-2xl h-11/12">
-                                {/* Header with close button */}
-                                <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-                                    <h3 className="text-lg font-semibold text-(--secondary-color)">File Preview</h3>
-                                    <button
-                                        onClick={() => {
-                                            URL.revokeObjectURL(fileUrl);
-                                            setFileUrl("");
-                                            setIsModelOpen(false);
-                                        }}
-                                        className="p-2 text-gray-400 transition-colors duration-200 cursor-pointer hover:text-gray-600"
-                                    >
-                                        <FontAwesomeIcon icon="fa-solid fa-xmark" size="lg" />
-                                    </button>
+                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+                            <div className="w-full max-w-4xl bg-white border border-gray-200 shadow-2xl rounded-2xl flex flex-col max-h-[90vh]">
+                                {/* Header */}
+                                <div className="flex-shrink-0 px-8 py-6 border-b border-gray-200">
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-4">
+                                            <div className="flex items-center justify-center w-12 h-12 bg-(--accent-color) rounded-xl">
+                                                <FontAwesomeIcon icon="fa-solid fa-file" className="text-xl text-(--primary-color)" />
+                                            </div>
+                                            <div>
+                                                <h3 className="text-xl font-bold text-gray-800">File Preview</h3>
+                                                <p className="mt-1 text-sm text-gray-600">
+                                                    {fileUrl.match(/\.(jpeg|jpg|png|gif|webp|svg)$/i) ? 'Image' : 'Document'} preview
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <button
+                                            onClick={() => {
+                                                URL.revokeObjectURL(fileUrl);
+                                                setFileUrl("");
+                                                setIsModelOpen(false);
+                                            }}
+                                            className="p-2 text-gray-400 transition-colors duration-200 cursor-pointer hover:text-gray-600"
+                                        >
+                                            <FontAwesomeIcon icon="fa-solid fa-xmark" className="text-lg" />
+                                        </button>
+                                    </div>
                                 </div>
 
-                                {/* Content area */}
-                                <div className="flex-1 overflow-hidden">
+                                {/* Content - No scrolling for images */}
+                                <div className="flex items-center justify-center flex-1 min-h-0 p-8">
                                     {!fileLoading ? (
                                         fileUrl.match(/\.(jpeg|jpg|png|gif|webp|svg)$/i) ? (
-                                            <div className="flex items-center justify-center w-full h-full p-6">
+                                            <div className="flex items-center justify-center w-full h-full">
                                                 <img
                                                     src={fileUrl}
                                                     alt="Preview"
-                                                    className="object-contain max-w-full max-h-full rounded-lg shadow-md"
+                                                    className="object-contain max-w-full max-h-full rounded-lg"
                                                 />
                                             </div>
                                         ) : (
-                                            <div className="w-full h-full">
+                                            <div className="w-full h-full min-h-[400px]">
                                                 <iframe
                                                     src={fileUrl}
-                                                    className="w-full h-full border-0"
+                                                    className="w-full h-full min-h-[400px] border-0 rounded-lg"
                                                     title="Document Preview"
                                                     loading="lazy"
                                                 />
                                             </div>
                                         )
                                     ) : (
-                                        <div className="flex flex-col items-center justify-center h-full space-y-4">
-                                            <div className="w-12 h-12 border-4 border-(--primary-color) border-t-transparent rounded-full animate-spin" style={{animationDuration: "0.8s"}}></div>
+                                        <div className="flex flex-col items-center justify-center space-y-4">
+                                            <div className="w-12 h-12 border-4 border-(--primary-color) border-t-transparent rounded-full animate-spin"></div>
                                             <p className="text-gray-600">Loading preview...</p>
                                         </div>
                                     )}
                                 </div>
 
-                                {/* Footer with additional actions */}
-                                <div className="flex items-center justify-between px-6 py-4 border-t border-gray-200 bg-gray-50 rounded-b-2xl">
-                                    <span className="text-sm text-gray-500">
-                                        {fileUrl.match(/\.(jpeg|jpg|png|gif|webp|svg)$/i) ? 'Image' : 'Document'} Preview
-                                    </span>
-                                    <div className="flex space-x-3">
-                                        <button
-                                            onClick={() => {
-                                                const link = document.createElement('a');
-                                                link.href = fileUrl;
-                                                link.download = 'download';
-                                                link.click();
-                                            }}
-                                            className="px-4 py-2 text-sm font-medium text-white bg-(--primary-color) rounded-sm hover:bg-(--accent-color) hover:text-(--secondary-color) duration-200 cursor-pointer"
-                                        >
-                                            Download
-                                        </button>
-                                    </div>
+                                {/* Actions */}
+                                <div className="flex flex-shrink-0 gap-3 px-8 py-6 border-t border-gray-200 bg-gray-50 rounded-b-xl">
+                                    <button
+                                        className="flex-1 px-4 py-3 text-sm font-medium text-gray-700 transition-colors bg-white border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50"
+                                        onClick={() => {
+                                            URL.revokeObjectURL(fileUrl);
+                                            setFileUrl("");
+                                            setIsModelOpen(false);
+                                        }}
+                                    >
+                                        Close
+                                    </button>
+                                    <button
+                                        onClick={() => {
+                                            const link = document.createElement('a');
+                                            link.href = fileUrl;
+                                            link.download = 'download';
+                                            link.click();
+                                        }}
+                                        className="flex-1 px-4 py-3 text-sm font-medium text-white bg-(--primary-color) rounded-lg hover:bg-(--secondary-color) cursor-pointer transition-colors"
+                                    >
+                                        Download File
+                                    </button>
                                 </div>
                             </div>
                         </div>
