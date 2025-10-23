@@ -79,8 +79,9 @@ const AgentTasks = () => {
 
     // Update task status
     const updateTaskStatus = async (taskId, newStatus) => {
+        console.log(`Updating task ${taskId} to status: ${newStatus}`);
         try {
-            await authRequestHandler.put(`/tasks/${taskId}`, { status: newStatus });
+            await authRequestHandler.put(`/task/${taskId}`, { status: newStatus });
             // Refresh tasks after update
             fetchTasks();
         } catch (err) {

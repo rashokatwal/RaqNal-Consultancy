@@ -65,6 +65,30 @@ router.get('/tasks', verifyToken, async (req, res) => {
     }
 })
 
+router.put('/task/:taskId', verifyToken, async (req, res) => {
+    try {
+        const { taskId } = req.params;
+        const task = await Task.findById(taskId);
+        if (!task) {
+            return res.status(404).json({ message: 'Task not found' });
+        }
+        // Only admin or assigned agent can update the task
+        if (req.user.role !== 'admin' && task.assignedTo.toString() !== req.user.id) {
+            return res.status(403).json({ message: 'Access denied' });
+        }
+        const { status } = req.body;
+        if (status) {
+            task.status = status;
+        }
+        const updatedTask = await task.save();
+        res.status(200).json({ message: 'Task updated successfully', task: updatedTask });
+    }
+    catch (error) {
+        console.error('Error updating task:', error);
+        res.status(500).json({ message: 'Server error', error });
+    }
+})
+
 // router.get('/tasks/assigned/:userId', verifyToken, async (req, res) => {
 //     try {
 //         const { userId } = req.params;
