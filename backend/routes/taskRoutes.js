@@ -10,7 +10,6 @@ const Task = require('../models/task.js');
 const router = express.Router();
 
 router.post('/task/create', verifyToken, requireAdmin, async (req, res) => {
-    console.log("Creating task with data:", req.body);
     try {
         const { title, description, status, deadline, assignedTo, relatedApplication } = req.body;
         if (!title || !description || !assignedTo || !relatedApplication) {
