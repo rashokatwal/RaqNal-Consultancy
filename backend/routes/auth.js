@@ -74,6 +74,8 @@ router.post('/create-agent', verifyToken, requireAdmin, async (req, res) => {
   }
 });
 
-router
+router.get('/session', verifyToken, (req, res) => {
+  res.status(200).json({ user: req.user });
+})
 
 module.exports = router;

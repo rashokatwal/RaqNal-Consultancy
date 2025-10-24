@@ -11,7 +11,7 @@ const ProtectedRoute = ({ allowedRoles }) => {
   if (!token) return <Navigate to="/login" replace />;
   if (!isTokenValid()) {
     localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    // localStorage.removeItem("user");
     toast.error("Session expired. Please log in again.");
     signOut();
     return <Navigate to="/login" replace />;

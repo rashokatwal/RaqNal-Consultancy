@@ -7,7 +7,6 @@ export const useSignout = () => {
     const signout = () => {
         const toastId = toast.loading('Signing out...');
         
-        localStorage.removeItem('user');
         localStorage.removeItem('token');
 
         dispatch({type: 'LOGOUT'});

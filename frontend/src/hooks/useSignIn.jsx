@@ -19,7 +19,7 @@ export const useSignin = () => {
                 { email: email, password: password }
             )
             .then((response) => {
-                localStorage.setItem('user', JSON.stringify(response.data.user));
+                // localStorage.setItem('user', JSON.stringify(response.data.user));
                 localStorage.setItem('token', response.data.token);
                 dispatch({type: 'LOGIN', payload: response.data});
                 toast.success('Login successful', {id: toastId});

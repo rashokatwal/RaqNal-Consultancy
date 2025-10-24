@@ -13,6 +13,15 @@ const ProfilePage = () => {
 
     const user = useAuthContext().user;
 
+    const formatDate = (isoDate) => {
+        const date = new Date(isoDate);
+        return date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+        });
+    };
+
     return (
         <PageWrapper>
             <div className="w-full mx-auto">
@@ -38,10 +47,11 @@ const ProfilePage = () => {
                     </div>
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
                         {user && Object.entries(user).map(([key, value]) => (
-                            <div key={key} className="space-y-1">
-                                <p className="text-xs font-bold text-gray-400 uppercase">{key.replace(/([A-Z])/g, ' $1')}</p>
-                                <p className="font-medium text-gray-600 text-md">{key == "role" ? value == "admin" ? "Admin" : "Agent" : value}</p>
-                            </div>
+                            (key !== "__v" && key !== "updatedAt" && key !== "_id") &&
+                                <div key={key} className="space-y-1">
+                                    <p className="text-xs font-bold text-gray-400 uppercase">{key.replace(/([A-Z])/g, ' $1')}</p>
+                                    <p className="font-medium text-gray-600 text-md">{key == "role" ? value == "admin" ? "Admin" : "Agent" : key == "createdAt" ? formatDate(value) : value}</p>
+                                </div>
                         ))}
                     </div>
                 </div>

@@ -1,4 +1,5 @@
 import { createContext, useReducer, useEffect } from 'react';
+import authRequestHandler from '../helpers/authRequestHandler';
 
 export const AuthContext = createContext();
 
@@ -35,15 +36,34 @@ export const AuthContextProvider = ({ children }) => {
     });
 
     useEffect(() => {
-        const user = JSON.parse(localStorage.getItem('user'));
-        const token = localStorage.getItem('token');
-
-        if(user) {
-            dispatch({type: 'LOGIN', payload: {user, token}});
-        }
-        else {
+        try {
+            const fetchUser = async () => {
+                const response = await authRequestHandler.get('/session');
+                return response.data.user;
+            }
+            fetchUser().then(user => {
+                if(user) {
+                    console.log('Fetched user in effect:', user);
+                    const token = localStorage.getItem('token');
+                    dispatch({type: 'LOGIN', payload: {user, token}});
+                }
+                else {
+                    dispatch({type: 'LOGOUT'});
+                }
+            });
+        } catch (error) {
+            console.error('Error fetching user session:', error);
             dispatch({type: 'LOGOUT'});
         }
+        // console.log('Fetched user:', user);
+        // const token = localStorage.getItem('token');
+
+        // if(user) {
+        //     dispatch({type: 'LOGIN', payload: {user, token}});
+        // }
+        // else {
+        //     dispatch({type: 'LOGOUT'});
+        // }
     }, [])
 
     return (

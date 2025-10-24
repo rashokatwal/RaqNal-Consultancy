@@ -4,10 +4,11 @@ import { useNavigation } from "../../contexts/NavigationContext";
 import { homeAssets } from "../../assets/assets";
 import { useEffect, useState } from "react";
 import { useSignout } from "../../hooks/userSignOut";
+import { useAuthContext } from "../../hooks/useAuthContext";
 
 const Sidebar = () => {
   const location = useLocation();
-  const user = JSON.parse(localStorage.getItem("user")) || {};
+  const { user } = useAuthContext(); 
   const { navigate } = useNavigation();
   const { signout } = useSignout();
   const currentPath = location.pathname;
@@ -124,7 +125,7 @@ const Sidebar = () => {
             <div className="relative px-2 py-3 mx-5 text-sm font-medium text-left text-gray-400">
               <div className="flex items-center gap-3" onClick={handleProfileClick}>
                 <img src="..\..\src\assets\default-applicant.jpg" width={25} height={25} className="rounded-full" />
-                <p className={`cursor-pointer ${currentPath == "/admin/profile" ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"}`}>
+                <p className={`cursor-pointer ${currentPath == "/admin/profile" || currentPath == "/agent/profile" ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"}`}>
                   {user.firstName + " " + user.lastName}
                 </p>
                 <FontAwesomeIcon 
@@ -134,7 +135,7 @@ const Sidebar = () => {
               </div>
               <ul className={`space-y-4 my-6 mx-10 ${isProfileDropDownOpen ? "h-100" : "h-0"} overflow-hidden duration-500`}>
                 <li 
-                  className={`cursor-pointer ${currentPath == "/admin/profile" ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"}`} 
+                  className={`cursor-pointer ${currentPath == "/admin/profile" || currentPath == "/agent/profile" ? "text-(--secondary-color) font-semibold" : "hover:text-(--primary-color) duration-200"}`} 
                   onClick={() => handleNavigation(isAdmin ? "/admin/profile" : "/agent/profile")}
                 >
                   <FontAwesomeIcon icon="fa-solid fa-user" className="mr-4" />Profile
