@@ -5,6 +5,7 @@ const authRoutes = require('./routes/auth');
 const applicationRoutes = require('./routes/applicationRoutes');
 const agentRoutes = require('./routes/agentRoutes');
 const taskRoutes = require('./routes/taskRoutes');
+const contactRoutes = require('./routes/contactRoutes');
 const cors = require('cors')
 const path = require('path');
 
@@ -23,6 +24,8 @@ app.use('/api', applicationRoutes);
 app.use('/api', agentRoutes);
 
 app.use('/api', taskRoutes);
+
+app.use('/api', contactRoutes);
 
 // app.use("/uploads/applicantDocs", express.static(path.join(__dirname, "uploads/applicantDocs")));
 

@@ -39,7 +39,10 @@ export const AuthContextProvider = ({ children }) => {
         try {
             const fetchUser = async () => {
                 const response = await authRequestHandler.get('/session');
-                return response.data.user;
+                if (response.status === 200) {
+                    return response.data.user;
+                }
+                return null;
             }
             fetchUser().then(user => {
                 if(user) {

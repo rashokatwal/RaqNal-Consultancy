@@ -75,7 +75,18 @@ router.post('/create-agent', verifyToken, requireAdmin, async (req, res) => {
 });
 
 router.get('/session', verifyToken, (req, res) => {
-  res.status(200).json({ user: req.user });
+  try {
+    const user = req.user;
+    if (user) {
+      res.json({ user });
+    }
+    else {
+      res.status(200).json({ message: 'No active session' });
+    }
+  }
+  catch (err) {
+    res.status(500).json({ message: 'Server error' });
+  }
 })
 
 module.exports = router;
