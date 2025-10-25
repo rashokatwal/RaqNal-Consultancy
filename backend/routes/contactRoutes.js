@@ -37,7 +37,7 @@ router.get('/contacts', verifyToken, requireAdmin, async (req, res) => {
     }
 });
 
-router.patch('/contact/:id', async (req, res) => {
+router.patch('/contact/:id', verifyToken, requireAdmin, async (req, res) => {
     try {
         const allowedUpdates = ['read', 'replied'];
         const updates = Object.keys(req.body);
@@ -77,7 +77,7 @@ router.patch('/contact/:id', async (req, res) => {
     }
 });
 
-router.delete('/contact/:id', async (req, res) => {
+router.delete('/contact/:id', verifyToken, requireAdmin, async (req, res) => {
     try {
         const message = await Contact.findByIdAndDelete(req.params.id);
         
@@ -96,6 +96,64 @@ router.delete('/contact/:id', async (req, res) => {
         res.status(500).json({
             success: false,
             message: 'Error deleting message',
+            error: error.message
+        });
+    }
+});
+
+router.patch('/contact/:id/unread', verifyToken, requireAdmin, async (req, res) => {
+    try {
+        const message = await Contact.findByIdAndUpdate(
+            req.params.id,
+            { read: false },
+            { new: true, runValidators: true }
+        );
+
+        if (!message) {
+            return res.status(404).json({
+                success: false,
+                message: 'Message not found'
+            });
+        }
+
+        res.json({
+            success: true,
+            message: 'Message marked as unread',
+            data: message
+        });
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: 'Error marking message as unread',
+            error: error.message
+        });
+    }
+});
+
+router.patch('/contact/:id/not-replied', verifyToken, requireAdmin, async (req, res) => {
+    try {
+        const message = await Contact.findByIdAndUpdate(
+            req.params.id,
+            { replied: false },
+            { new: true, runValidators: true }
+        );
+
+        if (!message) {
+            return res.status(404).json({
+                success: false,
+                message: 'Message not found'
+            });
+        }
+
+        res.json({
+            success: true,
+            message: 'Message marked as not replied',
+            data: message
+        });
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: 'Error marking message as not replied',
             error: error.message
         });
     }

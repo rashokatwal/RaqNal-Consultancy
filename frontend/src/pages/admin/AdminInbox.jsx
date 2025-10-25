@@ -71,6 +71,34 @@ const AdminInbox = () => {
         }
     };
 
+    const markAsUnread = async (messageId) => {
+        try {
+            await authRequestHandler.patch(`/contact/${messageId}/unread`);
+            setMessages(prev => prev.map(msg => 
+                msg._id === messageId ? { ...msg, read: false } : msg
+            ));
+            if (selectedMessage && selectedMessage._id === messageId) {
+                setSelectedMessage(prev => ({ ...prev, read: false }));
+            }
+        } catch (err) {
+            console.error("Error marking message as unread", err);
+        }
+    };
+
+    const markAsNotReplied = async (messageId) => {
+        try {
+            await authRequestHandler.patch(`/contact/${messageId}/not-replied`);
+            setMessages(prev => prev.map(msg => 
+                msg._id === messageId ? { ...msg, replied: false } : msg
+            ));
+            if (selectedMessage && selectedMessage._id === messageId) {
+                setSelectedMessage(prev => ({ ...prev, replied: false }));
+            }
+        } catch (err) {
+            console.error("Error marking message as not replied", err);
+        }
+    };
+
     const deleteMessage = async (messageId) => {
         if (!window.confirm("Are you sure you want to delete this message?")) return;
         
@@ -379,7 +407,7 @@ const AdminInbox = () => {
                                 </div>
 
                                 {/* Quick Actions */}
-                                {/* <div className="p-4 border border-gray-200 rounded-lg bg-gray-50">
+                                <div className="p-4 border border-gray-200 rounded-lg bg-gray-50">
                                     <label className="block mb-2 text-sm font-medium text-gray-700">Quick Actions</label>
                                     <div className="flex flex-wrap gap-2">
                                         {!selectedMessage.read && (
@@ -415,7 +443,7 @@ const AdminInbox = () => {
                                             </button>
                                         )}
                                     </div>
-                                </div> */}
+                                </div>
                             </div>
                         </div>
 
