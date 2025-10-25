@@ -288,7 +288,7 @@ const AgentTasks = () => {
 
                             {/* Content */}
                             <div className="px-8 py-6 max-h-[60vh] overflow-y-auto">
-                                <div className="space-y-6">
+                                <div className="space-y-8">
                                     {/* Task Title & Description */}
                                     <div>
                                         <h4 className="mb-2 text-lg font-semibold text-gray-800">{selectedTask.title}</h4>
@@ -296,7 +296,7 @@ const AgentTasks = () => {
                                     </div>
 
                                     {/* Task Details Grid */}
-                                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                                         {/* Status */}
                                         <div>
                                             <label className="block mb-1 text-sm font-medium text-gray-700">Status</label>
@@ -315,7 +315,7 @@ const AgentTasks = () => {
                                                         isOverdue(selectedTask.deadline) ? "text-red-500" : "text-gray-400"
                                                     }`} 
                                                 />
-                                                <span className={`text-gray-600 ${
+                                                <span className={`text-gray-600 text-sm ${
                                                     isOverdue(selectedTask.deadline) ? "text-red-600 font-medium" : ""
                                                 }`}>
                                                     {formatDate(selectedTask.deadline)}
@@ -331,7 +331,7 @@ const AgentTasks = () => {
                                             <label className="block mb-1 text-sm font-medium text-gray-700">Created</label>
                                             <div className="flex items-center gap-2">
                                                 <FontAwesomeIcon icon="fa-regular fa-calendar-plus" className="text-sm text-gray-400" />
-                                                <span className="text-gray-600">{formatDate(selectedTask.createdAt)}</span>
+                                                <span className="text-sm text-gray-600">{formatDate(selectedTask.createdAt)}</span>
                                             </div>
                                         </div>
 
@@ -340,7 +340,7 @@ const AgentTasks = () => {
                                             <label className="block mb-1 text-sm font-medium text-gray-700">Last Updated</label>
                                             <div className="flex items-center gap-2">
                                                 <FontAwesomeIcon icon="fa-regular fa-calendar-check" className="text-sm text-gray-400" />
-                                                <span className="text-gray-600">{formatDate(selectedTask.updatedAt)}</span>
+                                                <span className="text-sm text-gray-600">{formatDate(selectedTask.updatedAt)}</span>
                                             </div>
                                         </div>
                                     </div>

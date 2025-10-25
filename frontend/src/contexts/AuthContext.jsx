@@ -46,7 +46,6 @@ export const AuthContextProvider = ({ children }) => {
             }
             fetchUser().then(user => {
                 if(user) {
-                    console.log('Fetched user in effect:', user);
                     const token = localStorage.getItem('token');
                     dispatch({type: 'LOGIN', payload: {user, token}});
                 }

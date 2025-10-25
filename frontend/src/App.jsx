@@ -52,6 +52,7 @@ import PublicRoute from "./comoponents/PublicRoute";
 import ThankYou from "./pages/user/ThankYou";
 import ApplicationReview from "./pages/common/ApplicationReview";
 import AdminTasks from "./pages/admin/AdminTasks";
+import AdminInbox from "./pages/admin/AdminInbox";
 library.add(fab, fas, far);
 
 // Layouts
@@ -134,6 +135,7 @@ const MainLayout = () => {
                 <Route path="tasks" element={<AdminTasks />} />
                 <Route path="profile" element={<ProfilePage />} />
                 <Route path="application/:id" element={<ApplicationReview />} />
+                <Route path="inbox" element={<AdminInbox />} />
                 <Route path="*" element={<Navigate to="/admin/dashboard" />} />
               </Route>
             </Route>

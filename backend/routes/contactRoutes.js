@@ -1,5 +1,7 @@
 const express = require('express');
 const Contact = require('../models/contact.js');
+const verifyToken = require('../middleware/verifyToken.js');
+const { requireAdmin } = require('../middleware/authorization.js');
 
 const router = express.Router();
 
@@ -25,13 +27,77 @@ router.post('/submit-contact', async (req, res) => {
     }
 });
 
-router.get('/contacts', async (req, res) => {
+router.get('/contacts', verifyToken, requireAdmin, async (req, res) => {
     try {
         const contacts = await Contact.find().sort({ createdAt: -1 });
         res.status(200).json({ contacts });
     } catch (error) {
         console.error('Fetch contacts error:', error);
         res.status(500).json({ error: 'Failed to fetch contacts' });
+    }
+});
+
+router.patch('/contact/:id', async (req, res) => {
+    try {
+        const allowedUpdates = ['read', 'replied'];
+        const updates = Object.keys(req.body);
+        const isValidOperation = updates.every(update => allowedUpdates.includes(update));
+
+        if (!isValidOperation) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid updates! Only read and replied fields are allowed.'
+            });
+        }
+
+        const message = await Contact.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            { new: true, runValidators: true }
+        );
+
+        if (!message) {
+            return res.status(404).json({
+                success: false,
+                message: 'Message not found'
+            });
+        }
+
+        res.json({
+            success: true,
+            message: 'Message updated successfully',
+            data: message
+        });
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: 'Error updating message',
+            error: error.message
+        });
+    }
+});
+
+router.delete('/contact/:id', async (req, res) => {
+    try {
+        const message = await Contact.findByIdAndDelete(req.params.id);
+        
+        if (!message) {
+            return res.status(404).json({
+                success: false,
+                message: 'Message not found'
+            });
+        }
+
+        res.json({
+            success: true,
+            message: 'Message deleted successfully'
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: 'Error deleting message',
+            error: error.message
+        });
     }
 });
 
