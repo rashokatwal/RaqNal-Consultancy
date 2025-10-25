@@ -77,8 +77,12 @@ const AdminDashboard = () => {
       monthly[month] = (monthly[month] || 0) + 1;
     });
 
+    const currentMonthIndex = new Date().getMonth();
     const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    return months.map(m => ({ name: m, applicationsReceived: monthly[m] || 0 }));
+    return months.map((m, index) => ({
+        name: m,
+        applicationsReceived: index > currentMonthIndex ? null : (monthly[m] || 0)
+    }));
   }, [applications]);
 
   const barGraphData = useMemo(() => {

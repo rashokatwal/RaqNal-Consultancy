@@ -21,7 +21,7 @@ const AdminAgents = () => {
         lastName: "",
         email: "",
         position: "",
-        phoneNumber: "",
+        phone: "",
         password: "",
         confirmPassword: ""
     });
@@ -70,7 +70,7 @@ const AdminAgents = () => {
             errors.email = "Email is invalid";
         }
         if (!formData.position.trim()) errors.position = "Position is required";
-        if (!formData.phoneNumber.trim()) errors.phoneNumber = "Phone number is required";
+        if (!formData.phone.trim()) errors.phone = "Phone number is required";
         
         // Password validation
         if (!formData.password) {
@@ -136,7 +136,7 @@ const AdminAgents = () => {
                 lastName: "",
                 email: "",
                 position: "",
-                phoneNumber: "",
+                phone: "",
                 password: "",
                 confirmPassword: ""
             });
@@ -161,7 +161,7 @@ const AdminAgents = () => {
             formData.lastName.trim() &&
             formData.email.trim() &&
             formData.position.trim() &&
-            formData.phoneNumber.trim() &&
+            formData.phone.trim() &&
             formData.password &&
             formData.confirmPassword &&
             formData.password === formData.confirmPassword &&
@@ -176,7 +176,7 @@ const AdminAgents = () => {
             lastName: "",
             email: "",
             position: "",
-            phoneNumber: "",
+            phone: "",
             password: "",
             confirmPassword: ""
         });
@@ -358,16 +358,16 @@ const AdminAgents = () => {
                                             </label>
                                             <input 
                                                 type="tel" 
-                                                name="phoneNumber"
-                                                value={formData.phoneNumber}
+                                                name="phone"
+                                                value={formData.phone}
                                                 onChange={handleInputChange}
                                                 className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-(--primary-color) focus:border-transparent transition-colors duration-200 ${
-                                                    formErrors.phoneNumber ? "border-red-300" : "border-gray-300"
+                                                    formErrors.phone ? "border-red-300" : "border-gray-300"
                                                 }`}
                                                 placeholder="Enter phone number"
                                             />
-                                            {formErrors.phoneNumber && (
-                                                <p className="mt-1 text-sm text-red-600">{formErrors.phoneNumber}</p>
+                                            {formErrors.phone && (
+                                                <p className="mt-1 text-sm text-red-600">{formErrors.phone}</p>
                                             )}
                                         </div>
                                     </div>
