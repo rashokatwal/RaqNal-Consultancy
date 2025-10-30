@@ -5,6 +5,7 @@ const User = require('../models/user');
 const router = express.Router();
 const dotenv = require('dotenv');
 const verifyToken = require('../middleware/verifyToken');
+const { requireAdmin } = require('../middleware/authorization');
 
 dotenv.config();
 
@@ -15,7 +16,6 @@ router.post('/login', async (req, res) => {
 
         // Find user by email
         const user = await User.findOne({ email });
-        console.log("Login attempt for user:", user);
         if (!user) {
             return res.status(401).json({
                 success: false,
