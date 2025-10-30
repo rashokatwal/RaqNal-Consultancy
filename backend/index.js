@@ -21,11 +21,11 @@ app.use('/api', authRoutes);
 
 app.use('/api', applicationRoutes);
 
-app.use('/api', agentRoutes);
-
 app.use('/api', taskRoutes);
 
 app.use('/api', contactRoutes);
+
+app.use('/api', agentRoutes);
 
 // app.use("/uploads/applicantDocs", express.static(path.join(__dirname, "uploads/applicantDocs")));
 

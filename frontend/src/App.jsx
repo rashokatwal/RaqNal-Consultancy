@@ -97,13 +97,13 @@ const MainLayout = () => {
         <Toaster 
           position="bottom-center" 
           reverseOrder={false} 
-          toastOptions={{
-            success: {
-              iconTheme: {
-                primary: "var(--primary-color)"
-              }
-            }
-          }}
+          // toastOptions={{
+          //   success: {
+          //     iconTheme: {
+          //       primary: "var(--primary-color)"
+          //     }
+          //   }
+          // }}
         />
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>

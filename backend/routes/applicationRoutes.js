@@ -5,7 +5,7 @@ const verifyToken = require("../middleware/verifyToken.js");
 const User = require('../models/user.js');
 const fs = require("fs");
 const path = require('path');
-const { requireAdmin, requireAgent, checkApplicationAccess } = require("../middleware/authorization.js");
+const { requireAdmin, checkApplicationAccess } = require("../middleware/authorization.js");
 
 const router = express.Router();
 

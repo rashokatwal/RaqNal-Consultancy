@@ -264,7 +264,7 @@ const AdminAllApplications = () => {
                                         setTaskTitle("");
                                         setTaskDescription("");
                                         setTaskDeadline("");
-                                        setTaskStatus("pending");
+                                        // setTaskStatus("pending");
                                     }}
                                     className="p-2 text-gray-400 transition-colors duration-200 cursor-pointer hover:text-gray-600"
                                     disabled={assigning}
@@ -393,7 +393,7 @@ const AdminAllApplications = () => {
                                     setTaskTitle("");
                                     setTaskDescription("");
                                     setTaskDeadline("");
-                                    setTaskStatus("pending");
+                                    // setTaskStatus("pending");
                                 }}
                                 disabled={assigning}
                             >

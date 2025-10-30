@@ -2,9 +2,7 @@ const express = require('express');
 const Application = require("../models/application.js");
 const verifyToken = require("../middleware/verifyToken.js");
 const User = require('../models/user.js');
-const fs = require("fs");
-const path = require('path');
-const { requireAdmin, requireAgent, checkApplicationAccess } = require("../middleware/authorization.js");
+const { requireAdmin } = require("../middleware/authorization.js");
 const Task = require('../models/task.js');
 
 const router = express.Router();
@@ -44,7 +42,49 @@ router.post('/task/create', verifyToken, requireAdmin, async (req, res) => {
     }
 })
 
+router.put('/task/:taskId', verifyToken, requireAdmin, async (req, res) => {
+    try {
+        const { taskId } = req.params;
+        const task = await Task.findById(taskId);
+        if (!task) {
+            return res.status(404).json({ message: 'Task not found' });
+        }
+        // Only admin or assigned agent can update the task
+        // if (req.user.role !== 'admin' && task.assignedTo.toString() !== req.user.id) {
+        //     return res.status(403).json({ message: 'Access denied' });
+        // }
+
+        const { status } = req.body;
+        if (status) {
+            task.status = status;
+        }
+        const updatedTask = await task.save();
+        res.status(200).json({ message: 'Task updated successfully', task: updatedTask });
+    }
+    catch (error) {
+        console.error('Error updating task:', error);
+        res.status(500).json({ message: 'Server error', error });
+    }
+})
+
+router.delete('/task/:taskId', verifyToken, requireAdmin, async (req, res) => {
+    try {
+        const { taskId } = req.params;
+        const task = await Task.findById(taskId);
+        if (!task) {
+            return res.status(404).json({ message: 'Task not found' });
+        }
+        await Task.findByIdAndDelete(taskId);
+        res.status(200).json({ message: 'Task deleted successfully' });
+    }
+    catch (error) {
+        console.error('Error deleting task:', error);
+        res.status(500).json({ message: 'Server error', error });
+    }
+});
+
 router.get('/tasks', verifyToken, async (req, res) => {
+    console.log("Fetching tasks for user:", req.user);
     try {
         let tasks;
         if (req.user.role === 'admin') {
@@ -56,34 +96,11 @@ router.get('/tasks', verifyToken, async (req, res) => {
         else {
             return res.status(403).json({ message: 'Access denied' });
         }
+        console.log(tasks);
         res.status(200).json({ tasks });
     }
     catch (error) {
         console.error('Error fetching tasks:', error);
-        res.status(500).json({ message: 'Server error', error });
-    }
-})
-
-router.put('/task/:taskId', verifyToken, async (req, res) => {
-    try {
-        const { taskId } = req.params;
-        const task = await Task.findById(taskId);
-        if (!task) {
-            return res.status(404).json({ message: 'Task not found' });
-        }
-        // Only admin or assigned agent can update the task
-        if (req.user.role !== 'admin' && task.assignedTo.toString() !== req.user.id) {
-            return res.status(403).json({ message: 'Access denied' });
-        }
-        const { status } = req.body;
-        if (status) {
-            task.status = status;
-        }
-        const updatedTask = await task.save();
-        res.status(200).json({ message: 'Task updated successfully', task: updatedTask });
-    }
-    catch (error) {
-        console.error('Error updating task:', error);
         res.status(500).json({ message: 'Server error', error });
     }
 })

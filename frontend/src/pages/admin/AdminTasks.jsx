@@ -22,12 +22,29 @@ const AdminTasks = () => {
             setLoading(true);
             setError("");
             const response = await authRequestHandler.get('/tasks');
+            console.log("Fetched tasks:", response.data);
             setTasks(response.data.tasks || []);
         } catch (err) {
             console.error("Error fetching tasks:", err);
             setError("Failed to load tasks. Please try again.");
         } finally {
             setLoading(false);
+        }
+    };
+
+    // Delete task function
+    const deleteTask = async (taskId) => {
+        if (!window.confirm("Are you sure you want to delete this task?")) return;
+        
+        try {
+            await authRequestHandler.delete(`/task/${taskId}`);
+            setTasks(prev => prev.filter(task => task._id !== taskId));
+            if (selectedTask && selectedTask._id === taskId) {
+                setSelectedTask(null);
+            }
+        } catch (err) {
+            console.error("Error deleting task:", err);
+            alert("Failed to delete task. Please try again.");
         }
     };
 
@@ -205,6 +222,7 @@ const AdminTasks = () => {
                                 <th className="px-3 py-4 text-center sm:px-4 sm:py-5">STATUS</th>
                                 <th className="px-3 py-4 text-left sm:px-4 sm:py-5">DEADLINE</th>
                                 <th className="px-3 py-4 text-left sm:px-4 sm:py-5">CREATED</th>
+                                <th className="px-3 py-4 text-center sm:px-4 sm:py-5">ACTIONS</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -214,7 +232,9 @@ const AdminTasks = () => {
                                         <FontAwesomeIcon icon="fa-regular fa-folder-open" className="mb-3 text-3xl text-gray-400" />
                                         <p className="mb-1 text-gray-500">No tasks found</p>
                                         <p className="text-sm text-gray-400">
-                                            No tasks have been created yet.
+                                            {tasks.length === 0 
+                                                ? "No tasks have been created yet." 
+                                                : "No tasks match your current filters."}
                                         </p>
                                     </td>
                                 </tr>
@@ -223,11 +243,7 @@ const AdminTasks = () => {
                                     <tr 
                                         key={task._id}
                                         className="border-b border-gray-200 cursor-pointer hover:bg-(--accent-color) transition-colors duration-200"
-                                        onClick={() => {
-                                            // You can add task detail view or edit functionality here
-                                            console.log("Task clicked:", task);
-                                            setSelectedTask(task);
-                                        }}
+                                        onClick={() => setSelectedTask(task)}
                                     >
                                         <td className="px-3 py-4 sm:px-4">
                                             <div className="min-w-0">
@@ -291,6 +307,20 @@ const AdminTasks = () => {
                                                 {formatDate(task.createdAt)}
                                             </span>
                                         </td>
+                                        <td className="px-4 py-4">
+                                            <div className="flex items-center justify-center gap-2">
+                                                <button 
+                                                    className="p-2 text-red-600 transition-colors duration-200 rounded-lg cursor-pointer hover:bg-red-50"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        deleteTask(task._id);
+                                                    }}
+                                                    title="Delete Task"
+                                                >
+                                                    <FontAwesomeIcon icon="fa-solid fa-trash" />
+                                                </button>
+                                            </div>
+                                        </td>
                                     </tr>
                                 ))
                             )}
@@ -298,6 +328,7 @@ const AdminTasks = () => {
                     </table>
                 </div>
                 
+                {/* Task Details Modal */}
                 {selectedTask && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
                         <div className="w-full max-w-2xl bg-white border border-gray-200 shadow-2xl rounded-2xl">

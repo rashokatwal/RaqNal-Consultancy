@@ -150,7 +150,7 @@ const AdminInbox = () => {
                             <th className="px-4 py-5 text-left">PHONE</th>
                             <th className="px-4 py-5 text-left">SUBJECT</th>
                             <th className="px-4 py-5 text-left">DATE</th>
-                            <th className="px-4 py-2 text-left">ACTIONS</th>
+                            <th className="px-4 py-2 text-center">ACTIONS</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -197,7 +197,7 @@ const AdminInbox = () => {
                             <tr 
                                 key={message._id} 
                                 className={`border-b border-gray-200 cursor-pointer transition-colors duration-200 ${
-                                    message.read ? "bg-white" : "bg-blue-50"
+                                    message.read ? "bg-white" : "bg-(--accent-color)"
                                 } hover:bg-(--accent-color)`}
                                 onClick={() => {
                                     setSelectedMessage(message);
@@ -210,12 +210,12 @@ const AdminInbox = () => {
                                     <div className="flex flex-col gap-1">
                                         <div className="flex items-center gap-2">
                                             {!message.read && (
-                                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                                <div className="w-2 h-2 bg-(--primary-color) rounded-full"></div>
                                             )}
                                             <span className={`text-xs font-medium px-2 py-1 rounded-full ${
                                                 message.read 
                                                     ? "bg-gray-100 text-gray-600" 
-                                                    : "bg-blue-100 text-blue-600"
+                                                    : "bg-blue-100 text-(--primary-color)"
                                             }`}>
                                                 {message.read ? "Read" : "New"}
                                             </span>
@@ -412,7 +412,7 @@ const AdminInbox = () => {
                                     <div className="flex flex-wrap gap-2">
                                         {!selectedMessage.read && (
                                             <button 
-                                                className="px-3 py-1 text-xs font-medium text-blue-600 transition-colors duration-200 bg-blue-100 rounded-full hover:bg-blue-200"
+                                                className="px-3 py-1 text-xs font-medium text-(--primary-color) transition-colors duration-200 bg-blue-100 rounded-full hover:bg-blue-200"
                                                 onClick={() => markAsRead(selectedMessage._id)}
                                             >
                                                 Mark as Read
