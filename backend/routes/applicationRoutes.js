@@ -1,5 +1,6 @@
 const express = require('express');
 const upload = require("../middleware/upload.js");
+const archiver = require('archiver');
 const Application = require("../models/application.js");
 const verifyToken = require("../middleware/verifyToken.js");
 const User = require('../models/user.js');
@@ -326,6 +327,53 @@ router.get("/files/:id/:filename", verifyToken, checkApplicationAccess, async (r
   } catch (err) {
     console.log(err);
     res.status(500).json({ error: "Server error" });
+  }
+});
+
+router.get('/download-files-af/:id', verifyToken, checkApplicationAccess, async (req, res) => {
+  const applicationId = req.params.id;
+  
+  try {
+    const folderName = `${applicationId}_`;
+    const dirPath = path.join(__dirname, "..", "uploads", "applicantDocs", folderName);
+
+    // Check directory exists
+    try {
+      await fs.promises.access(dirPath);
+    } catch {
+      return res.status(404).json({ error: 'No files found' });
+    }
+
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', `attachment; filename="application_${applicationId}.zip"`);
+
+    const archive = archiver('zip', { zlib: { level: 6 } });
+
+    archive.on('error', (err) => {
+      console.error('Archive error:', err);
+      if (!res.headersSent) {
+        res.status(500).json({ error: 'Archive creation failed' });
+      }
+    });
+
+    archive.pipe(res);
+
+    // Simple non-recursive approach first
+    const items = await fs.promises.readdir(dirPath, { withFileTypes: true });
+    
+    for (const item of items) {
+      if (item.isFile()) {
+        archive.file(path.join(dirPath, item.name), { name: item.name });
+      }
+    }
+
+    await archive.finalize();
+
+  } catch (err) {
+    console.error('Error:', err);
+    if (!res.headersSent) {
+      res.status(500).json({ error: 'Server error' });
+    }
   }
 });
 

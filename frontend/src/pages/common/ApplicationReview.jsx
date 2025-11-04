@@ -5,17 +5,19 @@ import { useEffect, useState } from "react";
 import BASE_URL from "../../utils/config";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useNavigation } from "../../contexts/NavigationContext";
+import toast from "react-hot-toast";
 
 const ApplicationReview = () => {
     const { id } = useParams();
-    const { navigate } = useNavigation();
+    // const { navigate } = useNavigation();
     const [pageLoading, setPageLoading] = useState(true);
     const [fileLoading, setFileLoading] = useState(false);
     const [fileUrl, setFileUrl] = useState("");
-    const [error, setError] = useState("");
+    // const [error, setError] = useState("");
     const [application, setApplication] = useState([]);
     const [isModelOpen, setIsModelOpen] = useState(false);
     const [thumbnailUrl, setThumbnailUrl] = useState("");
+    const [downloadLoading, setDownloadLoading] = useState(false);
 
     const fetchApplicationDetails = async () => {
         try {
@@ -25,7 +27,7 @@ const ApplicationReview = () => {
             console.log(res.data);
             setThumbnailUrl(await fetchFile(res.data.files.passportPhotoThumbnail));
         } catch (err) {
-            setError("Failed to fetch applications");
+            toast.error("Failed to fetch applications");
         } finally {
             setPageLoading(false);
         }
@@ -37,14 +39,91 @@ const ApplicationReview = () => {
             const res = await authRequestHandler.get(`/files/${id}/${fileName}`, {
                 responseType: "blob",
             });
-            return(URL.createObjectURL(res.data));
+            return URL.createObjectURL(res.data);
         } catch (err) {
             console.error("Failed to fetch file", err);
-        }
-        finally {
+        } finally {
             setFileLoading(false);
         }
-    }
+    };
+
+    // New optimized zip download function
+    const downloadAllFilesAsZip = async () => {
+
+        try {
+            setDownloadLoading(true);
+            
+            const response = await authRequestHandler.get(`/download-files/${id}`, {
+                responseType: "blob"
+            });
+
+            if (!response.data) {
+                throw new Error('No data received');
+            }
+
+            // Create blob from response
+            const blob = new Blob([response.data], { type: 'application/zip' });
+            const url = window.URL.createObjectURL(blob);
+            
+            // Create download link
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Application_${id}_Files.zip`;
+            document.body.appendChild(link);
+            link.click();
+            
+            // Cleanup
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+            
+        } catch (err) {
+            console.error("Failed to download zip file", err);
+            toast.error("Failed to download files.");
+        } finally {
+            setDownloadLoading(false);
+        }
+    };
+
+    // Keep your existing download function for backward compatibility
+    // const downloadApplicantFiles = () => {
+    //     return async () => {
+    //         try {
+    //             const zip = new window.JSZip();
+    //             const files = application.files;
+    //             const fileFetchPromises = [];
+    //             for (const [key, value] of Object.entries(files)) {
+    //                 if (Array.isArray(value)) {
+    //                     value.forEach((file, index) => {
+    //                         const fetchPromise = authRequestHandler
+    //                             .get(`/download/${id}/${file}`, { responseType: "blob" })
+    //                             .then((res) => {
+    //                                 zip.file(`${key}/File_${index + 1}`, res.data);
+    //                             });
+    //                         fileFetchPromises.push(fetchPromise);
+    //                     });
+    //                 } else if (value) {
+    //                     const fetchPromise = authRequestHandler
+    //                         .get(`/files/${id}/${value}`, { responseType: "blob" })
+    //                         .then((res) => {
+    //                             zip.file(`${key}/${value}`, res.data);
+    //                         });
+    //                     fileFetchPromises.push(fetchPromise);
+    //                 }
+    //             }
+
+    //             await Promise.all(fileFetchPromises);
+    //             const zipBlob = await zip.generateAsync({ type: "blob" });
+    //             const zipUrl = URL.createObjectURL(zipBlob);
+    //             const link = document.createElement("a");
+    //             link.href = zipUrl;
+    //             link.download = `Application_${id}_Files.zip`;
+    //             link.click();
+    //             URL.revokeObjectURL(zipUrl);
+    //         } catch (err) {
+    //             console.error("Failed to download files", err);
+    //         }
+    //     }
+    // };
 
     const formatDate = (isoDate) => {
         const date = new Date(isoDate);
@@ -87,8 +166,18 @@ const ApplicationReview = () => {
                             <button className="relative text-(--secondary-color) bg-(--accent-color) cursor-pointer rounded-full h-12 w-12 hover:opacity-90 duration-250 before:content-['Assignment_Details'] before:text-black before:absolute before:-top-10 before:left-1/2 before:-translate-x-1/2 before:bg-white before:px-2 before:py-1 before:rounded before:text-xs before:whitespace-nowrap before:opacity-0 before:transition-opacity before:duration-200 before:shadow-md before:z-10 hover:bg-(--primary-color) hover:text-white hover:before:opacity-100">
                                 <FontAwesomeIcon icon={"fa-solid fa-user-tie"} size="lg" />
                             </button>
-                            <button className="relative text-(--secondary-color) bg-(--accent-color) cursor-pointer rounded-full h-12 w-12 hover:opacity-90 duration-250 before:content-['Download_Zip_File'] before:text-black before:absolute before:-top-10 before:left-1/2 before:-translate-x-1/2 before:bg-white before:px-2 before:py-1 before:rounded before:text-xs before:whitespace-nowrap before:opacity-0 before:transition-opacity before:duration-200 before:shadow-md before:z-10 hover:bg-(--primary-color) hover:text-white hover:before:opacity-100">
-                                <FontAwesomeIcon icon={"fa-solid fa-download"} size="lg" />
+                            
+                            {/* Updated Download Button with Server-side Zip */}
+                            <button 
+                                className={`relative text-(--secondary-color) bg-(--accent-color) cursor-pointer rounded-full h-12 w-12 hover:opacity-90 duration-250 before:content-['Download_Zip_File'] before:text-black before:absolute before:-top-10 before:left-1/2 before:-translate-x-1/2 before:bg-white before:px-2 before:py-1 before:rounded before:text-xs before:whitespace-nowrap before:opacity-0 before:transition-opacity before:duration-200 before:shadow-md before:z-10 hover:bg-(--primary-color) hover:text-white hover:before:opacity-100 ${downloadLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                onClick={downloadAllFilesAsZip}
+                                disabled={downloadLoading}
+                            >
+                                {downloadLoading ? (
+                                    <div className="w-4 h-4 border-2 border-(--secondary-color) border-t-transparent rounded-full animate-spin mx-auto"></div>
+                                ) : (
+                                    <FontAwesomeIcon icon={"fa-solid fa-download"} size="lg" />
+                                )}
                             </button>
                         </div>
                     </div>
@@ -172,7 +261,6 @@ const ApplicationReview = () => {
                                                 )
                                             ) : value ? (
                                                 <button
-                                                    // key={index}
                                                     className="flex items-center w-full px-4 py-4 text-left bg-white border border-gray-200 rounded-xl cursor-pointer transition-all duration-250 hover:border-(--primary-color) hover:translate-y-[-2px] active:translate-y-0 group"
                                                     onClick={async () => {
                                                         setIsModelOpen(true);
@@ -292,6 +380,22 @@ const ApplicationReview = () => {
                             </div>
                         </div>
                     )}
+
+                    {/* Error Toast */}
+                    {/* {error && (
+                        <div className="fixed z-50 px-6 py-4 bg-red-100 border border-red-300 rounded-lg shadow-lg bottom-4 right-4">
+                            <div className="flex items-center gap-3">
+                                <FontAwesomeIcon icon="fa-solid fa-circle-exclamation" className="text-red-500" />
+                                <span className="text-red-700">{error}</span>
+                                <button
+                                    onClick={() => setError("")}
+                                    className="text-red-500 hover:text-red-700"
+                                >
+                                    <FontAwesomeIcon icon="fa-solid fa-xmark" />
+                                </button>
+                            </div>
+                        </div>
+                    )} */}
                 </div>
             )}
         </PageWrapper>

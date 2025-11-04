@@ -95,15 +95,19 @@ const MainLayout = () => {
     <AnimationProvider>
       <NavigationProvider>
         <Toaster 
-          position="bottom-center" 
-          reverseOrder={false} 
-          // toastOptions={{
-          //   success: {
-          //     iconTheme: {
-          //       primary: "var(--primary-color)"
-          //     }
-          //   }
-          // }}
+          position="bottom-right" 
+          reverseOrder={false}
+          toastOptions={{
+            duration: 5000,
+            success: {
+              style: { background: '#F0FDF4', color: '#00A63E', boxShadow: 'none', border: '1px solid #00A63E', padding: '16px' },
+              iconTheme: { primary: '#00A63E', secondary: 'white' }
+            },
+            error: { 
+              style: { background: '#FEF2F2', color: '#E7000B', boxShadow: 'none', border: '1px solid #E7000B', padding: '16px' },
+              iconTheme: { primary: '#E7000B', secondary: 'white' }
+            }
+          }}
         />
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
