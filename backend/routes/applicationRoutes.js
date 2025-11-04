@@ -330,7 +330,7 @@ router.get("/files/:id/:filename", verifyToken, checkApplicationAccess, async (r
   }
 });
 
-router.get('/download-files-af/:id', verifyToken, checkApplicationAccess, async (req, res) => {
+router.get('/download-files/:id', verifyToken, checkApplicationAccess, async (req, res) => {
   const applicationId = req.params.id;
   
   try {
