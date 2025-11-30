@@ -53,6 +53,7 @@ import ThankYou from "./pages/user/ThankYou";
 import ApplicationReview from "./pages/common/ApplicationReview";
 import AdminTasks from "./pages/admin/AdminTasks";
 import AdminInbox from "./pages/admin/AdminInbox";
+import { useState } from "react";
 library.add(fab, fas, far);
 
 // Layouts
@@ -66,12 +67,12 @@ const UserLayout = () => (
   </>
 );
 
-const AdminLayout = () => (
+const AdminLayout = ({isSidebarOpen, setIsSidebarOpen}) => (
   <div className="flex h-screen overflow-hidden bg-[#f2f5f7]">
-    <Sidebar />
+    <Sidebar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
     <div className="relative flex flex-col w-full max-h-screen min-h-screen py-5 overflow-y-scroll px-7">
       <ScrollToTop />
-      <TopBar />
+      <TopBar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
       <Outlet />
     </div>
   </div>
@@ -90,6 +91,7 @@ const AgentLayout = () => (
 
 const MainLayout = () => {
   const location = useLocation();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
     <AnimationProvider>
@@ -131,7 +133,7 @@ const MainLayout = () => {
 
             {/* Admin Layout */}
             <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
-              <Route path="/admin" element={<AdminLayout />}>
+              <Route path="/admin" element={<AdminLayout isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />}>
                 <Route path="dashboard" element={<AdminDashboard />} />
                 <Route path="applications/all" element={<AdminAllApplications />} />
                 <Route path="applications/assigned" element={<AdminAssignedApplications />} />

@@ -336,6 +336,20 @@ import sharda_gallery_7 from './sharda-assets/images/gallery_7.webp';
 import sharda_gallery_8 from './sharda-assets/images/gallery_8.webp';
 import sharda_gallery_9 from './sharda-assets/images/gallery_9.webp';
 
+import amrita_hospitals from './Hospitals/amrita_hospitals.png';
+import apollo_hospital_international_limited from './Hospitals/apollo_hospital_international_limited.png';
+import apollo_hospital_mumbai from './Hospitals/apollo_hospital_mumbai.png';
+import apollo_hospitals_chennai from './Hospitals/apollo_hospitals_chennai.png';
+import apollo_hospitals_jubilee_hills from './Hospitals/apollo_hospitals_jubilee_hills.png';
+import apollo_multispeciality_hospitals from './Hospitals/apollo_multispeciality_hospitals.png';
+import ck_birla_jaipur from './Hospitals/ck_birla_jaipur.png';
+import ck_birla_kolkata from './Hospitals/ck_birla_kolkata.png';
+import cmri from './Hospitals/cmri.png';
+import fortis_flt from './Hospitals/fortis_flt.png';
+import fortis_memorial_research_institute from './Hospitals/fortis_memorial_research_institute.png';
+import max_super from './Hospitals/max_super.png';
+import rbh from './Hospitals/rbh.png';
+
 const homeAssets = {
     logo,
     logo_2,
@@ -706,4 +720,20 @@ const shardaAssets = {
     sharda_gallery_9,
 };
 
-export { homeAssets, servicesAssets, collegeAssets, acharyaAssets, amritaAssets, bmsAssets, chandigarhAssets, duttaAssets, gokulAssets, jainAssets, kiitAssets, lovelyAssets, marwadiAssets, parulAssets, rkAssets, shardaAssets };
+const hospitalAssets = {
+    amrita_hospitals,
+    apollo_hospital_international_limited,
+    apollo_hospital_mumbai,
+    apollo_hospitals_chennai,
+    apollo_hospitals_jubilee_hills,
+    apollo_multispeciality_hospitals,
+    ck_birla_jaipur,
+    ck_birla_kolkata,
+    cmri,
+    fortis_flt,
+    fortis_memorial_research_institute,
+    max_super,
+    rbh
+}
+
+export { homeAssets, servicesAssets, collegeAssets, acharyaAssets, amritaAssets, bmsAssets, chandigarhAssets, duttaAssets, gokulAssets, jainAssets, kiitAssets, lovelyAssets, marwadiAssets, parulAssets, rkAssets, shardaAssets, hospitalAssets };

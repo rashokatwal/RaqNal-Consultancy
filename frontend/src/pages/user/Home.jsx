@@ -5,6 +5,7 @@ import Founder from "../../comoponents/Home/Founder";
 import Agents from "../../comoponents/Home/Agents";
 import PageWrapper from "../../comoponents/PageWrapper";
 import Contact from "../../comoponents/Home/Contact";
+import Hospitals from "../../comoponents/Home/Hospitals";
 
 const Home = () => {
     return (
@@ -12,6 +13,7 @@ const Home = () => {
             <HomeHero />
             <Courses />
             <Colleges />
+            <Hospitals />
             <Founder />
             <Agents />
             <Contact />

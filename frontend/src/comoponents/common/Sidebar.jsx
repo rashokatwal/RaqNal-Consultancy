@@ -5,8 +5,9 @@ import { homeAssets } from "../../assets/assets";
 import { useEffect, useState } from "react";
 import { useSignout } from "../../hooks/userSignOut";
 import { useAuthContext } from "../../hooks/useAuthContext";
+import { faArrowLeft, faCross, faX, faXmark } from "@fortawesome/free-solid-svg-icons";
 
-const Sidebar = () => {
+const Sidebar = ({isSidebarOpen, setIsSidebarOpen}) => {
   const location = useLocation();
   const { user } = useAuthContext(); 
   const { navigate } = useNavigation();
@@ -85,9 +86,12 @@ const Sidebar = () => {
   const navItems = isAdmin ? adminNavItems : agentNavItems;
 
   return (
-    <aside className="fixed left-0 h-full p-5 pr-2 text-center text-white min-w-fit 2xl:relative z-9 rounded-2xl">
+    <aside className={`fixed left-0 ${isSidebarOpen ? "ml-0" : "ml-[-300px]"} duration-200 2xl:ml-0 h-full p-5 pr-2 text-center text-white min-w-fit 2xl:relative z-9 rounded-2xl`}>
         <div className="h-full px-3 py-10 bg-gradient-to-tr from-(--accent-color) via-white to-white rounded-lg shadow-md" >
             <div>
+              <div className="block pl-5 mb-5 text-left 2xl:hidden" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
+                  <FontAwesomeIcon icon={faArrowLeft} className="text-2xl cursor-pointer text-(--secondary-color) hover:text-(--primary-color) duration-200" />
+              </div>
               <img src={homeAssets.logo} alt="Logo" className="mb-10 ml-5 rounded-lg w-30"/>
               <button className="cursor-pointer whitespace-nowrap px-5 py-3 bg-(--primary-color) m-5 mb-3 rounded-md text-sm flex items-center gap-5 hover:opacity-85 hover:font-normal transition-all duration-250 hover:translate-y-[-2px] active:translate-y-0 group">New Application <FontAwesomeIcon icon="fa-solid fa-plus" /></button>
               <ul className="px-2 py-4 mx-5 space-y-8 text-sm font-medium text-gray-400">
